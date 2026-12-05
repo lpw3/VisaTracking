@@ -6,16 +6,16 @@ Draft for team review. This pulls together the component write-ups from #7 and t
 
 The project has two halves. The build side takes files published by the State Department and USCIS and turns them into clean CSV datasets. The app side lets someone pick filters, see a chart, and download the data with citations.
 
-We are starting with immigrant visas and plan to extend to non-immigrant visas (NIV) once that pipeline works. The State Department publishes the NIV reports in the same layout, so most of the code should be shared. The differences are listed under "What the data looks like".
+V1 covers both immigrant (IV) and non-immigrant (NIV) visas. The State Department publishes the two in the same layout, so most of the code is shared. The differences are listed under "What the data looks like".
 
 Build side: Source Registry, Raw File Intake, Table Extractor, Dataset Builder, Metadata Catalog.
 App side: Data Manager, Visualization Manager, Web App.
 
 ## What the data looks like
 
-We are starting with the State Department's monthly immigrant visa (IV) issuance reports for FY2022 to FY2026, and we plan to extend to non-immigrant visas (NIV) using the monthly NIV reports. USCIS quarterly "All Forms" data goes into the datasets too, but not into the charts yet (decision from 12/3, see #11, which covered immigrant visas only).
+For V1 we are using the State Department's monthly immigrant visa (IV) and non-immigrant visa (NIV) issuance reports for FY2022 to FY2026. USCIS quarterly "All Forms" data goes into the datasets too, but not into the charts yet (decision from 12/3, see #11, which only mentioned immigrant visas; NIV was added to V1 after that).
 
-The State Department publishes two reports every month: issuances by nationality (the file name says "FSC or Place of Birth", FSC being foreign state of chargeability) and issuances by consular post. FY2022 months are PDFs and FY2023 onward are Excel. We opened a sample of each for immigrant visas (the October 2021 and January 2022 nationality PDFs, the October 2021 post PDF, the October 2022 nationality and post Excel files, and the October 2025 nationality Excel). What held across all of them:
+For each visa type the State Department publishes two reports every month: issuances by nationality (the file name says "FSC or Place of Birth", FSC being foreign state of chargeability) and issuances by consular post. FY2022 months are PDFs and FY2023 onward are Excel. We opened a sample of each for immigrant visas (the October 2021 and January 2022 nationality PDFs, the October 2021 post PDF, the October 2022 nationality and post Excel files, and the October 2025 nationality Excel). What held across all of them:
 
 - Three columns: country (or post), visa class, issuances. A GRAND TOTAL row at the end.
 - The month and fiscal year are only in a title line like "October 2021 (FY 2022)", not in a column.
@@ -51,6 +51,8 @@ These are the tables everything else agrees on.
 Here visa_type is IV or NIV, and country means country of chargeability or place of birth for IV and nationality for NIV.
 
 Lookup tables: visa_classes (code, visa_type, description, category, replaces), countries (as published, standard name, type: country, territory, travel document or non-nationality), posts (post_id, name, country, region, first and last month seen).
+
+The data files live in git: the raw downloads in `data/raw/` and the built CSVs in `data/processed/`, so a fresh clone has everything. We estimate about 60 MB in total with NIV (a rough guess, we have not seen an NIV by-Post PDF), and the largest single file we have seen is about 1.1 MB, well under GitHub's limits for a single file.
 
 Zero rows are not stored. The Data Manager fills them in when it needs them. For USCIS we only keep the quarter columns, since the fiscal-year-to-date ones can be rebuilt.
 
@@ -198,25 +200,24 @@ This is also what story 33 and the social scientist use case ask for, a document
 
 In priority order:
 
-1. Settle the open questions below, especially whether NIV is part of V1 or comes right after.
+1. Settle the open questions below.
 2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the immigrant codes changed at FY2022/FY2023. The visa_type column goes in from the start so adding NIV later does not mean rebuilding anything.
-3. Source Registry and Raw File Intake (#12): the one-time download of the State Department and USCIS files, a Registry entry for each, and the completeness check.
+3. Source Registry and Raw File Intake (#12): the one-time download of the State Department files (immigrant and non-immigrant) and the USCIS files, a Registry entry for each, and the completeness check. The NIV files are downloaded now so nobody has to go back for them.
 4. Table Extractor: Excel reader first, then the PDF reader (#11), each with its total check and tests using the sample numbers above. USCIS reader after that.
 5. Dataset Builder with the cross-report check.
 6. Metadata Catalog.
 7. Data Manager.
 8. Visualization Manager (#10) and a bare Web App with the filters and the chart.
 9. Download and the Sources page (#5, #6).
-10. Extend to non-immigrant visas: add the NIV sources to the Registry, fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder. This moves earlier if the team decides NIV is in V1, since stories 10, 24 and 25 need it.
+10. Non-immigrant visas (in V1): fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder on the NIV files. The files are already in from step 3, so only the lookups and checks are new work. Do this as soon as the immigrant pipeline works end to end, before polishing the app. Stories 10, 24 and 25 need it.
 11. If there is time: fetching the USCIS files automatically, USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
 
 Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
 
 ## Open questions
 
-1. We plan to extend to non-immigrant visas. Does that happen in V1 or right after? The title of #12 says both, but the 12/3 decision covered immigrant visas only. Stories 10, 24 and 25 (tourist and F-1 visas) need the NIV data. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source either way.
+1. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source. Do we look for one for V1 or leave those stories out?
 2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
 3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
 4. Is translation (#6) in V1 or later?
-5. Do raw files go in git? Immigrant visas plus USCIS come to roughly 25 MB, and NIV would bring it to about 60 MB (a rough guess, we have not seen an NIV by-Post PDF), so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet. Since the files are downloaded by hand, they also have to live somewhere the whole team can reach, or only the person who downloaded them can rebuild the data.
-6. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
+5. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
