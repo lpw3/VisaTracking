@@ -12,8 +12,10 @@ One row per `visa_type` and `code`. The same code can mean different things for 
 - `State legend`: from the State Department's own `Immigrant Visa Symbols 2024` PDF (GV1 to GV3).
 - `State Visa Bulletin`: F2A and F2B, as the Visa Bulletin defines them. The legend backs them up, since F21 to F23 cite INA 203(a)(2)(A) and F24 and F25 cite 203(a)(2)(B).
 - `inferred from regulation`: the report code looks like a regulation symbol with its last digit dropped (E1 for E11 to E15, so principal and family are combined). The description is the regulation's heading for that group, and `notes` lists the symbols. State's legend only defines the detailed symbols, not these shortened report codes, so this is as far as the documents go. C2A is in this group.
-- `needs review`: CQ and SW (IV), BBBCC and BBBCV (NIV). They came from web searches and are not in State's legend. Someone should check them against a State source.
-- `NOT FOUND`: `C4/D3` (NIV). Not in the regulation and nothing turned up.
+- `secondary source`: BBBCC, BBBCV and C4/D3 (NIV). BBBCC and BBBCV are the card and foil forms of the B1/B2 Border Crossing Card for Mexican citizens (USAFacts, citing State). C4/D3 is a new combined transit and crewmember class for lightering vessels that State announced in September 2024 (read through a law-firm summary), which is why it is not in the regulation text and only shows up in 2025.
+- `needs review`: CQ and SW (IV). They came from web searches and are not in State's immigrant legend. Someone should check them against a State source.
+
+State also publishes a non-immigrant legend, `Nonimmigrant Visa Symbols.pdf`, in the same folder as the monthly NIV reports. Checking the three `secondary source` rows against it would settle them.
 
 `seen_in` lists which of our sample months the code appeared in. SI, SQ and CQ only appear in the FY2022 files, before the codes were split into SI1 to SI3 and SQ1 to SQ3.
 
