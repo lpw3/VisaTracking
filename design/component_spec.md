@@ -1,0 +1,200 @@
+# Component Specification
+
+Draft for team review. This pulls together the component write-ups from #7 and the workflows from #4, #5 and #6, and adds the pieces nobody had written up yet (Data Manager, Web App). Related issues: #9, #10, #11, #12.
+
+## Overview
+
+The project has two halves. The build side takes files published by the State Department and USCIS and turns them into clean CSV datasets. The app side lets someone pick filters, see a chart, and download the data with citations.
+
+Build side: Source Registry, Source Downloader, Table Extractor, Dataset Builder, Metadata Catalog.
+App side: Data Manager, Visualization Manager, Web App.
+
+## What the data looks like
+
+For V1 we are using the State Department's monthly immigrant visa issuance reports for FY2022 to FY2026. USCIS quarterly "All Forms" data goes into the datasets too, but not into the charts yet (decision from 12/3, see #11).
+
+The State Department publishes two reports every month: issuances by nationality (the file name says "FSC or Place of Birth", FSC being foreign state of chargeability) and issuances by consular post. FY2022 months are PDFs and FY2023 onward are Excel. We opened a sample of each (the October 2021 and January 2022 nationality PDFs, the October 2021 post PDF, the October 2022 nationality and post Excel files, and the October 2025 nationality Excel). What held across all of them:
+
+- Three columns: country (or post), visa class, issuances. A GRAND TOTAL row at the end.
+- The month and fiscal year are only in a title line like "October 2021 (FY 2022)", not in a column.
+- Only non-zero combinations are listed. A missing row means zero.
+- The FY2022 PDFs have a real text layer, so pdfplumber reads them directly and we have not needed OCR.
+- Every file's rows add up exactly to its own GRAND TOTAL.
+- Visa class codes changed between FY2022 and FY2023. The FY2022 PDFs use SI, SQ and CQ. The October 2022 Excel has SI1, SQ1, SQ2, SQ3 and I5 instead.
+- The two reports describe the same issuances. In the two months we could compare, the grand totals were equal. In October 2022 every class total matched. In October 2021 IR1 and IR2 were each off by one case between the reports.
+
+The USCIS file is one quarter per workbook, with forms in rows and received / approved / denied / completions / pending / median processing time (months) in columns. Things that will bite: footnote numbers are stuck onto form names (`I-58912`) and the number changes from file to file; the same form code appears on several rows (I-130, I-485, I-765, I-131, N-400), so form alone is not a key; and the TOTAL row leaves out the DS-230 and EOIR Adjustment rows (footnote 22).
+
+## Datasets
+
+These are the tables everything else agrees on.
+
+| Dataset | Columns |
+|---|---|
+| iv_by_nationality | month (first day of month), fiscal_year, country, country_raw, visa_class, issuances, source_id |
+| iv_by_post | month, fiscal_year, post, visa_class, issuances, source_id |
+| uscis_all_forms | fiscal_year, quarter, category, form, form_title, received, approved, denied, completions, pending, processing_time_months, source_id |
+
+Lookup tables: visa_classes (code, description, category, replaces), countries (as published, standard name), posts (name, country, region, first and last month seen).
+
+Zero rows are not stored. The Data Manager fills them in when it needs them. For USCIS we only keep the quarter columns, since the fiscal-year-to-date ones can be rebuilt.
+
+## Components
+
+### 1. Source Registry (from #7)
+
+What it does: keeps the list of every source we use, with publisher, report name, the URL of each file, format, period covered, citation text, and when we last retrieved it. We can't just build URLs by formula. USCIS files sit under two different folders (`/data/` and `/reports/`) and some have a `_v1` suffix and some don't, and the two October 2021 State Department PDFs we downloaded were named `OCTOBER2021 - ...` and `OCTOBER 2021 - ...`.
+
+Takes in: source records we enter (publisher, report, URL, format, period, cadence), and link status reports from the Downloader.
+
+Gives back: the active source list to the Downloader (id, URL, format); citation text and link for a source id to the Dataset Builder, Data Manager and Sources page.
+
+When something is wrong: a record missing a required field is rejected and the field is named. A duplicate URL gives a warning pointing at the existing record. A broken link is marked "link broken" and we keep the last working URL and file. A source not checked successfully within one cadence period is marked "possibly stale".
+
+Checks: a valid record returns a citation with title, publisher, period and link. A record with no URL is rejected with "URL required". The Downloader only ever gets active sources.
+
+### 2. Source Downloader (#12)
+
+What it does: for each active source, downloads the file into `data/raw/` and reports whether the link worked. For index pages (the USCIS listing) it reads the page to find the file links. Files can also be dropped into `data/raw/` by hand and registered as manual. We need that because a quick scripted request to travel.state.gov was refused with a 403 while the same files download fine in a browser.
+
+Takes in: the active source list.
+
+Gives back: raw files under `data/raw/<source_id>/`, and a status per file (ok or HTTP code, size, time) back to the Registry.
+
+When something is wrong: a 403 or 404 is recorded and any existing raw file is left alone. The log says to download the file by hand and where to put it. A partial download is thrown away.
+
+Checks: a working URL saves the file and reports ok. A 404 reports broken and overwrites nothing. A hand-placed file shows up as manual.
+
+### 3. Table Extractor (#11)
+
+What it does: turns one raw file into a plain table. There are three readers.
+
+- State Department PDF: read the text layer with pdfplumber, match each line as `name, visa class, number`, and skip the title, header and "Page N of M" lines. OCR only comes in if a page has no text layer, which we have not seen yet.
+- State Department Excel: skip the two banner rows and read the three columns.
+- USCIS All Forms: find the header row, carry the category down from the divider rows, strip the footnote digits off form names, drop the footnote text at the bottom.
+
+All of them read the month and fiscal year out of the title line, and drop the GRAND TOTAL row after using it to check the file.
+
+Takes in: file path, source id, report type.
+
+Gives back: a table (month, fiscal_year, name, visa_class, issuances, plus the printed grand total), or the USCIS form table.
+
+When something is wrong: if the rows don't add up to the GRAND TOTAL, if any line can't be parsed, or if the month can't be found, nothing is returned and the error says which file, page and line. We never pass on a partial table. A password-protected or unreadable PDF returns "cannot open".
+
+Checks: the October 2021 nationality PDF gives 1,468 rows adding up to 36,245. The January 2022 one gives 1,460 rows and 33,039. The October 2021 post PDF gives 1,271 rows and 36,245. The October 2022 post Excel gives 1,386 rows and 44,750. The October 2025 nationality Excel gives 1,681 rows and 52,400. A copy of a file with one number changed should fail the total check.
+
+### 4. Dataset Builder (from #7, "create datasets")
+
+What it does: runs the extractor over every raw file, stacks all the months, applies the lookups (class codes, country names, post to country), and writes the CSVs into `data/processed/`. It also compares the two State Department reports month by month: the grand totals must be equal (a failure if not), and class totals should be equal or very close (a warning if not, since October 2021 differs by one case).
+
+Takes in: extracted tables, the lookup tables, and a list of which sources to include.
+
+Gives back: `iv_by_nationality.csv`, `iv_by_post.csv`, `uscis_all_forms.csv`, and a build report with rows per month, files that failed, and any codes or names that were not in a lookup.
+
+When something is wrong: a month that failed extraction is left out and listed in the report, so a gap is never silent. A class code, country or post that is not in a lookup is kept as published and listed as unmapped, not dropped.
+
+Checks: building from the five sample files gives the row counts above. Adding a row with a made-up class code shows up in the unmapped list. Two reports with different grand totals for the same month fail the build for that month.
+
+### 5. Metadata Catalog (from #7)
+
+What it does: holds the lookup tables and a summary of what is in the datasets: which months exist for each one and which countries, posts and visa classes appear. The app uses it to fill the dropdowns, so people only see choices that return data.
+
+Takes in: the lookup tables (CSV files kept in the repo and edited by hand) and the processed datasets.
+
+Gives back: option lists for a dataset, the description and category for a class code, coverage per dataset, and the date of the last build.
+
+Notes: the class descriptions and the post to country and region mapping don't exist in any file we have, so someone has to write them (about 135 posts). Which old class code maps to which new one (SQ to SQ1 to SQ3 and so on) needs to be confirmed against the State Department's own list of codes before we trust it.
+
+When something is wrong: a class code with no description is shown as the code with "no description yet".
+
+Checks: asking for the options for iv_by_post returns the posts that appear in the data and none that don't.
+
+### 6. Data Manager
+
+What it does: sits between the CSVs and everything the user sees. It answers two questions: what can I choose from, and give me the rows for this selection. It sums to month, fiscal year or calendar year (story 6 wants 2024, and fiscal years don't line up with that), fills in zero months, attaches citations from the Registry, and builds the download.
+
+Takes in: a dataset name; a country or post (one or several); a visa class or category; a date range; the granularity. Every filter needs a value, and "all" counts as one.
+
+Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these are consular immigrant visa issuances only, so people who adjusted status inside the U.S. are not counted, and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
+
+Download: a CSV, with the citations in a small text file alongside it so the CSV loads cleanly in pandas and Excel.
+
+Checks: Nepal, all classes, calendar 2024 gives twelve months. A post that did not exist in the chosen period gives an empty result with a message. Leaving out the date range returns an error naming the date range.
+
+### 7. Visualization Manager (#10, #4)
+
+What it does: takes the table from the Data Manager and a chart type and returns an interactive figure. V1 has two chart types: a line chart over time and a bar chart comparing countries, posts or classes for a period. Each chart also has a plain table version for screen readers (story 31). The figure can be saved as an image or HTML.
+
+Takes in: the table, the chart type, what to color by (class, country or post), a title, and a source note.
+
+Gives back: a figure and the table version.
+
+When something is wrong: an empty table gives a "nothing to plot" message instead of a blank chart. If there are more than ten series, show the ten largest and group the rest as "Other", and say so in the legend.
+
+Checks: the Nepal table gives one line per visa class. An empty table gives the message and no figure.
+
+The plotting library (plotly or bokeh) is still open, see below. The interface above does not depend on it.
+
+### 8. Web App (#4, #5, #6)
+
+What it does: the page the user actually sees. Dropdowns filled from the Metadata Catalog, a check that every filter has a value (with an error pointing at the missing one), the chart, a download button that only works once the filters are complete, and a Sources page that lists every source with its citation and link.
+
+Takes in: the user's selections.
+
+Gives back: the page, and the downloaded files.
+
+When something is wrong: errors from the Data Manager are shown as plain messages. If nothing matches we suggest widening the date range.
+
+Checks: submitting with a missing filter shows an error naming it, runs no query and leaves the download button off. The Sources page links to every source in the Registry.
+
+The framework (Dash, Streamlit, Panel, or bokeh server) is not chosen yet.
+
+## How the pieces work together
+
+### An attorney looks at consulates (story 14)
+
+1. The app asks the Metadata Catalog for the options for iv_by_post: posts, visa classes with descriptions, months covered.
+2. The user picks the posts in Central America (the catalog expands the region into posts), the family-based visa classes, and January 2023 to December 2024.
+3. The app checks that every filter has a value. If one is missing it says which.
+4. The app asks the Data Manager for iv_by_post with those filters, by month.
+5. The Data Manager reads the CSV, filters it, fills in zero months, and returns the table plus the notes and citations.
+6. The app gives the table to the Visualization Manager and shows the line chart, the table version, and the source note.
+7. The user clicks download. The Data Manager returns the CSV and the citation file.
+
+If nothing matches in step 5, the user sees "no issuances for this selection" and no chart.
+
+### A maintainer adds a new month
+
+1. The new file's URL goes into the Source Registry.
+2. The Downloader fetches it into `data/raw/`. If the site refuses, the file is downloaded by hand and dropped in.
+3. The Table Extractor reads it and checks it against its own GRAND TOTAL.
+4. The Dataset Builder rebuilds the CSVs, compares the two reports for that month, and writes the build report.
+5. The Metadata Catalog picks up the new month and the app shows it.
+
+This is also what story 33 and the social scientist use case ask for, a documented way to add a source.
+
+## Preliminary plan
+
+In priority order:
+
+1. Settle the open questions below, especially immigrant only versus also non-immigrant visas.
+2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the codes changed at FY2022/FY2023.
+3. Source Registry and Source Downloader (#12), with the hand-placed file path from the start.
+4. Table Extractor: Excel reader first, then the PDF reader (#11), each with its total check and tests using the sample numbers above. USCIS reader after that.
+5. Dataset Builder with the cross-report check.
+6. Metadata Catalog.
+7. Data Manager.
+8. Visualization Manager (#10) and a bare Web App with the filters and the chart.
+9. Download and the Sources page (#5, #6).
+10. If there is time: USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
+
+Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
+
+## Open questions
+
+1. Immigrant visas only, or non-immigrant too? The title of #12 says both, the 12/3 decision says immigrant visas. Stories 10, 24 and 25 (tourist and F-1 visas) need non-immigrant data.
+2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
+3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
+4. Is translation (#6) in V1 or later?
+5. Do raw files go in git? Everything we plan to use is roughly 25 MB in total, so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet.
+6. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
