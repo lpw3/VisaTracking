@@ -128,7 +128,7 @@ Checks: building from the eight sample files (five immigrant, three non-immigran
 
 What it does: holds the lookup tables and a summary of what is in the datasets: which months exist for each one and which countries, posts and visa classes appear. The app uses it to fill the dropdowns, so people only see choices that return data.
 
-Takes in: the lookup tables (CSV files kept in the repo and edited by hand) and the processed datasets.
+Takes in: the lookup tables (CSV files kept in the repo, edited by hand by the maintainers and by open source contributors through pull requests) and the processed datasets.
 
 Gives back: option lists for a dataset, the description and category for a class code, coverage per dataset, and the date of the last build.
 
@@ -136,7 +136,7 @@ Notes: a first draft of the class and post tables is in `data/lookups/` (PR #16)
 
 The shortened immigrant codes (E1, F4 and so on) are combined versions of State's detailed symbols (E11 to E15 and so on), and their descriptions are the regulation's headings. There is no crosswalk table for the codes that changed between FY2022 and FY2023. SI, SQ and CQ became SI1 to SI3 and SQ1 to SQ3, and we only know the switch happened somewhere between January and October 2022. Those three codes get a `reporting_note`, the original codes are kept, and comparisons across the change should use the category, which stays the same. The regulation's two EB-5 headings are merged into one category. Mexico has its own region, so Central America does not include it.
 
-Still needing a person: `SW`, which we only have from a summary of the FAM, and the 12 posts flagged in the `review` column.
+Still needing a person: `SW`, which we only have from a summary of the FAM, and the 12 posts flagged in the `review` column. Maintainers and contributors review these the same way, with a pull request that edits the CSV. New class codes and posts that show up in the build report's unmapped list are handled the same way.
 
 When something is wrong: a class code with no description is shown as the code with "no description yet".
 
@@ -206,7 +206,8 @@ If nothing matches in step 5, the user sees "no issuances for this selection" an
 2. The file is downloaded (by hand for the State Department files) and dropped into `data/raw/`. Raw File Intake records it and checks that nothing is missing or duplicated.
 3. The Table Extractor reads it and checks it against its own GRAND TOTAL.
 4. The Dataset Builder rebuilds the CSVs, compares the two reports for that month, and writes the build report.
-5. The Metadata Catalog picks up the new month and the app shows it.
+5. If the build report lists unmapped class codes or posts, a maintainer or contributor adds them to the lookup CSVs in a pull request and the builder is run again.
+6. The Metadata Catalog picks up the new month and the app shows it.
 
 This is also what story 33 and the social scientist use case ask for, a documented way to add a source.
 
@@ -232,4 +233,4 @@ Tests go in with each component. CI works now, so each one should land with at l
 
 ## Open questions
 
-1. Who reviews the lookup rows that are still flagged (`SW`, and 12 posts like Jerusalem, Hong Kong and Pristina), and who adds new class codes and posts as we load more months?
+None right now.
