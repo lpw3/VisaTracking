@@ -34,7 +34,7 @@ The NIV reports come as "by Nationality" and "by Post" files with the same title
 - Immigrant reports count by country of chargeability or place of birth, NIV reports by nationality. These are not always the same thing.
 - Post names include `N`Djamena` and `Osaka/Kobe`, so post names should not be used in file names or paths. There are 216 posts in the October 2025 NIV report.
 - The files are bigger: 814,846 issuances in October 2025 against 52,400 for immigrant visas, about 3,100 to 3,900 rows a month, and the October 2021 nationality PDF is 1.1 MB.
-- These reports count issuances only. There are no refusals.
+- These reports count issuances only. There are no refusals. V1 sticks to issuances, so the stories that need refusals (7, 8, 9 and part of 25) are left for a later version.
 
 The USCIS file is one quarter per workbook, with forms in rows and received / approved / denied / completions / pending / median processing time (months) in columns. Things that will bite: footnote numbers are stuck onto form names (`I-58912`) and the number changes from file to file; the same form code appears on several rows (I-130, I-485, I-765, I-131, N-400), so form alone is not a key; and the TOTAL row leaves out the DS-230 and EOIR Adjustment rows (footnote 22).
 
@@ -214,12 +214,13 @@ In priority order:
 8. Visualization Manager (#10) and a bare Dash app with the filters and the chart, plus the README steps for running it locally.
 9. Download and the Sources page (#5, #6).
 10. Non-immigrant visas (in V1): fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder on the NIV files. The files are already in from step 3, so only the lookups and checks are new work. Do this as soon as the immigrant pipeline works end to end, before polishing the app. Stories 10, 24 and 25 need it.
-11. If there is time: fetching the USCIS files automatically, USCIS charts, a built-in language selector, policy events marked on charts, and the V2 estimates.
+11. If there is time: fetching the USCIS files automatically, USCIS charts, a built-in language selector, and policy events marked on charts.
+
+Later versions: refusal data (stories 7, 8, 9 and part of 25), which needs a source other than these reports, and the V2 estimates.
 
 Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
 
 ## Open questions
 
-1. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source. Do we look for one for V1 or leave those stories out?
-2. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
-3. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
+1. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
+2. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
