@@ -6,14 +6,16 @@ Draft for team review. This pulls together the component write-ups from #7 and t
 
 The project has two halves. The build side takes files published by the State Department and USCIS and turns them into clean CSV datasets. The app side lets someone pick filters, see a chart, and download the data with citations.
 
+We are starting with immigrant visas and plan to extend to non-immigrant visas (NIV) once that pipeline works. The State Department publishes the NIV reports in the same layout, so most of the code should be shared. The differences are listed under "What the data looks like".
+
 Build side: Source Registry, Source Downloader, Table Extractor, Dataset Builder, Metadata Catalog.
 App side: Data Manager, Visualization Manager, Web App.
 
 ## What the data looks like
 
-For V1 we are using the State Department's monthly immigrant visa issuance reports for FY2022 to FY2026. USCIS quarterly "All Forms" data goes into the datasets too, but not into the charts yet (decision from 12/3, see #11).
+We are starting with the State Department's monthly immigrant visa (IV) issuance reports for FY2022 to FY2026, and we plan to extend to non-immigrant visas (NIV) using the monthly NIV reports. USCIS quarterly "All Forms" data goes into the datasets too, but not into the charts yet (decision from 12/3, see #11, which covered immigrant visas only).
 
-The State Department publishes two reports every month: issuances by nationality (the file name says "FSC or Place of Birth", FSC being foreign state of chargeability) and issuances by consular post. FY2022 months are PDFs and FY2023 onward are Excel. We opened a sample of each (the October 2021 and January 2022 nationality PDFs, the October 2021 post PDF, the October 2022 nationality and post Excel files, and the October 2025 nationality Excel). What held across all of them:
+The State Department publishes two reports every month: issuances by nationality (the file name says "FSC or Place of Birth", FSC being foreign state of chargeability) and issuances by consular post. FY2022 months are PDFs and FY2023 onward are Excel. We opened a sample of each for immigrant visas (the October 2021 and January 2022 nationality PDFs, the October 2021 post PDF, the October 2022 nationality and post Excel files, and the October 2025 nationality Excel). What held across all of them:
 
 - Three columns: country (or post), visa class, issuances. A GRAND TOTAL row at the end.
 - The month and fiscal year are only in a title line like "October 2021 (FY 2022)", not in a column.
@@ -23,6 +25,17 @@ The State Department publishes two reports every month: issuances by nationality
 - Visa class codes changed between FY2022 and FY2023. The FY2022 PDFs use SI, SQ and CQ. The October 2022 Excel has SI1, SQ1, SQ2, SQ3 and I5 instead.
 - The two reports describe the same issuances. In the two months we could compare, the grand totals were equal. In October 2022 every class total matched. In October 2021 IR1 and IR2 were each off by one case between the reports.
 
+The NIV reports come as "by Nationality" and "by Post" files with the same title banner, the same three columns and the same GRAND TOTAL row. We opened the October 2021 nationality PDF (75 pages, all text) and the October 2025 nationality and post Excel files. All three add up to their own totals, and in October 2025 the nationality and post reports have the same grand total (814,846) and identical totals for all 69 visa classes. The differences from the immigrant files:
+
+- Visa class codes are not all short. B1/B2, C1/D and C4/D3 have slashes, BBBCC, BBBCV and NATO2 to NATO6 are five characters, and D and I are one letter. B1/B2 and BBBCC together are about 84% of all issuances in October 2025.
+- We did not see the code change that the immigrant codes had. 67 codes appear in both October 2021 and October 2025, and the few that don't look like months with no issuances. That is one month on each side, so it is not settled.
+- The nationality column has entries that are not countries: "*Non-Nationality Based Issuances" (real rows, with the asterisk as part of the name), "British National Overseas (Hong Kong) Passport" and "Palestinian Authority Travel Document".
+- The nationality files end with a footnote about non-nationality based issuances. In Excel it is a row below the GRAND TOTAL. In the PDF it is the whole last page.
+- Immigrant reports count by country of chargeability or place of birth, NIV reports by nationality. These are not always the same thing.
+- Post names include `N`Djamena` and `Osaka/Kobe`, so post names should not be used in file names or paths. There are 216 posts in the October 2025 NIV report.
+- The files are bigger: 814,846 issuances in October 2025 against 52,400 for immigrant visas, about 3,100 to 3,900 rows a month, and the October 2021 nationality PDF is 1.1 MB.
+- These reports count issuances only. There are no refusals.
+
 The USCIS file is one quarter per workbook, with forms in rows and received / approved / denied / completions / pending / median processing time (months) in columns. Things that will bite: footnote numbers are stuck onto form names (`I-58912`) and the number changes from file to file; the same form code appears on several rows (I-130, I-485, I-765, I-131, N-400), so form alone is not a key; and the TOTAL row leaves out the DS-230 and EOIR Adjustment rows (footnote 22).
 
 ## Datasets
@@ -31,11 +44,13 @@ These are the tables everything else agrees on.
 
 | Dataset | Columns |
 |---|---|
-| iv_by_nationality | month (first day of month), fiscal_year, country, country_raw, visa_class, issuances, source_id |
-| iv_by_post | month, fiscal_year, post, visa_class, issuances, source_id |
+| issuances_by_country | month (first day of month), fiscal_year, visa_type, country, country_raw, visa_class, issuances, source_id |
+| issuances_by_post | month, fiscal_year, visa_type, post_id, post, visa_class, issuances, source_id |
 | uscis_all_forms | fiscal_year, quarter, category, form, form_title, received, approved, denied, completions, pending, processing_time_months, source_id |
 
-Lookup tables: visa_classes (code, description, category, replaces), countries (as published, standard name), posts (name, country, region, first and last month seen).
+Here visa_type is IV or NIV, and country means country of chargeability or place of birth for IV and nationality for NIV.
+
+Lookup tables: visa_classes (code, visa_type, description, category, replaces), countries (as published, standard name, type: country, territory, travel document or non-nationality), posts (post_id, name, country, region, first and last month seen).
 
 Zero rows are not stored. The Data Manager fills them in when it needs them. For USCIS we only keep the quarter columns, since the fiscal-year-to-date ones can be rebuilt.
 
@@ -69,31 +84,35 @@ Checks: a working URL saves the file and reports ok. A 404 reports broken and ov
 
 What it does: turns one raw file into a plain table. There are three readers.
 
-- State Department PDF: read the text layer with pdfplumber, match each line as `name, visa class, number`, and skip the title, header and "Page N of M" lines. OCR only comes in if a page has no text layer, which we have not seen yet.
-- State Department Excel: skip the two banner rows and read the three columns.
+- State Department PDF: read the text layer with pdfplumber and match each line as `name, visa class, number`, taking the last piece as the number and the piece before it as the class, with no assumption about how long the class code is or what it looks like (NIV has B1/B2, BBBCC and D). Skip the title, header and "Page N of M" lines. OCR only comes in if a page has no text layer, which we have not seen yet.
+- State Department Excel: skip the two banner rows, read the three columns, and stop at the GRAND TOTAL row. Anything below it, like the NIV footnote, is ignored.
 - USCIS All Forms: find the header row, carry the category down from the divider rows, strip the footnote digits off form names, drop the footnote text at the bottom.
 
-All of them read the month and fiscal year out of the title line, and drop the GRAND TOTAL row after using it to check the file.
+All of them read the month and fiscal year out of the title line, and drop the GRAND TOTAL row after using it to check the file. A leading `*` on a name is part of the name, not a footnote marker: the "*Non-Nationality Based Issuances" rows are real data (they add up to 66 issuances in October 2025). The three lines of NIV footnote text on the last PDF page are on a short list of known lines to ignore.
 
-Takes in: file path, source id, report type.
+Takes in: file path, source id, report type (immigrant or non-immigrant, by country or by post).
 
 Gives back: a table (month, fiscal_year, name, visa_class, issuances, plus the printed grand total), or the USCIS form table.
 
-When something is wrong: if the rows don't add up to the GRAND TOTAL, if any line can't be parsed, or if the month can't be found, nothing is returned and the error says which file, page and line. We never pass on a partial table. A password-protected or unreadable PDF returns "cannot open".
+When something is wrong: if the rows don't add up to the GRAND TOTAL, if any line can't be parsed (other than the known footnote lines), or if the month can't be found, nothing is returned and the error says which file, page and line. We never pass on a partial table. A password-protected or unreadable PDF returns "cannot open".
 
-Checks: the October 2021 nationality PDF gives 1,468 rows adding up to 36,245. The January 2022 one gives 1,460 rows and 33,039. The October 2021 post PDF gives 1,271 rows and 36,245. The October 2022 post Excel gives 1,386 rows and 44,750. The October 2025 nationality Excel gives 1,681 rows and 52,400. A copy of a file with one number changed should fail the total check.
+Checks, immigrant visas: the October 2021 nationality PDF gives 1,468 rows adding up to 36,245. The January 2022 one gives 1,460 rows and 33,039. The October 2021 post PDF gives 1,271 rows and 36,245. The October 2022 post Excel gives 1,386 rows and 44,750. The October 2025 nationality Excel gives 1,681 rows and 52,400.
+
+Checks, non-immigrant visas: the October 2021 nationality PDF gives 3,105 rows adding up to 296,442, with its three footnote lines ignored. The October 2025 post Excel gives 3,936 rows and 814,846, and the nationality Excel gives 3,312 rows and 814,846 even though it has a footnote row below the grand total.
+
+A copy of a file with one number changed should fail the total check.
 
 ### 4. Dataset Builder (from #7, "create datasets")
 
-What it does: runs the extractor over every raw file, stacks all the months, applies the lookups (class codes, country names, post to country), and writes the CSVs into `data/processed/`. It also compares the two State Department reports month by month: the grand totals must be equal (a failure if not), and class totals should be equal or very close (a warning if not, since October 2021 differs by one case).
+What it does: runs the extractor over every raw file, stacks all the months, applies the lookups (class codes, country names, post to country), and writes the CSVs into `data/processed/`. It also compares the two State Department reports month by month, separately for immigrant and non-immigrant visas: the grand totals must be equal (a failure if not), and class totals should be equal or very close (a warning if not, since October 2021 differs by one case).
 
 Takes in: extracted tables, the lookup tables, and a list of which sources to include.
 
-Gives back: `iv_by_nationality.csv`, `iv_by_post.csv`, `uscis_all_forms.csv`, and a build report with rows per month, files that failed, and any codes or names that were not in a lookup.
+Gives back: `issuances_by_country.csv`, `issuances_by_post.csv`, `uscis_all_forms.csv`, and a build report with rows per month, files that failed, and any codes or names that were not in a lookup.
 
 When something is wrong: a month that failed extraction is left out and listed in the report, so a gap is never silent. A class code, country or post that is not in a lookup is kept as published and listed as unmapped, not dropped.
 
-Checks: building from the five sample files gives the row counts above. Adding a row with a made-up class code shows up in the unmapped list. Two reports with different grand totals for the same month fail the build for that month.
+Checks: building from the eight sample files (five immigrant, three non-immigrant) gives the row counts above. Adding a row with a made-up class code shows up in the unmapped list. Two reports with different grand totals for the same month fail the build for that month.
 
 ### 5. Metadata Catalog (from #7)
 
@@ -103,19 +122,19 @@ Takes in: the lookup tables (CSV files kept in the repo and edited by hand) and 
 
 Gives back: option lists for a dataset, the description and category for a class code, coverage per dataset, and the date of the last build.
 
-Notes: the class descriptions and the post to country and region mapping don't exist in any file we have, so someone has to write them (about 135 posts). Which old class code maps to which new one (SQ to SQ1 to SQ3 and so on) needs to be confirmed against the State Department's own list of codes before we trust it.
+Notes: the class descriptions and the post to country and region mapping don't exist in any file we have, so someone has to write them (131 to 135 posts in the immigrant reports, 216 in the October 2025 NIV report, and roughly 50 immigrant and 69 NIV class codes). Posts get an id because names like `Osaka/Kobe` can't go in file names. Which old class code maps to which new one (SQ to SQ1 to SQ3 and so on) needs to be confirmed against the State Department's own list of codes before we trust it.
 
 When something is wrong: a class code with no description is shown as the code with "no description yet".
 
-Checks: asking for the options for iv_by_post returns the posts that appear in the data and none that don't.
+Checks: asking for the options for issuances_by_post returns the posts that appear in the data and none that don't.
 
 ### 6. Data Manager
 
 What it does: sits between the CSVs and everything the user sees. It answers two questions: what can I choose from, and give me the rows for this selection. It sums to month, fiscal year or calendar year (story 6 wants 2024, and fiscal years don't line up with that), fills in zero months, attaches citations from the Registry, and builds the download.
 
-Takes in: a dataset name; a country or post (one or several); a visa class or category; a date range; the granularity. Every filter needs a value, and "all" counts as one.
+Takes in: a dataset name; a visa type (immigrant, non-immigrant or both); a country or post (one or several); a visa class or category; a date range; the granularity. Every filter needs a value, and "all" counts as one.
 
-Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these are consular immigrant visa issuances only, so people who adjusted status inside the U.S. are not counted, and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
+Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these count visas issued by consulates only, so people who adjusted status inside the U.S. are not counted, that there are no refusals in them, that immigrant visas are counted by country of chargeability or place of birth and non-immigrant visas by nationality (not always the same thing), and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
 
 Download: a CSV, with the citations in a small text file alongside it so the CSV loads cleanly in pandas and Excel.
 
@@ -137,7 +156,7 @@ The plotting library (plotly or bokeh) is still open, see below. The interface a
 
 ### 8. Web App (#4, #5, #6)
 
-What it does: the page the user actually sees. Dropdowns filled from the Metadata Catalog, a check that every filter has a value (with an error pointing at the missing one), the chart, a download button that only works once the filters are complete, and a Sources page that lists every source with its citation and link.
+What it does: the page the user actually sees. Dropdowns (including immigrant or non-immigrant) filled from the Metadata Catalog, a check that every filter has a value (with an error pointing at the missing one), the chart, a download button that only works once the filters are complete, and a Sources page that lists every source with its citation and link.
 
 Takes in: the user's selections.
 
@@ -153,10 +172,10 @@ The framework (Dash, Streamlit, Panel, or bokeh server) is not chosen yet.
 
 ### An attorney looks at consulates (story 14)
 
-1. The app asks the Metadata Catalog for the options for iv_by_post: posts, visa classes with descriptions, months covered.
-2. The user picks the posts in Central America (the catalog expands the region into posts), the family-based visa classes, and January 2023 to December 2024.
+1. The app asks the Metadata Catalog for the options for issuances_by_post: visa types, posts, visa classes with descriptions, months covered.
+2. The user picks immigrant visas, the posts in Central America (the catalog expands the region into posts), the family-based visa classes, and January 2023 to December 2024.
 3. The app checks that every filter has a value. If one is missing it says which.
-4. The app asks the Data Manager for iv_by_post with those filters, by month.
+4. The app asks the Data Manager for issuances_by_post with those filters (visa type IV), by month.
 5. The Data Manager reads the CSV, filters it, fills in zero months, and returns the table plus the notes and citations.
 6. The app gives the table to the Visualization Manager and shows the line chart, the table version, and the source note.
 7. The user clicks download. The Data Manager returns the CSV and the citation file.
@@ -177,8 +196,8 @@ This is also what story 33 and the social scientist use case ask for, a document
 
 In priority order:
 
-1. Settle the open questions below, especially immigrant only versus also non-immigrant visas.
-2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the codes changed at FY2022/FY2023.
+1. Settle the open questions below, especially whether NIV is part of V1 or comes right after.
+2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the immigrant codes changed at FY2022/FY2023. The visa_type column goes in from the start so adding NIV later does not mean rebuilding anything.
 3. Source Registry and Source Downloader (#12), with the hand-placed file path from the start.
 4. Table Extractor: Excel reader first, then the PDF reader (#11), each with its total check and tests using the sample numbers above. USCIS reader after that.
 5. Dataset Builder with the cross-report check.
@@ -186,15 +205,16 @@ In priority order:
 7. Data Manager.
 8. Visualization Manager (#10) and a bare Web App with the filters and the chart.
 9. Download and the Sources page (#5, #6).
-10. If there is time: USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
+10. Extend to non-immigrant visas: add the NIV sources to the Registry, fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder. This moves earlier if the team decides NIV is in V1, since stories 10, 24 and 25 need it.
+11. If there is time: USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
 
 Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
 
 ## Open questions
 
-1. Immigrant visas only, or non-immigrant too? The title of #12 says both, the 12/3 decision says immigrant visas. Stories 10, 24 and 25 (tourist and F-1 visas) need non-immigrant data.
+1. We plan to extend to non-immigrant visas. Does that happen in V1 or right after? The title of #12 says both, but the 12/3 decision covered immigrant visas only. Stories 10, 24 and 25 (tourist and F-1 visas) need the NIV data. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source either way.
 2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
 3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
 4. Is translation (#6) in V1 or later?
-5. Do raw files go in git? Everything we plan to use is roughly 25 MB in total, so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet.
+5. Do raw files go in git? Immigrant visas plus USCIS come to roughly 25 MB, and NIV would bring it to about 60 MB (a rough guess, we have not seen an NIV by-Post PDF), so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet.
 6. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
