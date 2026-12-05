@@ -22,9 +22,13 @@ All the other non-immigrant codes (67) are in both 22 CFR 41.12 and State's `Non
 
 `seen_in` lists which of our sample months the code appeared in. SI, SQ and CQ only appear in the FY2022 files, before the codes were split into SI1 to SI3 and SQ1 to SQ3.
 
+`reporting_note` is filled in for SI, SQ and CQ only, the three codes where we know the reporting changed. It says to compare by category across the change. We only know the switch happened between January 2022 and October 2022, so the exact month has to come from the full data. BX also shows up only before the switch in our samples, but nothing says it was recoded, so it has no note.
+
+`category` for the EB-5 codes merges the regulation's two headings (petitions filed before and on or after March 15, 2022) into one, so a chart by category doesn't split EB-5 in two. The original heading is kept in `notes`. Non-immigrant codes have no category because 22 CFR 41.12 has no headings.
+
 ## posts.csv
 
-One row per post name in the by-Post reports. `country` comes from Wikipedia's list of U.S. diplomatic missions. Five posts were fixed by hand, and anything unusual is in the `review` column.
+One row per post name in the by-Post reports. `post_id` is a lowercase slug of the name (`osaka-kobe`, `n-djamena`), safe to use in file names, unlike the names themselves. `country` comes from Wikipedia's list of U.S. diplomatic missions. Five posts were fixed by hand, and anything unusual is in the `review` column.
 
 There are two region columns:
 
