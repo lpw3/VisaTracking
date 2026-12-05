@@ -4,6 +4,8 @@ channels:
 dependencies:
 - numpy>=2.5
 - pandas>=3.1.1
+- plotly>=7.0
+- dash>=4.0
 - matplotlib
 - ocrmypdf
 - pdfplumber
