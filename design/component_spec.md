@@ -156,7 +156,7 @@ When something is wrong: an empty table gives a "nothing to plot" message instea
 
 Checks: the Nepal table gives one line per visa class. An empty table gives the message and no figure.
 
-The plotting library (plotly or bokeh) is still open, see below. The interface above does not depend on it.
+The plotting library is Plotly. The interface above does not depend on it.
 
 ### 8. Web App (#4, #5, #6)
 
@@ -170,9 +170,9 @@ When something is wrong: errors from the Data Manager are shown as plain message
 
 Checks: submitting with a missing filter shows an error naming it, runs no query and leaves the download button off. The Sources page links to every source in the Registry. Translating the finished page in Chrome (to Spanish, say) and then changing filters, drawing a chart, triggering an error and downloading a file still works, and codes like IR1 stay as they are.
 
-The framework (Dash, Streamlit, Panel, or bokeh server) is not chosen yet.
+Plotly does not give us dropdowns or error messages by itself, so the app framework (Dash, Streamlit or Panel) is still to be chosen. Dash is made by the company behind Plotly and is built around Plotly charts, so it is the closest fit, but that is not decided.
 
-Translation: V1 relies on the browser's built-in translate (Chrome and others) and does not have a language selector in the page. That covers the translation edge case in #6 and story 11 through the browser instead. To keep it working we set the page language to English, keep all text as real text (the table version of each chart is), write whole sentences in plain English with abbreviations spelled out, and mark visa classes, form numbers and other codes `translate="no"`. Two things we have not tested and need to check once the framework is picked: whether chart titles and legends get translated (this depends on the plotting library), and whether the framework copes with Chrome rewriting its text (React-based ones can throw errors when they next update it).
+Translation: V1 relies on the browser's built-in translate (Chrome and others) and does not have a language selector in the page. That covers the translation edge case in #6 and story 11 through the browser instead. To keep it working we set the page language to English, keep all text as real text (the table version of each chart is), write whole sentences in plain English with abbreviations spelled out, and mark visa classes, form numbers and other codes `translate="no"`. Two things we have not tested and need to check once the framework is picked: whether Plotly's chart titles and legends get translated (Plotly draws its text as SVG, which the browser can usually read, but we have not tried it), and whether the framework copes with Chrome rewriting its text (React-based ones can throw errors when they next update it).
 
 ## How the pieces work together
 
@@ -219,6 +219,6 @@ Tests go in with each component. CI works now, so each one should land with at l
 ## Open questions
 
 1. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source. Do we look for one for V1 or leave those stories out?
-2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
+2. Which app framework. We chose Plotly, but #4 needs dropdowns and error messages, so we need more than a plotting library (Dash is the obvious candidate).
 3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
 4. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
