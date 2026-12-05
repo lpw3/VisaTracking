@@ -50,17 +50,23 @@ These are the tables everything else agrees on.
 
 Here visa_type is IV or NIV, and country means country of chargeability or place of birth for IV and nationality for NIV.
 
-Lookup tables: visa_classes (code, visa_type, description, category, replaces), countries (as published, standard name, type: country, territory, travel document or non-nationality), posts (post_id, name, country, region, first and last month seen).
+Lookup tables, kept as CSV files in `data/lookups/` (first draft in PR #16, with a README there):
+
+- visa_classes: visa_type, code, description, category, reporting_note, source, confidence, notes. It is keyed on visa_type and code together, because E1, E2, E3, F1 and T5 mean different things for immigrant and non-immigrant visas.
+- posts: post_id, post, country, region, plus the UN region, continent and a review column. Region is the UN sub-region except that Mexico has its own, so Central America means Belize, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica and Panama.
+- an alias and flag list for country names, not a table. It joins "China - mainland born" (immigrant) with "China - mainland" (non-immigrant) and "Macau" with "Macau S.A.R.", and flags the entries that are not countries ("*Non-Nationality Based Issuances", "British National Overseas (Hong Kong) Passport", "Palestinian Authority Travel Document").
+
+Each class code's and post's first and last month seen are worked out by the Dataset Builder from every month it loads. They go in the build output and are not edited by hand.
 
 The data files live in git: the raw downloads in `data/raw/` and the built CSVs in `data/processed/`, so a fresh clone has everything. We estimate about 60 MB in total with NIV (a rough guess, we have not seen an NIV by-Post PDF), and the largest single file we have seen is about 1.1 MB, well under GitHub's limits for a single file.
 
-Zero rows are not stored. The Data Manager fills them in when it needs them. For USCIS we only keep the quarter columns, since the fiscal-year-to-date ones can be rebuilt.
+Zero rows are not stored. The Data Manager fills them in as zeros between a class code's (or post's) first and last month seen, and leaves a gap outside that range. Otherwise a retired code like SI would look like it dropped to zero, and so would a post that opened or closed, when really the code or post was not in use. Plotly breaks a line at a gap. For USCIS we only keep the quarter columns, since the fiscal-year-to-date ones can be rebuilt.
 
 ## Components
 
 ### 1. Source Registry (from #7)
 
-What it does: keeps the list of every source we use, with publisher, report name, the URL of each file, format, period covered, citation text, and when we last retrieved it. We can't just build URLs by formula. USCIS files sit under two different folders (`/data/` and `/reports/`) and some have a `_v1` suffix and some don't, and the two October 2021 State Department PDFs we downloaded were named `OCTOBER2021 - ...` and `OCTOBER 2021 - ...`.
+What it does: keeps the list of every source we use, with publisher, report name, the URL of each file, format, period covered, citation text, and when we last retrieved it. We can't just build URLs by formula. USCIS files sit under two different folders (`/data/` and `/reports/`) and some have a `_v1` suffix and some don't, and the two October 2021 State Department PDFs we downloaded were named `OCTOBER2021 - ...` and `OCTOBER 2021 - ...`. The sources behind the lookup tables go in the Registry too (22 CFR 42.11 and 41.12, State's Immigrant and Nonimmigrant Visa Symbols lists, the FY2024 Annual Report's Table II, the Visa Bulletin), so every class description can be traced.
 
 Takes in: source records we enter (publisher, report, URL, format, period, cadence), and, from Raw File Intake, a record of each file we have (name, date retrieved, by hand or by script).
 
@@ -108,13 +114,13 @@ A copy of a file with one number changed should fail the total check.
 
 ### 4. Dataset Builder (from #7, "create datasets")
 
-What it does: runs the extractor over every raw file, stacks all the months, applies the lookups (class codes, country names, post to country), and writes the CSVs into `data/processed/`. It also compares the two State Department reports month by month, separately for immigrant and non-immigrant visas: the grand totals must be equal (a failure if not), and class totals should be equal or very close (a warning if not, since October 2021 differs by one case).
+What it does: runs the extractor over every raw file, stacks all the months, applies the lookups (class codes, the country alias and flag list, post to country), works out each class code's and post's first and last month seen, and writes the CSVs into `data/processed/`. For the SI, SQ and CQ notes it also records the first month the numbered codes (SI1 to SI3, SQ1 to SQ3) appear, so the warning date comes from the data and not from an assumption. It also compares the two State Department reports month by month, separately for immigrant and non-immigrant visas: the grand totals must be equal (a failure if not), and class totals should be equal or very close (a warning if not, since October 2021 differs by one case).
 
 Takes in: extracted tables, the lookup tables, and a list of which sources to include.
 
 Gives back: `issuances_by_country.csv`, `issuances_by_post.csv`, `uscis_all_forms.csv`, and a build report with rows per month, files that failed, and any codes or names that were not in a lookup.
 
-When something is wrong: a month that failed extraction is left out and listed in the report, so a gap is never silent. A class code, country or post that is not in a lookup is kept as published and listed as unmapped, not dropped.
+When something is wrong: a month that failed extraction is left out and listed in the report, so a gap is never silent. A class code, country or post that is not in a lookup is kept as published and listed as unmapped, not dropped. The "Department" entry in the non-immigrant by-Post report is not a post and has no country. It is kept, because the grand total only adds up with it.
 
 Checks: building from the eight sample files (five immigrant, three non-immigrant) gives the row counts above. Adding a row with a made-up class code shows up in the unmapped list. Two reports with different grand totals for the same month fail the build for that month.
 
@@ -126,7 +132,11 @@ Takes in: the lookup tables (CSV files kept in the repo and edited by hand) and 
 
 Gives back: option lists for a dataset, the description and category for a class code, coverage per dataset, and the date of the last build.
 
-Notes: the class descriptions and the post to country and region mapping don't exist in any file we have, so someone has to write them (131 to 135 posts in the immigrant reports, 216 in the October 2025 NIV report, and roughly 50 immigrant and 69 NIV class codes). Posts get an id because names like `Osaka/Kobe` can't go in file names. Which old class code maps to which new one (SQ to SQ1 to SQ3 and so on) needs to be confirmed against the State Department's own list of codes before we trust it.
+Notes: a first draft of the class and post tables is in `data/lookups/` (PR #16). It covers 59 immigrant and 70 non-immigrant class codes and 218 post names (137 immigrant, 216 non-immigrant) from our sample months, so new codes and posts will turn up as we add months. Descriptions come from 22 CFR 42.11 and 41.12, State's symbol lists and the annual report, and each row records how solid its source is. Post ids are lowercase slugs of the name, because names like `Osaka/Kobe` can't go in file names.
+
+The shortened immigrant codes (E1, F4 and so on) are combined versions of State's detailed symbols (E11 to E15 and so on), and their descriptions are the regulation's headings. There is no crosswalk table for the codes that changed between FY2022 and FY2023. SI, SQ and CQ became SI1 to SI3 and SQ1 to SQ3, and we only know the switch happened somewhere between January and October 2022. Those three codes get a `reporting_note`, the original codes are kept, and comparisons across the change should use the category, which stays the same. The regulation's two EB-5 headings are merged into one category. Mexico has its own region, so Central America does not include it.
+
+Still needing a person: `SW`, which we only have from a summary of the FAM, and the 12 posts flagged in the `review` column.
 
 When something is wrong: a class code with no description is shown as the code with "no description yet".
 
@@ -134,15 +144,15 @@ Checks: asking for the options for issuances_by_post returns the posts that appe
 
 ### 6. Data Manager
 
-What it does: sits between the CSVs and everything the user sees. It answers two questions: what can I choose from, and give me the rows for this selection. It sums to month, fiscal year or calendar year (story 6 wants 2024, and fiscal years don't line up with that), fills in zero months, attaches citations from the Registry, and builds the download.
+What it does: sits between the CSVs and everything the user sees. It answers two questions: what can I choose from, and give me the rows for this selection. It sums to month, fiscal year or calendar year (story 6 wants 2024, and fiscal years don't line up with that), fills in zero months within a class code's or post's first and last month seen (and leaves a gap outside it), attaches citations from the Registry, and builds the download.
 
 Takes in: a dataset name; a visa type (immigrant, non-immigrant or both); a country or post (one or several); a visa class or category; a date range; the granularity. Every filter needs a value, and "all" counts as one.
 
-Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these count visas issued by consulates only, so people who adjusted status inside the U.S. are not counted, that there are no refusals in them, that immigrant visas are counted by country of chargeability or place of birth and non-immigrant visas by nationality (not always the same thing), and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
+Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these count visas issued by consulates only, so people who adjusted status inside the U.S. are not counted, that there are no refusals in them, that immigrant visas are counted by country of chargeability or place of birth and non-immigrant visas by nationality (not always the same thing), and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). A class with a reporting note (SI, SQ and CQ) brings the note along. The "Department" entry in the non-immigrant by-Post report has no country, so it is left out of country and region filters but still counted in totals. If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
 
 Download: a CSV, with the citations in a small text file alongside it so the CSV loads cleanly in pandas and Excel.
 
-Checks: Nepal, all classes, calendar 2024 gives twelve months. A post that did not exist in the chosen period gives an empty result with a message. Leaving out the date range returns an error naming the date range.
+Checks: Nepal, all classes, calendar 2024 gives twelve months. A post that did not exist in the chosen period gives an empty result with a message. Leaving out the date range returns an error naming the date range. A retired code like SI shows a gap after its last month, not zeros.
 
 ### 7. Visualization Manager (#10, #4)
 
@@ -152,9 +162,9 @@ Takes in: the table, the chart type, what to color by (class, country or post), 
 
 Gives back: a figure and the table version.
 
-When something is wrong: an empty table gives a "nothing to plot" message instead of a blank chart. If there are more than ten series, show the ten largest and group the rest as "Other", and say so in the legend.
+When something is wrong: an empty table gives a "nothing to plot" message instead of a blank chart. If there are more than ten series, show the ten largest and group the rest as "Other", and say so in the legend. When the selection includes a class with a reporting note and the date range spans the change, a warning goes under the chart, for example "Reporting classifications changed in 2022, compare by category." The date comes from the data.
 
-Checks: the Nepal table gives one line per visa class. An empty table gives the message and no figure.
+Checks: the Nepal table gives one line per visa class. An empty table gives the message and no figure. A line for SI stops at its last month, with the warning under the chart.
 
 The plotting library is Plotly. The interface above does not depend on it.
 
@@ -181,7 +191,7 @@ Translation: V1 relies on the browser's built-in translate (Chrome and others) a
 ### An attorney looks at consulates (story 14)
 
 1. The app asks the Metadata Catalog for the options for issuances_by_post: visa types, posts, visa classes with descriptions, months covered.
-2. The user picks immigrant visas, the posts in Central America (the catalog expands the region into posts), the family-based visa classes, and January 2023 to December 2024.
+2. The user picks immigrant visas, the posts in Central America (the catalog expands the region into posts, and Central America does not include Mexico), the family-based visa classes, and January 2023 to December 2024.
 3. The app checks that every filter has a value. If one is missing it says which.
 4. The app asks the Data Manager for issuances_by_post with those filters (visa type IV), by month.
 5. The Data Manager reads the CSV, filters it, fills in zero months, and returns the table plus the notes and citations.
@@ -205,7 +215,7 @@ This is also what story 33 and the social scientist use case ask for, a document
 In priority order:
 
 1. Settle the open questions below.
-2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the immigrant codes changed at FY2022/FY2023. The visa_type column goes in from the start so adding NIV later does not mean rebuilding anything.
+2. Write down the dataset columns above. A first draft of the lookup tables is in `data/lookups/` (PR #16), so what is left is review (`SW` and the flagged posts) and the country alias and flag list. The visa_type column goes in from the start so immigrant and non-immigrant visas share the same tables.
 3. Source Registry and Raw File Intake (#12): the one-time download of the State Department files (immigrant and non-immigrant) and the USCIS files, a Registry entry for each, and the completeness check. The NIV files are downloaded now so nobody has to go back for them.
 4. Table Extractor: Excel reader first, then the PDF reader (#11), each with its total check and tests using the sample numbers above. USCIS reader after that.
 5. Dataset Builder with the cross-report check.
@@ -213,7 +223,7 @@ In priority order:
 7. Data Manager.
 8. Visualization Manager (#10) and a bare Dash app with the filters and the chart, plus the README steps for running it locally.
 9. Download and the Sources page (#5, #6).
-10. Non-immigrant visas (in V1): fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder on the NIV files. The files are already in from step 3, so only the lookups and checks are new work. Do this as soon as the immigrant pipeline works end to end, before polishing the app. Stories 10, 24 and 25 need it.
+10. Non-immigrant visas (in V1): the NIV class codes are already in the lookups, so add the non-immigrant entries to the country alias and flag list and run the same extractor and builder on the NIV files. The files are already in from step 3, so only that list and the checks are new work. Do this as soon as the immigrant pipeline works end to end, before polishing the app. Stories 10, 24 and 25 need it.
 11. If there is time: fetching the USCIS files automatically, a built-in language selector, and policy events marked on charts.
 
 Later versions: charts for the USCIS data, which answer the wait time and approval rate stories (1 to 4, 11 to 13, 16 to 20); refusal data (stories 7, 8, 9 and part of 25), which needs a source other than these reports; and the V2 estimates.
@@ -222,4 +232,4 @@ Tests go in with each component. CI works now, so each one should land with at l
 
 ## Open questions
 
-1. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
+1. Who reviews the lookup rows that are still flagged (`SW`, and 12 posts like Jerusalem, Hong Kong and Pristina), and who adds new class codes and posts as we load more months?
