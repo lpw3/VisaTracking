@@ -1,7 +1,5 @@
 # Component Specification
 
-Draft for team review. This pulls together the component write-ups from #7 and the workflows from #4, #5 and #6, and adds the pieces nobody had written up yet (Data Manager, Web App). Related issues: #9, #10, #11, #12.
-
 ## Overview
 
 The project has two halves. The build side takes files published by the State Department and USCIS and turns them into clean CSV datasets. The app side lets someone pick filters, see a chart, and download the data with citations.
