@@ -8,7 +8,7 @@ The project has two halves. The build side takes files published by the State De
 
 We are starting with immigrant visas and plan to extend to non-immigrant visas (NIV) once that pipeline works. The State Department publishes the NIV reports in the same layout, so most of the code should be shared. The differences are listed under "What the data looks like".
 
-Build side: Source Registry, Source Downloader, Table Extractor, Dataset Builder, Metadata Catalog.
+Build side: Source Registry, Raw File Intake, Table Extractor, Dataset Builder, Metadata Catalog.
 App side: Data Manager, Visualization Manager, Web App.
 
 ## What the data looks like
@@ -60,25 +60,27 @@ Zero rows are not stored. The Data Manager fills them in when it needs them. For
 
 What it does: keeps the list of every source we use, with publisher, report name, the URL of each file, format, period covered, citation text, and when we last retrieved it. We can't just build URLs by formula. USCIS files sit under two different folders (`/data/` and `/reports/`) and some have a `_v1` suffix and some don't, and the two October 2021 State Department PDFs we downloaded were named `OCTOBER2021 - ...` and `OCTOBER 2021 - ...`.
 
-Takes in: source records we enter (publisher, report, URL, format, period, cadence), and link status reports from the Downloader.
+Takes in: source records we enter (publisher, report, URL, format, period, cadence), and, from Raw File Intake, a record of each file we have (name, date retrieved, by hand or by script).
 
-Gives back: the active source list to the Downloader (id, URL, format); citation text and link for a source id to the Dataset Builder, Data Manager and Sources page.
+Gives back: the list of expected files to Raw File Intake (id, URL, format, month); citation text and link for a source id to the Dataset Builder, Data Manager and Sources page.
 
 When something is wrong: a record missing a required field is rejected and the field is named. A duplicate URL gives a warning pointing at the existing record. A broken link is marked "link broken" and we keep the last working URL and file. A source not checked successfully within one cadence period is marked "possibly stale".
 
-Checks: a valid record returns a citation with title, publisher, period and link. A record with no URL is rejected with "URL required". The Downloader only ever gets active sources.
+Checks: a valid record returns a citation with title, publisher, period and link. A record with no URL is rejected with "URL required". Raw File Intake only ever gets active sources.
 
-### 2. Source Downloader (#12)
+### 2. Raw File Intake (#12)
 
-What it does: for each active source, downloads the file into `data/raw/` and reports whether the link worked. For index pages (the USCIS listing) it reads the page to find the file links. Files can also be dropped into `data/raw/` by hand and registered as manual. We need that because a quick scripted request to travel.state.gov was refused with a 403 while the same files download fine in a browser.
+What it does: gets the downloaded files into `data/raw/` and checks that we have all of them. The State Department files are downloaded by hand, because a quick scripted request to travel.state.gov was refused with a 403 while the same files download fine in a browser. So the work here is a fixed place for the files, a Registry entry for each one, and a check that compares the months we expect against the files that are actually there. File names are not consistent (`OCTOBER2021 - ...` and `OCTOBER 2021 - ...`), so the check goes by the month printed inside each file, using the same title-line reader as the Table Extractor, not by the file name.
 
-Takes in: the active source list.
+Fetching files automatically is left for later. The USCIS listing page can be read by script to find its file links (the URLs don't follow a pattern, so the links have to be read from the page). If we add that, it plugs in here and nothing else in the pipeline changes.
 
-Gives back: raw files under `data/raw/<source_id>/`, and a status per file (ok or HTTP code, size, time) back to the Registry.
+Takes in: the files we download, and the list of expected months and reports from the Source Registry.
 
-When something is wrong: a 403 or 404 is recorded and any existing raw file is left alone. The log says to download the file by hand and where to put it. A partial download is thrown away.
+Gives back: raw files under `data/raw/<source_id>/`, a record of each file for the Registry (name, month found inside it, size, date retrieved, by hand or by script), and a list of files that are missing, duplicated or unexpected.
 
-Checks: a working URL saves the file and reports ok. A 404 reports broken and overwrites nothing. A hand-placed file shows up as manual.
+When something is wrong: a month with no file is listed as missing and shows up in the build report. Two files for the same month and report are listed as duplicates, and neither is used until someone picks one. A file whose month we don't expect is listed as unexpected. Nothing is overwritten or deleted.
+
+Checks: a folder with a file for every expected month reports nothing missing. Taking one file out reports that month as missing. Two copies of the same month are listed as duplicates. `OCTOBER2021 - ...` and `OCTOBER 2021 - ...` are both recognized as October 2021.
 
 ### 3. Table Extractor (#11)
 
@@ -185,7 +187,7 @@ If nothing matches in step 5, the user sees "no issuances for this selection" an
 ### A maintainer adds a new month
 
 1. The new file's URL goes into the Source Registry.
-2. The Downloader fetches it into `data/raw/`. If the site refuses, the file is downloaded by hand and dropped in.
+2. The file is downloaded (by hand for the State Department files) and dropped into `data/raw/`. Raw File Intake records it and checks that nothing is missing or duplicated.
 3. The Table Extractor reads it and checks it against its own GRAND TOTAL.
 4. The Dataset Builder rebuilds the CSVs, compares the two reports for that month, and writes the build report.
 5. The Metadata Catalog picks up the new month and the app shows it.
@@ -198,7 +200,7 @@ In priority order:
 
 1. Settle the open questions below, especially whether NIV is part of V1 or comes right after.
 2. Write down the dataset columns above and start the lookup tables. The visa class table comes first because the immigrant codes changed at FY2022/FY2023. The visa_type column goes in from the start so adding NIV later does not mean rebuilding anything.
-3. Source Registry and Source Downloader (#12), with the hand-placed file path from the start.
+3. Source Registry and Raw File Intake (#12): the one-time download of the State Department and USCIS files, a Registry entry for each, and the completeness check.
 4. Table Extractor: Excel reader first, then the PDF reader (#11), each with its total check and tests using the sample numbers above. USCIS reader after that.
 5. Dataset Builder with the cross-report check.
 6. Metadata Catalog.
@@ -206,7 +208,7 @@ In priority order:
 8. Visualization Manager (#10) and a bare Web App with the filters and the chart.
 9. Download and the Sources page (#5, #6).
 10. Extend to non-immigrant visas: add the NIV sources to the Registry, fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder. This moves earlier if the team decides NIV is in V1, since stories 10, 24 and 25 need it.
-11. If there is time: USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
+11. If there is time: fetching the USCIS files automatically, USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
 
 Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
 
@@ -216,5 +218,5 @@ Tests go in with each component. CI works now, so each one should land with at l
 2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
 3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
 4. Is translation (#6) in V1 or later?
-5. Do raw files go in git? Immigrant visas plus USCIS come to roughly 25 MB, and NIV would bring it to about 60 MB (a rough guess, we have not seen an NIV by-Post PDF), so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet.
+5. Do raw files go in git? Immigrant visas plus USCIS come to roughly 25 MB, and NIV would bring it to about 60 MB (a rough guess, we have not seen an NIV by-Post PDF), so size probably does not force a hosting decision (this was the open edge case in #7). The `.gitignore` does not cover data files yet. Since the files are downloaded by hand, they also have to live somewhere the whole team can reach, or only the person who downloaded them can rebuild the data.
 6. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
