@@ -168,9 +168,11 @@ Gives back: the page, and the downloaded files.
 
 When something is wrong: errors from the Data Manager are shown as plain messages. If nothing matches we suggest widening the date range.
 
-Checks: submitting with a missing filter shows an error naming it, runs no query and leaves the download button off. The Sources page links to every source in the Registry.
+Checks: submitting with a missing filter shows an error naming it, runs no query and leaves the download button off. The Sources page links to every source in the Registry. Translating the finished page in Chrome (to Spanish, say) and then changing filters, drawing a chart, triggering an error and downloading a file still works, and codes like IR1 stay as they are.
 
 The framework (Dash, Streamlit, Panel, or bokeh server) is not chosen yet.
+
+Translation: V1 relies on the browser's built-in translate (Chrome and others) and does not have a language selector in the page. That covers the translation edge case in #6 and story 11 through the browser instead. To keep it working we set the page language to English, keep all text as real text (the table version of each chart is), write whole sentences in plain English with abbreviations spelled out, and mark visa classes, form numbers and other codes `translate="no"`. Two things we have not tested and need to check once the framework is picked: whether chart titles and legends get translated (this depends on the plotting library), and whether the framework copes with Chrome rewriting its text (React-based ones can throw errors when they next update it).
 
 ## How the pieces work together
 
@@ -210,7 +212,7 @@ In priority order:
 8. Visualization Manager (#10) and a bare Web App with the filters and the chart.
 9. Download and the Sources page (#5, #6).
 10. Non-immigrant visas (in V1): fill in the NIV class codes and the non-country nationality entries in the lookups, and run the same extractor and builder on the NIV files. The files are already in from step 3, so only the lookups and checks are new work. Do this as soon as the immigrant pipeline works end to end, before polishing the app. Stories 10, 24 and 25 need it.
-11. If there is time: fetching the USCIS files automatically, USCIS charts, a translation option, policy events marked on charts, and the V2 estimates.
+11. If there is time: fetching the USCIS files automatically, USCIS charts, a built-in language selector, policy events marked on charts, and the V2 estimates.
 
 Tests go in with each component. CI works now, so each one should land with at least a test using a sample file.
 
@@ -219,5 +221,4 @@ Tests go in with each component. CI works now, so each one should land with at l
 1. These reports only count issuances, so the stories that need refusals (7, 8, 9 and part of 25) need another source. Do we look for one for V1 or leave those stories out?
 2. Plotly or bokeh, and which app framework. #4 needs dropdowns and error messages, so we need more than a plotting library.
 3. Wait times and approval rates (stories 1 to 4, 11 to 13, 16 to 20) can only come from the USCIS data, which we load but do not chart in V1. Do we want to revisit that? The USCIS file is one clean sheet per quarter, so it may be less work than it sounds.
-4. Is translation (#6) in V1 or later?
-5. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
+4. Where do the visa class descriptions and the post to country mapping come from, and who writes them?
