@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64.0", "wheel", "setuptools_scm>=8.1"]
+requires = ["setuptools>=77.0", "wheel", "setuptools_scm>=8.1"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -13,6 +13,7 @@ authors = [
 ]
 description = "Tool for public use data and visualization on visas in the US"
 readme = "README.md"
+license = "CC0-1.0"
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.5",
@@ -20,6 +21,7 @@ dependencies = [
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "License :: Creative Commons :: CCO-1.0",
     "Operating System :: OS Independent",
 ]
+
+[tool.setuptools_scm]
