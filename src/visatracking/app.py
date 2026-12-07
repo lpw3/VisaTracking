@@ -147,7 +147,7 @@ def code_names():
 
 
 def code_name(code):
-    return code_names().get(code, "(not in the lookup table yet)")
+    return code_names().get(code, "(no name available)")
 
 
 @lru_cache
