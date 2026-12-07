@@ -21,10 +21,22 @@ dependencies = [
     "plotly>=7.0",
     "dash>=4.0",
     "openpyxl>=3.1",
+    "pdfplumber>=0.11",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
 ]
 
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff"]
+
 [tool.setuptools_scm]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "SIM", "UP"]
+# the formatter handles code, and a few comments are a bit long
+ignore = ["E501"]
