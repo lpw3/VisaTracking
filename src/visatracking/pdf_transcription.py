@@ -1,14 +1,24 @@
 """Extract IV issuance data from monthly PDF reports into a CSV."""
 
-import re
 import csv
+import re
 from pathlib import Path
+
 import pdfplumber
 
 MONTHS = {
-    "JANUARY": 1, "FEBRUARY": 2, "MARCH": 3, "APRIL": 4,
-    "MAY": 5, "JUNE": 6, "JULY": 7, "AUGUST": 8,
-    "SEPTEMBER": 9, "OCTOBER": 10, "NOVEMBER": 11, "DECEMBER": 12,
+    "JANUARY": 1,
+    "FEBRUARY": 2,
+    "MARCH": 3,
+    "APRIL": 4,
+    "MAY": 5,
+    "JUNE": 6,
+    "JULY": 7,
+    "AUGUST": 8,
+    "SEPTEMBER": 9,
+    "OCTOBER": 10,
+    "NOVEMBER": 11,
+    "DECEMBER": 12,
 }
 
 # Visa class: 1–3 uppercase letters optionally followed by a digit or letter
@@ -35,9 +45,7 @@ def _should_skip(line: str) -> bool:
         if pat.match(stripped):
             return True
     # Skip the month/year header line like "January 2022 (FY 2022)"
-    if re.match(r"^[A-Z][a-z]+ \d{4}", stripped):
-        return True
-    return False
+    return bool(re.match(r"^[A-Z][a-z]+ \d{4}", stripped))
 
 
 def _parse_line(line: str) -> tuple[str, str, int] | None:
@@ -96,14 +104,16 @@ def extract_pdf(path: Path) -> list[dict]:
                 if result is None:
                     continue
                 location, visa_class, issuances = result
-                rows.append({
-                    "year": year,
-                    "month": month,
-                    "report_type": report_type,
-                    "location": location,
-                    "visa_class": visa_class,
-                    "issuances": issuances,
-                })
+                rows.append(
+                    {
+                        "year": year,
+                        "month": month,
+                        "report_type": report_type,
+                        "location": location,
+                        "visa_class": visa_class,
+                        "issuances": issuances,
+                    }
+                )
     return rows
 
 
@@ -136,7 +146,9 @@ def extract_all(pdf_dir: Path, output_csv: Path) -> None:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Extract IV issuance data from monthly PDFs.")
+    parser = argparse.ArgumentParser(
+        description="Extract IV issuance data from monthly PDFs."
+    )
     parser.add_argument(
         "--pdf-dir",
         type=Path,
