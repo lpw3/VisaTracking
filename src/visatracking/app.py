@@ -37,6 +37,9 @@ GROUPS = [
     ("Diversity lottery", "Diversity"),
     ("Special immigrants", "Special"),
 ]
+# every code that is not in one of the groups above
+OTHER = "Other"
+GROUP_NAMES = [name for name, _ in GROUPS] + [OTHER]
 GROUP_HELP = [
     (
         "Immediate relatives",
@@ -54,6 +57,12 @@ GROUP_HELP = [
         "Several small groups, including Afghan and Iraqi interpreters and "
         "others who worked for the U.S. government, returning residents and "
         "religious workers.",
+    ),
+    (
+        OTHER,
+        "A few small codes that are not in a group above, such as Vietnam "
+        "Amerasian immigrants. Some are not in our lookup table yet, so they "
+        "have no name. They are counted here so the groups add up to all visa types.",
     ),
 ]
 
@@ -115,13 +124,19 @@ def visa_class_codes():
     The names are the groups (Employment), the categories inside them
     (Employment 1st Preference (Priority Workers)) and the single codes (IR1).
     """
-    codes = {name: [] for name, _ in GROUPS}
+    codes = {name: [] for name in GROUP_NAMES}
     for row in read_lookup().itertuples():
         codes.setdefault(row.category, []).append(row.code)
         codes[row.code] = [row.code]
         for name, start in GROUPS:
             if row.category.startswith(start):
                 codes[name].append(row.code)
+
+    # the codes in the data that no group has, so the groups add up to everything
+    taken = {code for name, _ in GROUPS for code in codes[name]}
+    codes[OTHER] = sorted(codes_in_data() - taken)
+    for code in codes[OTHER]:
+        codes[code] = [code]
     return codes
 
 
@@ -129,6 +144,10 @@ def visa_class_codes():
 def code_names():
     """{visa class code: its name}, made from the lookup table."""
     return read_lookup().set_index("code")["description"].to_dict()
+
+
+def code_name(code):
+    return code_names().get(code, "(not in the lookup table yet)")
 
 
 @lru_cache
@@ -143,6 +162,8 @@ def categories_in(group):
 
     Only categories that have some data are listed.
     """
+    if group == OTHER:
+        return []
     start = dict(GROUPS)[group]
     found = []
     for category in sorted(read_lookup()["category"].unique()):
@@ -342,7 +363,7 @@ def menu_label(name, hint):
 def group_options():
     """The visa type menu. Each group has its biggest codes beside its name."""
     options = [{"label": ALL_TYPES, "value": ALL_TYPES}]
-    for name, _ in GROUPS:
+    for name in GROUP_NAMES:
         label = menu_label(name, codes_hint(name))
         options.append({"label": label, "value": name, "search": name})
     return options
@@ -365,21 +386,19 @@ def category_options(group):
             options.append({"label": label, "value": category, "search": name})
         return options
 
-    names = code_names()
     for code in visa_class_codes()[group]:
         if code in codes_in_data():
-            label = menu_label(code, names[code])
+            label = menu_label(code, code_name(code))
             options.append(
-                {"label": label, "value": code, "search": f"{code} {names[code]}"}
+                {"label": label, "value": code, "search": f"{code} {code_name(code)}"}
             )
     return options if len(options) > 2 else options[:1]
 
 
 def code_list(group):
     """Every code in a group with its name, in a section that opens."""
-    names = code_names()
     rows = [
-        html.Tr([html.Td(code, className="code"), html.Td(names[code])])
+        html.Tr([html.Td(code, className="code"), html.Td(code_name(code))])
         for code in visa_class_codes()[group]
     ]
     return html.Details(
