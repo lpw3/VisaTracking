@@ -115,6 +115,24 @@ def visa_class_codes():
 
 
 @lru_cache
+def code_names():
+    """{visa class code: its name}, made from the lookup table."""
+    path = data_manager.LOOKUP_FOLDER / "visa_classes.csv"
+    lookup = pd.read_csv(path, keep_default_na=False)
+    lookup = lookup[lookup["visa_type"] == "IV"]
+    return lookup.set_index("code")["description"].to_dict()
+
+
+@lru_cache
+def top_codes(group, how_many):
+    """The codes in a group with the most visas issued, biggest first."""
+    data = data_manager.load_data("country")
+    data = data[data["visa_class"].isin(visa_class_codes()[group])]
+    totals = data.groupby("visa_class")["issuances"].sum()
+    return list(totals.sort_values(ascending=False).index[:how_many])
+
+
+@lru_cache
 def country_names():
     names = data_manager.load_data("country")["name"].unique()
     return sorted(name for name in names if name not in NOT_COUNTRIES)
@@ -166,12 +184,12 @@ def hero_text(place, group, fy):
     total = table["issuances"].sum()
 
     who = "all countries" if place == ALL_COUNTRIES else place
-    kind = "" if group == ALL_TYPES else group.lower() + " "
+    only = "" if group == ALL_TYPES else f", {group.lower()} only"
     months = count_months(start, end)
     partial = f" ({months} of 12 months so far)" if months < 12 else ""
     sentence = (
-        f"{kind}immigrant visas issued to people from {who} in fiscal year {fy}, "
-        f"{start:%b %Y} to {end:%b %Y}{partial}."
+        f"immigrant visas issued to people from {who} in fiscal year {fy}, "
+        f"{start:%b %Y} to {end:%b %Y}{partial}{only}."
     )
 
     # compare with the same months a year earlier
@@ -280,10 +298,34 @@ def number_column(name, specifier):
     }
 
 
+def group_options():
+    """The visa type menu. Each group has its biggest codes beside its name."""
+    options = [{"label": ALL_TYPES, "value": ALL_TYPES}]
+    for name, _ in GROUPS:
+        codes = ", ".join(top_codes(name, 4))
+        label = html.Span([name, html.Span(f"  {codes}, ...", className="codes")])
+        options.append({"label": label, "value": name, "search": name})
+    return options
+
+
+def code_list(group):
+    """Every code in a group with its name, in a section that opens."""
+    names = code_names()
+    rows = [
+        html.Tr([html.Td(code, className="code"), html.Td(names[code])])
+        for code in visa_class_codes()[group]
+    ]
+    return html.Details(
+        [
+            html.Summary(f"Show the {len(rows)} codes"),
+            html.Table(html.Tbody(rows), className="codes-table"),
+        ]
+    )
+
+
 def make_layout():
     first, last = find_months()
     countries = [ALL_COUNTRIES] + country_names()
-    groups = [ALL_TYPES] + [name for name, _ in GROUPS]
     years = []
     for fy in fiscal_years():
         start, end = year_months(fy)
@@ -326,7 +368,10 @@ def make_layout():
                         [
                             html.Label("Visa type", htmlFor="group"),
                             dcc.Dropdown(
-                                groups, ALL_TYPES, id="group", clearable=False
+                                group_options(),
+                                ALL_TYPES,
+                                id="group",
+                                clearable=False,
                             ),
                         ],
                         className="field",
@@ -466,7 +511,10 @@ def make_layout():
                                 [
                                     item
                                     for name, text in GROUP_HELP
-                                    for item in (html.Dt(name), html.Dd(text))
+                                    for item in (
+                                        html.Dt(name),
+                                        html.Dd([text, code_list(name)]),
+                                    )
                                 ]
                             ),
                         ]
