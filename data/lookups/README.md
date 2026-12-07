@@ -1,6 +1,6 @@
 # Lookup tables
 
-First draft of the two lookup tables the Metadata Catalog needs (see `design/component_spec.md`). They were built from the sample files we downloaded, so they only list the codes and posts that showed up in those months (Oct 2021, Jan 2022, Oct 2022, Oct 2025). New ones will turn up as we add months. The Dataset Builder's unmapped list is supposed to catch them.
+First draft of the two lookup tables the Metadata Catalog needs (see `design/component_spec.md`). They were built from the sample files we downloaded, so they only list the codes and posts that showed up in those months (Oct 2021, Jan 2022, Oct 2022, Oct 2025). New ones will turn up as we add months. The Dataset Builder's unmapped list is supposed to catch them. Later we checked every code in the full data (53 months) against the table and added the 21 that were missing. Only one is left, see below.
 
 ## visa_classes.csv
 
@@ -16,7 +16,11 @@ One row per `visa_type` and `code`. The same code can mean different things for 
 - `State announcement`: C4/D3 (NIV). A new combined transit and crewmember class for lightering vessels. State announced it in September 2024, 9 FAM 402.8 covers it, and the FY2024 Annual Report's Table XV(B) lists it as "Combination lightering and transit". We read these through a law-firm summary and web search, not on State's own pages, which are blocked for scripts. It is not in the regulation text or the Nonimmigrant Visa Symbols legend we have, and it only shows up in our 2025 sample. The description is a descriptive label, not a verbatim title.
 - `State source (via search)`: SW (IV). Defined in 9 FAM 502.5-12(B) as the surviving family of an SQ1-eligible person. We have not opened the FAM page. In our Oct 2025 sample it appears only for Afghanistan, next to SQ1 to SQ3, which fits. The description is not a verbatim title.
 
-No row is marked `needs review` right now. SW is the only row still worth checking if someone gets access to the FAM page.
+- `inferred from State legend`: like `inferred from regulation`, but for codes whose numbered symbols are in State's `Immigrant Visa Symbols 2024` legend and not in the regulation text we used. These are NH, NR, NU, RH, RI, RR and RU (EB-5 investors, with spouse and children), BC, SF, SG and SK (Employment 4th preference), and B2A and B2B. B2A and B2B work like C2A, F2A and F2B, where State's reports use a letter for the numbered symbols: B2A is B21 to B23 and B2B is B24 and B25. The legend writes SF, SG and SK with a dash in the older FY2000 list (SF-1), and the data has no digit at all.
+- `federal source (via search)`: CQ1 to CQ3. USCIS, HHS ORR and AILA guidance, as shown in search results (we did not open those pages), says these are the class codes for Afghan special immigrants admitted as conditional permanent residents under the medical exam waiver. We did not find a source that spells out what 1, 2 and 3 mean, so we took it from SQ1 to SQ3 (principal, spouse, child). They are in the SQ family: CQ stops after June 2022 and CQ1 to CQ3 start in July 2022, the month SQ became SQ1 to SQ3.
+- `inferred, please check`: E4. It is not a symbol in 22 CFR 42.11 or in the legend. State's own PDFs print it between E3 and EW, and only from Dec 2021 to Aug 2022, so it is an employment class, and a State chart found by web search (the link no longer works) names an E4 category for Employment 4th preference. We have no legend to confirm it.
+
+SW is still worth checking if someone gets access to the FAM page. E4 is a guess from where State prints it. SSC (3 visas, Republic of the Congo, Aug 2022, in the PDF extract only) is the one code in the data that is not in the table, because we could not find it in any legend or search result. It may be a misprint in State's PDF. Until it is found it shows up under Other in the app.
 
 All the other non-immigrant codes (67) are in both 22 CFR 41.12 and State's `Nonimmigrant Visa Symbols` legend, which is why their `source` names both.
 
