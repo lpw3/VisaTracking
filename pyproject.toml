@@ -31,6 +31,9 @@ classifiers = [
 [project.optional-dependencies]
 dev = ["pytest", "pytest-cov", "ruff"]
 
+[tool.setuptools.package-data]
+visatracking = ["assets/*.css"]
+
 [tool.setuptools_scm]
 
 [tool.ruff]
