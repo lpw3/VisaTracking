@@ -55,14 +55,22 @@ def message_figure(text):
     return fig
 
 
-def style_figure(fig, title):
-    """Fonts, colors and spacing that every chart shares."""
+def style_figure(fig, title, source_note=""):
+    """Fonts, colors and spacing that every chart shares.
+
+    There is extra room under the chart only if it has a source note.
+    """
     fig.update_layout(
         font={"family": FONT, "size": 13, "color": INK_2},
         title={"font": {"size": 16, "color": INK}, "x": 0},
         paper_bgcolor=SURFACE,
         plot_bgcolor=SURFACE,
-        margin={"l": 60, "r": 24, "t": 80 if title else 40, "b": 96},
+        margin={
+            "l": 60,
+            "r": 24,
+            "t": 80 if title else 40,
+            "b": 96 if source_note else 50,
+        },
         hoverlabel={"bgcolor": SURFACE, "bordercolor": AXIS, "font": {"color": INK}},
     )
     return fig
@@ -162,7 +170,7 @@ def line_chart(table, color_by="visa_class", title="", source_note="", color_map
         labels={"period": "", "issuances": "Visas issued", color_by: ""},
     )
     fig.update_traces(line_width=2, hovertemplate="%{y:,.0f}")
-    style_figure(fig, title)
+    style_figure(fig, title, source_note)
     fig.update_layout(
         hovermode="x unified",
         showlegend=len(names) > 1,  # one line is named by the title
@@ -206,7 +214,7 @@ def bar_chart(table, by="name", title="", source_note=""):
         )
     )
     fig.update_layout(title={"text": title}, bargap=0.4)
-    style_figure(fig, title)
+    style_figure(fig, title, source_note)
     # the numbers are written on the bars, so the x axis is not needed
     fig.update_xaxes(visible=False, range=[0, bars["issuances"].max() * 1.15])
     fig.update_yaxes(autorange="reversed", automargin=True, ticks="")
