@@ -25,14 +25,16 @@ def read_one_file(path):
     df["name"] = df["name"].str.strip()            # remove extra spaces, make sure issances are whole numbers
     df["issuances"] = df["issuances"].astype(int)  
 
-    # Check: the rows should add up to the file's own GRAND TOTAL
+    # Check that rows add up to the file's GRAND TOTAL
     if df["issuances"].sum() != total:
         raise ValueError(f"{path.name}: rows add up to {df['issuances'].sum()}, GRAND TOTAL is {total}")
 
-    # The file name starts with the month, e.g. "OCTOBER 2022 - IV Issuances ...", "October 2022" -> 10/2022
-    month_text = path.name.split(" - ")[0]                     
-    df["month"] = pd.to_datetime(month_text, format="%B %Y")   
-    df["source_file"] = path.name                              
+    # The file name starts with the month, e.g. "OCTOBER 2022 - IV Issuances ..."; convert to columns "year" and "month" in final csv
+    month_text = path.name.split(" - ")[0]                  
+    date = pd.to_datetime(month_text, format="%B %Y")       
+    df["year"] = date.year                                  
+    df["month"] = date.month                                
+    df["source_file"] = path.name                           
     return df
 
 #list matching files; read each one into a table; stack tables into one
@@ -42,8 +44,8 @@ def combine(pattern, name_column, output_name):
     tables = [read_one_file(f) for f in files]         
     combined = pd.concat(tables, ignore_index=True)    
     combined = combined.rename(columns={"name": name_column})  # "name" -> "post" or "country"
-    combined = combined[["month", name_column, "visa_class", "issuances", "source_file"]]  # set column order
-    combined = combined.sort_values(["month", name_column, "visa_class"])                 # sort the rows
+    combined = combined[["year", "month", name_column, "visa_class", "issuances", "source_file"]]  # set column order
+    combined = combined.sort_values(["year", "month", name_column, "visa_class"])                  # sort the rows
     combined.to_csv(OUTPUT_FOLDER / output_name, index=False)   # save; index=False leaves out row numbers
     print(f"{output_name}: {len(files)} files, {len(combined)} rows, {combined['issuances'].sum()} issuances")
 
