@@ -10,4 +10,6 @@ dependencies:
 - ocrmypdf
 - pdfplumber
 - pytest
+- pytest-cov
+- ruff
 - openpyxl

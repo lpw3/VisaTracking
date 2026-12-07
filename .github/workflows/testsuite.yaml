@@ -1,7 +1,31 @@
 name: Tests
-on: [push, pull_request]
+
+# Run on pushes to main and on every pull request. Running on every push to
+# every branch as well just made two copies of the same run for a PR.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# a new push to the same branch cancels the run that is still going
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # the ruff version is pinned so the results do not change by themselves
+      - name: Check the code with ruff
+        run: pipx run --spec ruff==0.17.6 ruff check .
+
+      - name: Check the formatting with ruff
+        run: pipx run --spec ruff==0.17.6 ruff format --check .
+
   tests:
     env:
       ENV_NAME: visaenv
@@ -18,6 +42,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
         python-version: ["3.12", "3.13", "3.14"]
+        exclude:
+          # macOS runners are scarce and sometimes never start, which turned
+          # whole runs red. Linux and Windows cover all three Python versions,
+          # so macOS only runs one.
+          - os: macos-latest
+            python-version: "3.12"
+          - os: macos-latest
+            python-version: "3.14"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,4 +77,4 @@ jobs:
         run: pip install --no-deps .
 
       - name: Run Tests
-        run: pytest
+        run: pytest --cov=visatracking --cov-report=term-missing
