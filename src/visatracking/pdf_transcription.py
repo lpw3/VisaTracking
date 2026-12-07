@@ -1,1 +1,153 @@
+"""Extract IV issuance data from monthly PDF reports into a CSV."""
 
+import re
+import csv
+from pathlib import Path
+import pdfplumber
+
+MONTHS = {
+    "JANUARY": 1, "FEBRUARY": 2, "MARCH": 3, "APRIL": 4,
+    "MAY": 5, "JUNE": 6, "JULY": 7, "AUGUST": 8,
+    "SEPTEMBER": 9, "OCTOBER": 10, "NOVEMBER": 11, "DECEMBER": 12,
+}
+
+# Visa class: 1–3 uppercase letters optionally followed by a digit or letter
+VISA_CLASS_RE = re.compile(r"^[A-Z]{1,3}[0-9]?[A-Z]?$")
+NUMBER_RE = re.compile(r"^[\d,]+$")
+
+SKIP_PATTERNS = [
+    re.compile(r"^Immigrant Visa Issuances"),
+    re.compile(r"^by Foreign State"),
+    re.compile(r"^or Place of Birth"),
+    re.compile(r"^Post\s+Visa Class\s+Issuances"),
+    re.compile(r"^Foreign State"),
+    re.compile(r"^Page \d+ of \d+"),
+    re.compile(r"^GRAND TOTAL"),
+    re.compile(r"^\(FY \d{4}\)"),
+]
+
+
+def _should_skip(line: str) -> bool:
+    stripped = line.strip()
+    if not stripped:
+        return True
+    for pat in SKIP_PATTERNS:
+        if pat.match(stripped):
+            return True
+    # Skip the month/year header line like "January 2022 (FY 2022)"
+    if re.match(r"^[A-Z][a-z]+ \d{4}", stripped):
+        return True
+    return False
+
+
+def _parse_line(line: str) -> tuple[str, str, int] | None:
+    """Return (location, visa_class, issuances) or None if line is not a data row."""
+    parts = line.strip().rsplit(None, 2)
+    if len(parts) != 3:
+        return None
+    location, visa_class, issuances_str = parts
+    if not VISA_CLASS_RE.match(visa_class):
+        return None
+    if not NUMBER_RE.match(issuances_str):
+        return None
+    return location, visa_class, int(issuances_str.replace(",", ""))
+
+
+def _parse_filename(path: Path) -> tuple[int, int, str] | None:
+    """Return (month, year, report_type) parsed from the PDF filename."""
+    stem = path.stem  # e.g. "JANUARY 2022 - IV Issuances by Post and Visa Class"
+    # Normalize spacing variations like "JANUARY2022"
+    stem = re.sub(r"([A-Z]{3,})(\d{4})", r"\1 \2", stem)
+
+    month_match = re.match(r"([A-Z]+)\s+(\d{4})", stem)
+    if not month_match:
+        return None
+    month_name, year_str = month_match.group(1), month_match.group(2)
+    month = MONTHS.get(month_name)
+    if month is None:
+        return None
+    year = int(year_str)
+
+    if "by Post" in path.stem:
+        report_type = "post"
+    elif "FSC" in path.stem or "Place of Birth" in path.stem:
+        report_type = "fsc"
+    else:
+        report_type = "unknown"
+
+    return month, year, report_type
+
+
+def extract_pdf(path: Path) -> list[dict]:
+    """Extract all data rows from a single PDF, returning a list of dicts."""
+    parsed = _parse_filename(path)
+    if parsed is None:
+        raise ValueError(f"Could not parse filename: {path.name}")
+    month, year, report_type = parsed
+
+    rows = []
+    with pdfplumber.open(path) as pdf:
+        for page in pdf.pages:
+            text = page.extract_text() or ""
+            for line in text.splitlines():
+                if _should_skip(line):
+                    continue
+                result = _parse_line(line)
+                if result is None:
+                    continue
+                location, visa_class, issuances = result
+                rows.append({
+                    "year": year,
+                    "month": month,
+                    "report_type": report_type,
+                    "location": location,
+                    "visa_class": visa_class,
+                    "issuances": issuances,
+                })
+    return rows
+
+
+def extract_all(pdf_dir: Path, output_csv: Path) -> None:
+    """Extract all PDFs in pdf_dir and write combined results to output_csv."""
+    pdf_files = sorted(pdf_dir.glob("*.pdf"))
+    if not pdf_files:
+        raise FileNotFoundError(f"No PDFs found in {pdf_dir}")
+
+    all_rows = []
+    for pdf_path in pdf_files:
+        print(f"Processing: {pdf_path.name}")
+        try:
+            rows = extract_pdf(pdf_path)
+            all_rows.extend(rows)
+            print(f"  → {len(rows)} rows")
+        except Exception as exc:
+            print(f"  ERROR: {exc}")
+
+    fieldnames = ["year", "month", "report_type", "location", "visa_class", "issuances"]
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    with open(output_csv, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(all_rows)
+
+    print(f"\nWrote {len(all_rows):,} rows to {output_csv}")
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Extract IV issuance data from monthly PDFs.")
+    parser.add_argument(
+        "--pdf-dir",
+        type=Path,
+        default=Path("data/monthly_visas_pdf"),
+        help="Directory containing the PDF files",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=Path("data/monthly_visas_pdf_extracted.csv"),
+        help="Output CSV path",
+    )
+    args = parser.parse_args()
+    extract_all(args.pdf_dir, args.output)
