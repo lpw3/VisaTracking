@@ -20,7 +20,7 @@ For each visa type the State Department publishes two reports every month: issua
 - Only non-zero combinations are listed. A missing row means zero.
 - The FY2022 PDFs have a real text layer, so pdfplumber reads them directly and we have not needed OCR.
 - Every file's rows add up exactly to its own GRAND TOTAL.
-- Visa class codes changed between FY2022 and FY2023. The FY2022 PDFs use SI, SQ and CQ. The October 2022 Excel has SI1, SQ1, SQ2, SQ3 and I5 instead.
+- A few visa class codes changed during FY2022. SQ and CQ stop after June 2022 and SQ1 to SQ3 start in July 2022, and SI is replaced by SI1 to SI3 around the same time (the numbers for SI are small).
 - The two reports describe the same issuances. In the two months we could compare, the grand totals were equal. In October 2022 every class total matched. In October 2021 IR1 and IR2 were each off by one case between the reports.
 
 The NIV reports come as "by Nationality" and "by Post" files with the same title banner, the same three columns and the same GRAND TOTAL row. We opened the October 2021 nationality PDF (75 pages, all text) and the October 2025 nationality and post Excel files. All three add up to their own totals, and in October 2025 the nationality and post reports have the same grand total (814,846) and identical totals for all 69 visa classes. The differences from the immigrant files:
@@ -50,7 +50,7 @@ Here visa_type is IV or NIV, and country means country of chargeability or place
 
 Lookup tables, kept as CSV files in `data/lookups/` (first draft in PR #16, with a README there):
 
-- visa_classes: visa_type, code, description, category, reporting_note, source, confidence, notes. It is keyed on visa_type and code together, because E1, E2, E3, F1 and T5 mean different things for immigrant and non-immigrant visas.
+- visa_classes: visa_type, code, description, category, class_family, reporting_note, source, confidence, notes. It is keyed on visa_type and code together, because E1, E2, E3, F1 and T5 mean different things for immigrant and non-immigrant visas.
 - posts: post_id, post, country, region, plus the UN region, continent and a review column. Region is the UN sub-region except that Mexico has its own, so Central America means Belize, Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica and Panama.
 - an alias and flag list for country names, not a table. It joins "China - mainland born" (immigrant) with "China - mainland" (non-immigrant) and "Macau" with "Macau S.A.R.", and flags the entries that are not countries ("*Non-Nationality Based Issuances", "British National Overseas (Hong Kong) Passport", "Palestinian Authority Travel Document").
 
@@ -132,7 +132,7 @@ Gives back: option lists for a dataset, the description and category for a class
 
 Notes: a first draft of the class and post tables is in `data/lookups/` (PR #16). It covers 59 immigrant and 70 non-immigrant class codes and 218 post names (137 immigrant, 216 non-immigrant) from our sample months, so new codes and posts will turn up as we add months. Descriptions come from 22 CFR 42.11 and 41.12, State's symbol lists and the annual report, and each row records how solid its source is. Post ids are lowercase slugs of the name, because names like `Osaka/Kobe` can't go in file names.
 
-The shortened immigrant codes (E1, F4 and so on) are combined versions of State's detailed symbols (E11 to E15 and so on), and their descriptions are the regulation's headings. There is no crosswalk table for the codes that changed between FY2022 and FY2023. SI, SQ and CQ became SI1 to SI3 and SQ1 to SQ3, and we only know the switch happened somewhere between January and October 2022. Those three codes get a `reporting_note`, the original codes are kept, and comparisons across the change should use the category, which stays the same. The regulation's two EB-5 headings are merged into one category. Mexico has its own region, so Central America does not include it.
+The shortened immigrant codes (E1, F4 and so on) are combined versions of State's detailed symbols (E11 to E15 and so on), and their descriptions are the regulation's headings. There is no crosswalk table for the codes that changed in mid-2022. SQ and CQ were reported together until June 2022, and SQ1 to SQ3 replace them from July 2022 (SI and SI1 to SI3 follow the same pattern, with very small numbers). The original codes are kept and those codes get a `reporting_note`. Two families get a `class_family` label, SQ (SQ, CQ and SQ1 to SQ3) and SI (SI and SI1 to SI3), and the Data Manager can group by it, so the series line up like for like. Without that, SQ1 on its own looks like an 85% drop in July 2022, when the family really moved into SQ2 and SQ3. The regulation's two EB-5 headings are merged into one category. Mexico has its own region, so Central America does not include it.
 
 Still needing a person: `SW`, which we only have from a summary of the FAM, and the 12 posts flagged in the `review` column. Maintainers and contributors review these the same way, with a pull request that edits the CSV. New class codes and posts that show up in the build report's unmapped list are handled the same way.
 
@@ -144,13 +144,13 @@ Checks: asking for the options for issuances_by_post returns the posts that appe
 
 What it does: sits between the CSVs and everything the user sees. It answers two questions: what can I choose from, and give me the rows for this selection. It sums to month, fiscal year or calendar year (story 6 wants 2024, and fiscal years don't line up with that), fills in zero months within a class code's or post's first and last month seen (and leaves a gap outside it), attaches citations from the Registry, and builds the download.
 
-Takes in: a dataset name; a visa type (immigrant, non-immigrant or both); a country or post (one or several); a visa class or category; a date range; the granularity. Every filter needs a value, and "all" counts as one.
+Takes in: a dataset name; a visa type (immigrant, non-immigrant or both); a country or post (one or several); a visa class or category; a date range; the granularity; and whether to keep every visa class separate or group them by class family. Every filter needs a value, and "all" counts as one.
 
 Gives back: a table (period, name, visa_class, issuances) plus notes to show with it, for example that these count visas issued by consulates only, so people who adjusted status inside the U.S. are not counted, that there are no refusals in them, that immigrant visas are counted by country of chargeability or place of birth and non-immigrant visas by nationality (not always the same thing), and that the monthly numbers may be revised later (the State Department page reportedly calls them preliminary, so check the exact wording before we quote it). A class with a reporting note (SI, SQ and CQ) brings the note along. The "Department" entry in the non-immigrant by-Post report has no country, so it is left out of country and region filters but still counted in totals. If nothing matches it returns an empty result with the reason. If a filter is missing it returns an error that names the filter.
 
 Download: a CSV, with the citations in a small text file alongside it so the CSV loads cleanly in pandas and Excel.
 
-Checks: Nepal, all classes, calendar 2024 gives twelve months. A post that did not exist in the chosen period gives an empty result with a message. Leaving out the date range returns an error naming the date range. A retired code like SI shows a gap after its last month, not zeros.
+Checks: Nepal, all classes, calendar 2024 gives twelve months. A post that did not exist in the chosen period gives an empty result with a message. Leaving out the date range returns an error naming the date range. A retired code like SI shows a gap after its last month, not zeros. Afghanistan's SQ family by month reads 2,606 in June 2022 and 1,903 in July 2022, while SQ and SQ1 on their own read 2,601 and 402.
 
 ### 7. Visualization Manager (#10, #4)
 
@@ -160,7 +160,7 @@ Takes in: the table, the chart type, what to color by (class, country or post), 
 
 Gives back: a figure and the table version.
 
-When something is wrong: an empty table gives a "nothing to plot" message instead of a blank chart. If there are more than ten series, show the ten largest and group the rest as "Other", and say so in the legend. When the selection includes a class with a reporting note and the date range spans the change, a warning goes under the chart, for example "Reporting classifications changed in 2022, compare by category." The date comes from the data.
+When something is wrong: an empty table gives a "nothing to plot" message instead of a blank chart. If there are more than ten series, show the ten largest and group the rest as "Other", and say so in the legend. When the selection includes a class with a reporting note and the date range spans the change, a warning goes under the chart, for example "SQ is reported differently from July 2022, group by class family to compare." The date comes from the data.
 
 Checks: the Nepal table gives one line per visa class. An empty table gives the message and no figure. A line for SI stops at its last month, with the warning under the chart.
 

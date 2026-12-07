@@ -22,7 +22,11 @@ All the other non-immigrant codes (67) are in both 22 CFR 41.12 and State's `Non
 
 `seen_in` lists which of our sample months the code appeared in. SI, SQ and CQ only appear in the FY2022 files, before the codes were split into SI1 to SI3 and SQ1 to SQ3.
 
-`reporting_note` is filled in for SI, SQ and CQ only, the three codes where we know the reporting changed. It says to compare by category across the change. We only know the switch happened between January 2022 and October 2022, so the exact month has to come from the full data. BX also shows up only before the switch in our samples, but nothing says it was recoded, so it has no note.
+`reporting_note` is filled in for SI, SQ and CQ and for the numbered codes that replaced them (SI1 to SI3, SQ1 to SQ3), because the reporting changed for those. In the full data SQ and CQ stop after June 2022 and SQ1 to SQ3 start in July 2022. SI stops after May 2022 and SI1 to SI3 start in August 2022, but the numbers are small, so that date is fuzzier.
+
+`class_family` is filled in for those same codes: SQ, CQ and SQ1 to SQ3 are the SQ family, and SI and SI1 to SI3 are the SI family. Adding up a family gives a like-for-like series across the change, and the Data Manager can group by it. Without that, SQ1 on its own looks like a drop of about 85% in July 2022, when really the family moved into SQ2 and SQ3. The original codes are never changed, the family is only a label.
+
+BX also has no note. It shows up in only 15 of the 53 months, spread across the whole period, so it is just a rare code and was not recoded.
 
 `category` for the EB-5 codes merges the regulation's two headings (petitions filed before and on or after March 15, 2022) into one, so a chart by category doesn't split EB-5 in two. The original heading is kept in `notes`. Non-immigrant codes have no category because 22 CFR 41.12 has no headings.
 
