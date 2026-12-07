@@ -11,7 +11,7 @@ import re
 from functools import lru_cache
 
 import pandas as pd
-from dash import Dash, Input, Output, State, ctx, dash_table, dcc, html, no_update
+from dash import Dash, Input, Output, State, dash_table, dcc, html, no_update
 
 from visatracking import data_manager
 from visatracking.data_visualization import COLORS, make_chart, message_figure
@@ -387,19 +387,6 @@ def make_layout():
                     ),
                 ],
             ),
-            html.Div(
-                className="examples",
-                children=[
-                    html.Span("Try:"),
-                    html.Button("Nepal in FY2024", id="ex-nepal", className="chip"),
-                    html.Button(
-                        "Afghan special immigrants", id="ex-afghan", className="chip"
-                    ),
-                    html.Button(
-                        "Mexico, family preference", id="ex-mexico", className="chip"
-                    ),
-                ],
-            ),
             dcc.Tabs(
                 id="tabs",
                 value="time",
@@ -531,23 +518,6 @@ app.layout = make_layout
 
 
 # ---------- what happens when someone clicks ----------
-
-
-@app.callback(
-    Output("place", "value"),
-    Output("group", "value"),
-    Output("fy", "value"),
-    Input("ex-nepal", "n_clicks"),
-    Input("ex-afghan", "n_clicks"),
-    Input("ex-mexico", "n_clicks"),
-    prevent_initial_call=True,
-)
-def use_example(*_):
-    if ctx.triggered_id == "ex-nepal":
-        return "Nepal", ALL_TYPES, 2024
-    if ctx.triggered_id == "ex-afghan":
-        return "Afghanistan", "Special immigrants", 2024
-    return "Mexico", "Family preference", 2025
 
 
 @app.callback(

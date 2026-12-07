@@ -37,13 +37,6 @@ body {
 .field label { font-size: 12px; color: var(--ink-2); }
 .field.wide { flex-basis: 330px; }
 
-.examples { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--ink-2); }
-.chip {
-  background: transparent; border: 1px solid var(--axis); border-radius: 999px;
-  padding: 3px 11px; font: inherit; font-size: 13px; cursor: pointer; color: var(--ink);
-}
-.chip:hover { background: var(--grid); }
-
 /* Dash puts its own colors on the tabs, so these need !important */
 .tab-container { display: flex; gap: 4px; border-bottom: 1px solid var(--grid) !important; background: transparent !important; }
 .tab {
