@@ -101,13 +101,24 @@ def count_months(start, end):
 
 
 @lru_cache
-def visa_class_codes():
-    """{group name: list of visa class codes}, made from the lookup table."""
+def read_lookup():
+    """The immigrant visa classes from the lookup table."""
     path = data_manager.LOOKUP_FOLDER / "visa_classes.csv"
     lookup = pd.read_csv(path, keep_default_na=False)
-    lookup = lookup[lookup["visa_type"] == "IV"]
+    return lookup[lookup["visa_type"] == "IV"]
+
+
+@lru_cache
+def visa_class_codes():
+    """{name: list of visa class codes}.
+
+    The names are the groups (Employment), the categories inside them
+    (Employment 1st Preference (Priority Workers)) and the single codes (IR1).
+    """
     codes = {name: [] for name, _ in GROUPS}
-    for row in lookup.itertuples():
+    for row in read_lookup().itertuples():
+        codes.setdefault(row.category, []).append(row.code)
+        codes[row.code] = [row.code]
         for name, start in GROUPS:
             if row.category.startswith(start):
                 codes[name].append(row.code)
@@ -117,17 +128,35 @@ def visa_class_codes():
 @lru_cache
 def code_names():
     """{visa class code: its name}, made from the lookup table."""
-    path = data_manager.LOOKUP_FOLDER / "visa_classes.csv"
-    lookup = pd.read_csv(path, keep_default_na=False)
-    lookup = lookup[lookup["visa_type"] == "IV"]
-    return lookup.set_index("code")["description"].to_dict()
+    return read_lookup().set_index("code")["description"].to_dict()
 
 
 @lru_cache
-def top_codes(group, how_many):
-    """The codes in a group with the most visas issued, biggest first."""
+def codes_in_data():
+    """The visa class codes that really show up in the data."""
+    return set(data_manager.load_data("country")["visa_class"])
+
+
+@lru_cache
+def categories_in(group):
+    """The categories inside a group, as the lookup table names them.
+
+    Only categories that have some data are listed.
+    """
+    start = dict(GROUPS)[group]
+    found = []
+    for category in sorted(read_lookup()["category"].unique()):
+        codes = visa_class_codes()[category]
+        if category.startswith(start) and codes_in_data().intersection(codes):
+            found.append(category)
+    return found
+
+
+@lru_cache
+def top_codes(visa, how_many):
+    """The codes in a group or category with the most visas issued, biggest first."""
     data = data_manager.load_data("country")
-    data = data[data["visa_class"].isin(visa_class_codes()[group])]
+    data = data[data["visa_class"].isin(visa_class_codes()[visa])]
     totals = data.groupby("visa_class")["issuances"].sum()
     return list(totals.sort_values(ascending=False).index[:how_many])
 
@@ -145,9 +174,9 @@ def biggest_countries(how_many):
     return list(totals.index[:how_many])
 
 
-def get_table(places, group, start, end):
+def get_table(places, visa, start, end):
     """Ask the data manager for monthly numbers. places is "all" or a list."""
-    classes = "all" if group == ALL_TYPES else visa_class_codes()[group]
+    classes = "all" if visa == ALL_TYPES else visa_class_codes()[visa]
     return data_manager.query("country", places, classes, start, end)
 
 
@@ -177,14 +206,14 @@ def show_notes(notes):
 # ---------- the numbers and charts for each part of the page ----------
 
 
-def hero_text(place, group, fy):
+def hero_text(place, visa, fy):
     """The big number, a sentence about it, and the change from last year."""
     start, end = year_months(fy)
-    table, _ = get_table(place_list(place), group, start, end)
+    table, _ = get_table(place_list(place), visa, start, end)
     total = table["issuances"].sum()
 
     who = "all countries" if place == ALL_COUNTRIES else place
-    only = "" if group == ALL_TYPES else f", {group.lower()} only"
+    only = "" if visa == ALL_TYPES else f", {visa} only"
     months = count_months(start, end)
     partial = f" ({months} of 12 months so far)" if months < 12 else ""
     sentence = (
@@ -197,7 +226,7 @@ def hero_text(place, group, fy):
     if before_start < find_months()[0]:
         return f"{total:,.0f}", sentence, "This is the first year in the data."
     before_table, _ = get_table(
-        place_list(place), group, before_start, end - pd.DateOffset(years=1)
+        place_list(place), visa, before_start, end - pd.DateOffset(years=1)
     )
     before = before_table["issuances"].sum()
     against = (
@@ -228,15 +257,15 @@ def shade_year(fig, fy):
     return fig
 
 
-def time_chart(place, group, fy):
+def time_chart(place, visa, fy):
     """One line for the whole selection. Returns (figure, numbers, notes)."""
     first, last = find_months()
-    table, notes = get_table(place_list(place), group, first, last)
+    table, notes = get_table(place_list(place), visa, first, last)
     if table.empty:
         return message_figure("Nothing to plot for this selection."), None, notes
     line = table.groupby("period", as_index=False)["issuances"].sum(min_count=1)
     line["name"] = place
-    line["visa_class"] = group
+    line["visa_class"] = visa
     fig, numbers = make_chart(line, "line", color_by="name")
     return shade_year(fig, fy), numbers, notes
 
@@ -250,21 +279,21 @@ def keep_slots(slots, places):
     return slots
 
 
-def compare_chart(places, group, fy, slots):
+def compare_chart(places, visa, fy, slots):
     """One line for each chosen country. Returns (figure, numbers)."""
     if not places:
         return message_figure("Choose a country above to see its line."), None
     first, last = find_months()
-    table, _ = get_table(places, group, first, last)
+    table, _ = get_table(places, visa, first, last)
     colors = {name: COLORS[i] for i, name in enumerate(slots) if name}
     fig, numbers = make_chart(table, "line", color_by="name", color_map=colors)
     return shade_year(fig, fy), numbers
 
 
-def country_table(group, fy):
+def country_table(visa, fy):
     """Every country for one fiscal year, with its share and the change."""
     start, end = year_months(fy)
-    table, _ = get_table("all", group, start, end)
+    table, _ = get_table("all", visa, start, end)
     now = table.groupby("name")["issuances"].sum()
     now = now[~now.index.isin(NOT_COUNTRIES)]
 
@@ -274,7 +303,7 @@ def country_table(group, fy):
     before_start = start - pd.DateOffset(years=1)
     if before_start >= find_months()[0]:
         old_table, _ = get_table(
-            "all", group, before_start, end - pd.DateOffset(years=1)
+            "all", visa, before_start, end - pd.DateOffset(years=1)
         )
         old = old_table.groupby("name")["issuances"].sum()
         rows["Before"] = rows["Country"].map(old).fillna(0)
@@ -298,14 +327,52 @@ def number_column(name, specifier):
     }
 
 
+def codes_hint(visa, how_many=4):
+    """The biggest codes of a group or category, to show beside its name."""
+    hint = ", ".join(top_codes(visa, how_many))
+    if len(visa_class_codes()[visa]) > how_many:
+        hint += ", ..."
+    return hint
+
+
+def menu_label(name, hint):
+    return html.Span([name, html.Span("  " + hint, className="codes")])
+
+
 def group_options():
     """The visa type menu. Each group has its biggest codes beside its name."""
     options = [{"label": ALL_TYPES, "value": ALL_TYPES}]
     for name, _ in GROUPS:
-        codes = ", ".join(top_codes(name, 4))
-        label = html.Span([name, html.Span(f"  {codes}, ...", className="codes")])
+        label = menu_label(name, codes_hint(name))
         options.append({"label": label, "value": name, "search": name})
     return options
+
+
+def category_options(group):
+    """The menu for narrowing down a group.
+
+    A group with several categories (Employment, Family) lists them. A group
+    with only one (Immediate relatives) lists its visa codes instead.
+    """
+    options = [{"label": f"All {group.lower()}", "value": group}]
+    categories = categories_in(group)
+    if len(categories) > 1:
+        first_word = categories[0].split(" ")[0]
+        for category in categories:
+            # "Employment 1st Preference" is shown as "1st Preference"
+            name = category.removeprefix(first_word + " ")
+            label = menu_label(name, codes_hint(category))
+            options.append({"label": label, "value": category, "search": name})
+        return options
+
+    names = code_names()
+    for code in visa_class_codes()[group]:
+        if code in codes_in_data():
+            label = menu_label(code, names[code])
+            options.append(
+                {"label": label, "value": code, "search": f"{code} {names[code]}"}
+            )
+    return options if len(options) > 2 else options[:1]
 
 
 def code_list(group):
@@ -375,6 +442,19 @@ def make_layout():
                             ),
                         ],
                         className="field",
+                    ),
+                    html.Div(
+                        [
+                            html.Label("Within this type", htmlFor="category"),
+                            dcc.Dropdown(
+                                [{"label": ALL_TYPES, "value": ALL_TYPES}],
+                                ALL_TYPES,
+                                id="category",
+                                clearable=False,
+                                disabled=True,
+                            ),
+                        ],
+                        className="field wide",
                     ),
                     html.Div(
                         [
@@ -521,6 +601,20 @@ app.layout = make_layout
 
 
 @app.callback(
+    Output("category", "options"),
+    Output("category", "value"),
+    Output("category", "disabled"),
+    Input("group", "value"),
+)
+def update_categories(group):
+    """When the visa type changes, fill the second menu to match."""
+    if group == ALL_TYPES:
+        return [{"label": ALL_TYPES, "value": ALL_TYPES}], ALL_TYPES, True
+    options = category_options(group)
+    return options, group, len(options) == 1
+
+
+@app.callback(
     Output("compare", "value"),
     Input("place", "value"),
     State("compare", "value"),
@@ -538,11 +632,11 @@ def add_place_to_compare(place, chosen):
     Output("hero-text", "children"),
     Output("hero-delta", "children"),
     Input("place", "value"),
-    Input("group", "value"),
+    Input("category", "value"),
     Input("fy", "value"),
 )
-def update_hero(place, group, fy):
-    return hero_text(place, group, fy)
+def update_hero(place, visa, fy):
+    return hero_text(place, visa, fy)
 
 
 @app.callback(
@@ -561,12 +655,12 @@ def show_tab(tab):
     Output("time-note", "children"),
     Output("notes", "children"),
     Input("place", "value"),
-    Input("group", "value"),
+    Input("category", "value"),
     Input("fy", "value"),
 )
-def update_time(place, group, fy):
-    fig, _, notes = time_chart(place, group, fy)
-    kind = "All visa types" if group == ALL_TYPES else group
+def update_time(place, visa, fy):
+    fig, _, notes = time_chart(place, visa, fy)
+    kind = "All visa types" if visa == ALL_TYPES else visa
     who = "all countries" if place == ALL_COUNTRIES else place
     note = f"{kind}, {who}. The shaded band is FY{fy}."
     return fig, note, show_notes(notes)
@@ -577,15 +671,15 @@ def update_time(place, group, fy):
     Output("compare-note", "children"),
     Output("slots", "data"),
     Input("compare", "value"),
-    Input("group", "value"),
+    Input("category", "value"),
     Input("fy", "value"),
     State("slots", "data"),
 )
-def update_compare(chosen, group, fy, slots):
+def update_compare(chosen, visa, fy, slots):
     places = chosen[:MAX_COMPARE]
     slots = keep_slots(slots, places)
-    fig, _ = compare_chart(places, group, fy, slots)
-    kind = "All visa types" if group == ALL_TYPES else group
+    fig, _ = compare_chart(places, visa, fy, slots)
+    kind = "All visa types" if visa == ALL_TYPES else visa
     note = f"{kind}. The shaded band is FY{fy}. Choose up to {MAX_COMPARE} countries."
     if len(chosen) > MAX_COMPARE:
         note += f" Only the first {MAX_COMPARE} are shown."
@@ -598,12 +692,12 @@ def update_compare(chosen, group, fy, slots):
     Output("table", "style_data_conditional"),
     Output("table-note", "children"),
     Input("place", "value"),
-    Input("group", "value"),
+    Input("category", "value"),
     Input("fy", "value"),
     Input("search", "value"),
 )
-def update_table(place, group, fy, search):
-    rows = country_table(group, fy)
+def update_table(place, visa, fy, search):
+    rows = country_table(visa, fy)
     if search:
         rows = rows[rows["Country"].str.contains(search, case=False, regex=False)]
     formats = {
@@ -633,21 +727,21 @@ def update_table(place, group, fy, search):
     Input("download-button", "n_clicks"),
     State("tabs", "value"),
     State("place", "value"),
-    State("group", "value"),
+    State("category", "value"),
     State("fy", "value"),
     State("compare", "value"),
     State("slots", "data"),
     prevent_initial_call=True,
 )
-def download_csv(_, tab, place, group, fy, chosen, slots):
+def download_csv(_, tab, place, visa, fy, chosen, slots):
     """Send the numbers behind whatever tab is showing."""
     if tab == "table":
-        numbers = country_table(group, fy)
+        numbers = country_table(visa, fy)
     elif tab == "compare":
-        numbers = compare_chart(chosen[:MAX_COMPARE], group, fy, slots)[1]
+        numbers = compare_chart(chosen[:MAX_COMPARE], visa, fy, slots)[1]
         numbers = None if numbers is None else numbers.reset_index()
     else:
-        numbers = time_chart(place, group, fy)[1]
+        numbers = time_chart(place, visa, fy)[1]
         numbers = None if numbers is None else numbers.reset_index()
     if numbers is None:
         return no_update

@@ -33,9 +33,9 @@ body {
 .hero-delta { margin: 2px 0 0; font-size: 14px; color: var(--ink-2); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; }
-.field { display: flex; flex-direction: column; gap: 4px; min-width: 220px; flex: 0 1 260px; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 200px; flex: 1 1 200px; }
 .field label { font-size: 12px; color: var(--ink-2); }
-.field.wide { flex-basis: 330px; }
+.field.wide { flex: 1.5 1 250px; }
 
 /* Dash puts its own colors on the tabs, so these need !important */
 .tab-container { display: flex; gap: 4px; border-bottom: 1px solid var(--grid) !important; background: transparent !important; }
