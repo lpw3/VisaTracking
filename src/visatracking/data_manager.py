@@ -103,13 +103,33 @@ def reporting_notes(visa_classes, visa_type="IV", folder=LOOKUP_FOLDER):
     if not path.exists():
         return []
 
-    lookup = pd.read_csv(path).fillna("")
+    lookup = pd.read_csv(path, keep_default_na=False)
     wanted = (
         (lookup["visa_type"] == visa_type)
         & lookup["code"].isin(visa_classes)
         & (lookup["reporting_note"] != "")
     )
     return [f"{row.code}: {row.reporting_note}" for row in lookup[wanted].itertuples()]
+
+
+def load_families(visa_type="IV", folder=LOOKUP_FOLDER):
+    """Return {code: family} for classes that have a class_family in the lookup.
+
+    A family is a group of codes that should be added up to compare across
+    a change in how the State Department reports them, for example SQ, which
+    was split into SQ1, SQ2 and SQ3 in July 2022.
+    """
+    path = Path(folder) / "visa_classes.csv"
+    if not path.exists():
+        return {}
+
+    lookup = pd.read_csv(path, keep_default_na=False)
+    if "class_family" not in lookup.columns:
+        return {}
+    if visa_type != "both":
+        lookup = lookup[lookup["visa_type"] == visa_type]
+    lookup = lookup[lookup["class_family"] != ""]
+    return lookup.set_index("code")["class_family"].to_dict()
 
 
 def incomplete_period_notes(grid, loaded_months, granularity):
@@ -136,6 +156,7 @@ def query(
     end,
     granularity="month",
     visa_type="IV",
+    group_by="class",
     folder=PROCESSED_FOLDER,
     lookup_folder=LOOKUP_FOLDER,
 ):
@@ -149,6 +170,10 @@ def query(
     start, end : dates like "2023-01". Both months are included.
     granularity : "month", "fiscal_year" or "calendar_year"
     visa_type : "IV", "NIV" or "both"
+    group_by : "class" keeps every code separate. "family" adds up the codes
+        that share a class_family in the lookup (SQ with CQ and SQ1-SQ3, for
+        example) and puts the family name in the visa_class column. Codes
+        without a family stay as they are.
 
     Returns
     -------
@@ -160,6 +185,8 @@ def query(
     check_filters(places=places, visa_classes=visa_classes, start=start, end=end)
     if granularity not in GRANULARITIES:
         raise ValueError(f"Unknown granularity '{granularity}'")
+    if group_by not in ("class", "family"):
+        raise ValueError(f"Unknown group_by '{group_by}', use 'class' or 'family'")
 
     start = pd.Timestamp(start).to_period("M").to_timestamp()
     end = pd.Timestamp(end).to_period("M").to_timestamp()
@@ -182,9 +209,24 @@ def query(
         notes.append(f"There is no {visa_type} data in the files yet.")
         return empty, notes
 
+    families = {}
+    if group_by == "family":
+        families = load_families(visa_type, lookup_folder)
+        df = df.assign(visa_class=df["visa_class"].map(lambda c: families.get(c, c)))
+        if isinstance(visa_classes, str) and visa_classes != "all":
+            visa_classes = [visa_classes]
+        if visa_classes != "all":
+            # picking SQ1 in family mode means the whole SQ family
+            visa_classes = [families.get(code, code) for code in visa_classes]
+            visa_classes = list(dict.fromkeys(visa_classes))
+
     names = resolve_names(places, df["name"], dataset, notes)
     classes = resolve_names(visa_classes, df["visa_class"], "visa class", notes)
     notes += reporting_notes(classes, visa_type, lookup_folder)
+    for family in classes:
+        members = sorted(code for code, fam in families.items() if fam == family)
+        if len(members) > 1:
+            notes.append(f"{family} adds up {', '.join(members)}.")
 
     # add up duplicate rows: a few State Department files list the same
     # place and class twice in one month

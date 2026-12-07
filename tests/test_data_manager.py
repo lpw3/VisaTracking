@@ -28,28 +28,38 @@ COUNTRY_ROWS = [
 ]
 
 
-@pytest.fixture
-def folders(tmp_path):
-    """Write small versions of the csv and lookup files, return their paths."""
+# code, reporting note, family. SI and SI1 are one family, IR1 has none.
+LOOKUP_ROWS = [
+    ("SI", "Compare by category across the change.", "SI"),
+    ("SI1", "", "SI"),
+    ("IR1", "", ""),
+]
+
+
+def write_files(folder, post_rows=POST_ROWS, lookup_rows=LOOKUP_ROWS):
+    """Write small versions of the csv and lookup files into `folder`."""
     columns = ["year", "month", "post", "visa_class", "issuances"]
-    posts = pd.DataFrame(POST_ROWS, columns=columns)
+    posts = pd.DataFrame(post_rows, columns=columns)
     posts["source_file"] = "fake.xlsx"
-    posts.to_csv(tmp_path / "issuances_by_post.csv", index=False)
+    posts.to_csv(folder / "issuances_by_post.csv", index=False)
 
     columns = ["year", "month", "country", "visa_class", "issuances"]
     countries = pd.DataFrame(COUNTRY_ROWS, columns=columns)
     countries["source_file"] = "fake.xlsx"
-    countries.to_csv(tmp_path / "issuances_by_country.csv", index=False)
+    countries.to_csv(folder / "issuances_by_country.csv", index=False)
 
     lookup = pd.DataFrame(
-        {
-            "visa_type": ["IV", "IV"],
-            "code": ["SI", "IR1"],
-            "reporting_note": ["Compare by category across the change.", ""],
-        }
+        lookup_rows, columns=["code", "reporting_note", "class_family"]
     )
-    lookup.to_csv(tmp_path / "visa_classes.csv", index=False)
-    return tmp_path
+    lookup["visa_type"] = "IV"
+    lookup.to_csv(folder / "visa_classes.csv", index=False)
+    return folder
+
+
+@pytest.fixture
+def folders(tmp_path):
+    """The usual fake data, returned as the folder it was written to."""
+    return write_files(tmp_path)
 
 
 def run(folders, dataset="post", places="all", classes="all", **kwargs):
@@ -208,3 +218,79 @@ def test_missing_lookup_file_is_fine(folders):
 def test_both_visa_types_adds_a_note(folders):
     _, notes = run(folders, visa_type="both")
     assert any("chargeability" in note for note in notes)
+
+
+def test_family_joins_the_old_and_new_codes(folders):
+    table, _ = run(folders, places=["PostA"], classes=["SI"], group_by="family")
+    got = values(table)
+    assert got[(pd.Timestamp(2022, 9, 1), "PostA", "SI")] == 2  # old code
+    assert got[(pd.Timestamp(2022, 10, 1), "PostA", "SI")] == 3  # new code
+    assert pd.isna(got[(pd.Timestamp(2022, 11, 1), "PostA", "SI")])
+    assert set(table["visa_class"]) == {"SI"}
+
+
+def test_family_mode_accepts_any_member_code(folders):
+    table, _ = run(folders, places=["PostA"], classes=["SI1"], group_by="family")
+    assert set(table["visa_class"]) == {"SI"}
+    assert values(table)[(pd.Timestamp(2022, 10, 1), "PostA", "SI")] == 3
+
+
+def test_family_adds_up_codes_in_the_same_month(tmp_path):
+    rows = [
+        (2022, 6, "PostA", "SI", 10),
+        (2022, 6, "PostA", "SI1", 1),
+        (2022, 7, "PostA", "SI1", 4),
+        (2022, 7, "PostA", "SI", 3),
+    ]
+    folder = write_files(tmp_path, post_rows=rows)
+    table, _ = run(
+        folder,
+        places=["PostA"],
+        classes="all",
+        group_by="family",
+        start="2022-06",
+        end="2022-07",
+    )
+    assert values(table) == {
+        (pd.Timestamp(2022, 6, 1), "PostA", "SI"): 11,
+        (pd.Timestamp(2022, 7, 1), "PostA", "SI"): 7,
+    }
+
+
+def test_codes_without_a_family_stay_as_they_are(folders):
+    table, _ = run(folders, places=["PostA"], classes="all", group_by="family")
+    assert set(table["visa_class"]) == {"IR1", "SI"}
+
+
+def test_family_note_lists_the_members(folders):
+    _, notes = run(folders, places=["PostA"], classes=["SI"], group_by="family")
+    assert "SI adds up SI, SI1." in notes
+
+
+def test_codes_stay_apart_by_default(folders):
+    table, _ = run(folders, places=["PostA"], classes=["SI", "SI1"])
+    assert set(table["visa_class"]) == {"SI", "SI1"}
+
+
+def test_family_mode_without_lookup_file_changes_nothing(folders):
+    (folders / "visa_classes.csv").unlink()
+    table, _ = run(folders, places=["PostA"], classes=["SI", "SI1"], group_by="family")
+    assert set(table["visa_class"]) == {"SI", "SI1"}
+
+
+def test_lookup_without_family_column_is_fine(folders):
+    pd.DataFrame({"visa_type": ["IV"], "code": ["SI"], "reporting_note": [""]}).to_csv(
+        folders / "visa_classes.csv", index=False
+    )
+    table, _ = run(folders, places=["PostA"], classes=["SI", "SI1"], group_by="family")
+    assert set(table["visa_class"]) == {"SI", "SI1"}
+
+
+def test_unknown_group_by_raises(folders):
+    with pytest.raises(ValueError, match="Unknown group_by"):
+        run(folders, group_by="colour")
+
+
+def test_single_code_as_a_string_in_family_mode(folders):
+    table, _ = run(folders, places="PostA", classes="SI1", group_by="family")
+    assert set(table["visa_class"]) == {"SI"}
