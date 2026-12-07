@@ -1,0 +1,54 @@
+# Combine the monthly State Department visa Excel files into two CSV files:
+# one for issuances by post, one by place of birth / FSC.
+# Run from the repository root with:  python src/visatracking/combine_to_csv.py
+
+from pathlib import Path   
+import pandas as pd        
+
+INPUT_FOLDER = Path("data/monthly_visa_excel")   # where the Excel files are
+OUTPUT_FOLDER = Path("data/processed")           # where the CSV files will go
+OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True) 
+
+
+def read_one_file(path):
+    """Read one Excel report and return a clean table of its rows."""
+    # header=None: don't treat any row as column names; skiprows=2: skip the title and header rows
+    df = pd.read_excel(path, header=None, skiprows=2)
+    df = df.iloc[:, :3]                               # keep only the first 3 columns (some files have extra empty ones)
+    df.columns = ["name", "visa_class", "issuances"]  
+
+    total = df.loc[df["name"] == "GRAND TOTAL", "issuances"].iloc[0]  # save the GRAND TOTAL value but remove grand total row
+    df = df[df["name"] != "GRAND TOTAL"]           
+    df = df[df["visa_class"] != "Visa Class"]      
+    df = df.dropna()                               
+
+    df["name"] = df["name"].str.strip()            # remove extra spaces, make sure issances are whole numbers
+    df["issuances"] = df["issuances"].astype(int)  
+
+    # Check: the rows should add up to the file's own GRAND TOTAL
+    if df["issuances"].sum() != total:
+        raise ValueError(f"{path.name}: rows add up to {df['issuances'].sum()}, GRAND TOTAL is {total}")
+
+    # The file name starts with the month, e.g. "OCTOBER 2022 - IV Issuances ...", "October 2022" -> 10/2022
+    month_text = path.name.split(" - ")[0]                     
+    df["month"] = pd.to_datetime(month_text, format="%B %Y")   
+    df["source_file"] = path.name                              
+    return df
+
+#list matching files; read each one into a table; stack tables into one
+def combine(pattern, name_column, output_name):
+    """Read every file whose name matches `pattern`, stack them, and save one CSV."""
+    files = sorted(INPUT_FOLDER.glob(pattern))         
+    tables = [read_one_file(f) for f in files]         
+    combined = pd.concat(tables, ignore_index=True)    
+    combined = combined.rename(columns={"name": name_column})  # "name" -> "post" or "country"
+    combined = combined[["month", name_column, "visa_class", "issuances", "source_file"]]  # set column order
+    combined = combined.sort_values(["month", name_column, "visa_class"])                 # sort the rows
+    combined.to_csv(OUTPUT_FOLDER / output_name, index=False)   # save; index=False leaves out row numbers
+    print(f"{output_name}: {len(files)} files, {len(combined)} rows, {combined['issuances'].sum()} issuances")
+
+
+# Runs when you run the file directly (not when another file imports it)
+if __name__ == "__main__":
+    combine("*by Post*.xlsx", "post", "issuances_by_post.csv")
+    combine("*by FSC*.xlsx", "country", "issuances_by_country.csv")
