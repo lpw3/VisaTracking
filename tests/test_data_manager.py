@@ -294,3 +294,179 @@ def test_unknown_group_by_raises(folders):
 def test_single_code_as_a_string_in_family_mode(folders):
     table, _ = run(folders, places="PostA", classes="SI1", group_by="family")
     assert set(table["visa_class"]) == {"SI"}
+
+
+# ---------- USCIS forms ----------
+
+# FY2022 Q1 is Oct-Dec 2021 and Q2 is Jan-Mar 2022. Things to notice:
+#   I-130 is one row in Q1 and split into two types in Q2, like the real file
+#   I-129F has no approved number in Q1 (USCIS did not publish it)
+#   N-400 has a type on one row and none on the other, so it gets no types
+FORM_COLUMNS = [
+    "fiscal_year",
+    "fiscal_quarter",
+    "form_number",
+    "form_title",
+    "total_forms_received",
+    "forms_approved",
+    "forms_denied",
+    "forms_completed",
+    "forms_pending_backlog",
+    "median_processing_time_months",
+]
+FORM_ROWS = [
+    (2022, 1, "TOTAL", None, 999, 1, 1, 2, 3, None),
+    (2022, 1, "I-130", "Petition for Alien Relative", 100, 80, 20, 100, 500, 10),
+    (2022, 1, "I-129F", "Petition for Fiance", 10, None, 2, 8, 30, 8),
+    (2022, 1, "N-400", "Application for Naturalization", 50, 40, 10, 50, 70, 5),
+    (2022, 1, "N-400", "Application for Naturalization (Military)", 5, 4, 1, 5, 6, 3),
+    (
+        2022,
+        2,
+        "I-130",
+        "Petition for Alien Relative (Immediate Relative)",
+        60,
+        50,
+        10,
+        60,
+        100,
+        12,
+    ),
+    (
+        2022,
+        2,
+        "I-130",
+        "Petition for Alien Relative (All Other Relative)",
+        40,
+        20,
+        20,
+        40,
+        400,
+        30,
+    ),
+    (2022, 2, "I-129F", "Petition for Fiance (new title)", 12, 9, 3, 12, 33, 9),
+    (2022, 2, "N-400", "Application for Naturalization", 55, 45, 10, 55, 72, 6),
+    (2022, 2, "N-400", "Application for Naturalization (Military)", 6, 5, 1, 6, 7, 4),
+]
+
+
+@pytest.fixture
+def forms_folder(tmp_path):
+    forms = pd.DataFrame(FORM_ROWS, columns=FORM_COLUMNS)
+    forms.to_csv(tmp_path / "uscis_forms.csv", index=False)
+    return tmp_path
+
+
+def form_value(forms_folder, series, measure, quarter):
+    table, _ = data_manager.query_forms([series], measure, folder=forms_folder)
+    return table[table["period"] == quarter]["value"].iloc[0]
+
+
+def test_quarters_get_a_label_and_a_date(forms_folder):
+    table, _ = data_manager.query_forms(["I-130"], "received", folder=forms_folder)
+    assert list(table["period"]) == ["FY2022 Q1", "FY2022 Q2"]
+    assert list(table["date"]) == [
+        pd.Timestamp("2021-10-01"),
+        pd.Timestamp("2022-01-01"),
+    ]
+
+
+def test_total_row_is_not_a_form(forms_folder):
+    names = [name for name, _ in data_manager.form_choices(forms_folder)]
+    assert "TOTAL" not in names
+
+
+def test_rows_of_a_split_form_are_added_up(forms_folder):
+    assert form_value(forms_folder, "I-130", "received", "FY2022 Q2") == 100
+    assert form_value(forms_folder, "I-130", "backlog", "FY2022 Q2") == 500
+
+
+def test_a_type_is_just_its_own_row(forms_folder):
+    name = "I-130 (Immediate Relative)"
+    assert form_value(forms_folder, name, "backlog", "FY2022 Q2") == 100
+    table, _ = data_manager.query_forms([name], "backlog", folder=forms_folder)
+    assert list(table["period"]) == ["FY2022 Q2"]
+
+
+def test_processing_time_of_a_type_is_its_own_median(forms_folder):
+    name = "I-130 (All Other Relative)"
+    assert form_value(forms_folder, name, "months", "FY2022 Q2") == 30
+
+
+def test_processing_time_of_a_split_form_is_weighted_and_noted(forms_folder):
+    table, notes = data_manager.query_forms(["I-130"], "months", folder=forms_folder)
+    # (12 * 60 + 30 * 40) / 100
+    assert table[table["period"] == "FY2022 Q2"]["value"].iloc[0] == pytest.approx(19.2)
+    assert any("not a real median" in note for note in notes)
+
+
+def test_approval_rate_comes_from_the_added_up_numbers(forms_folder):
+    # 70 approved out of 100 finished, not an average of 83% and 50%
+    assert form_value(forms_folder, "I-130", "approval_rate", "FY2022 Q2") == 70
+
+
+def test_number_uscis_did_not_publish_stays_empty(forms_folder):
+    table, _ = data_manager.query_forms(["I-129F"], "approved", folder=forms_folder)
+    assert pd.isna(table["value"].iloc[0])
+    assert table["value"].iloc[1] == 9
+
+
+def test_form_with_messy_types_gets_no_types(forms_folder):
+    names = [name for name, _ in data_manager.form_choices(forms_folder)]
+    assert "N-400" in names
+    assert "N-400 (Military)" not in names
+    assert "I-130 (Immediate Relative)" in names
+
+
+def test_choice_has_the_newest_title_without_its_type(forms_folder):
+    titles = dict(data_manager.form_choices(forms_folder))
+    assert titles["I-129F"] == "Petition for Fiance (new title)"
+    assert titles["I-130"] == "Petition for Alien Relative"
+
+
+def test_start_and_end_pick_quarters(forms_folder):
+    table, _ = data_manager.query_forms(
+        ["I-130"], "received", start="2022-01", end="2022-03", folder=forms_folder
+    )
+    assert list(table["period"]) == ["FY2022 Q2"]
+
+
+def test_unknown_form_is_mentioned(forms_folder):
+    table, notes = data_manager.query_forms(
+        ["I-130", "I-999"], "received", folder=forms_folder
+    )
+    assert set(table["name"]) == {"I-130"}
+    assert any("I-999" in note for note in notes)
+
+
+def test_forms_nothing_found_gives_empty_table_and_reason(forms_folder):
+    table, notes = data_manager.query_forms(["I-999"], "received", folder=forms_folder)
+    assert table.empty
+    assert "There is no data for this selection." in notes
+
+
+def test_backlog_comes_with_its_note(forms_folder):
+    _, notes = data_manager.query_forms(["I-130"], "backlog", folder=forms_folder)
+    assert any("should not be added together" in note for note in notes)
+
+
+def test_forms_bad_inputs_raise(forms_folder):
+    with pytest.raises(ValueError, match="measure"):
+        data_manager.query_forms(["I-130"], None, folder=forms_folder)
+    with pytest.raises(ValueError, match="series"):
+        data_manager.query_forms([], "received", folder=forms_folder)
+    with pytest.raises(ValueError, match="Unknown measure"):
+        data_manager.query_forms(["I-130"], "speed", folder=forms_folder)
+
+
+def test_single_form_as_a_string_works(forms_folder):
+    table, _ = data_manager.query_forms("I-130", "received", folder=forms_folder)
+    assert set(table["name"]) == {"I-130"}
+
+
+def test_dates_with_no_quarters_give_an_empty_table(forms_folder):
+    table, notes = data_manager.query_forms(
+        ["I-130"], "received", start="2030-01", folder=forms_folder
+    )
+    assert table.empty
+    assert "There is no data for this selection." in notes

@@ -37,9 +37,9 @@ Users want to know how many visas are issued and how long immigration forms take
 | Which visa classes make up a country's issuances, and how has that changed? | `issuances_by_country.csv`, web app "Over time" tab | Yes |
 | How do several countries compare in one fiscal year? | Web app "Compare" and "Table" tabs | Yes |
 | What were the yearly totals across all countries or posts? | `issuances_by_country_years.csv`, `issuances_by_post_years.csv` | Yes, complete calendar years only |
-| How many forms of a type did USCIS receive, approve and deny each quarter? | `uscis_forms.csv` | Yes (CSV only) |
-| What share of completed forms were approved or denied? | `percent_forms_approved`, `percent_forms_denied` | Yes (CSV only) |
-| How big is the USCIS backlog, and how long does a form take? | `forms_pending_backlog`, `median_processing_time_months` | Yes (CSV only) |
+| How many forms of a type did USCIS receive, approve and deny each quarter? | `uscis_forms.csv`, web app "USCIS forms" tab | Yes |
+| What share of completed forms were approved or denied? | `percent_forms_approved`, `percent_forms_denied`, web app "USCIS forms" tab (approval rate) | Yes |
+| How big is the USCIS backlog, and how long does a form take? | `forms_pending_backlog`, `median_processing_time_months`, web app "USCIS forms" tab | Yes |
 | Where do these numbers come from? | `source_file` column, source note under every chart | Yes |
 
 **Not in Version 1:** A personal wait-time estimate from a case number or filing date (stories 1, 4, 18), visa refusals and refusal reasons (7, 8, 9, 25), non-immigrant visas such as F-1 and B1/B2 (10, 24, 25), Visa Bulletin cutoff dates (28, 29), H-1B lottery results (26), field-office wait times (22), the National Visa Center stage (27), email alerts (30), and a Spanish version (11).
@@ -104,6 +104,12 @@ Six use cases are covered in Version 1.
 
 **User:** Journalist or analyst (stories 5, 12, 20). 
 **Goal:** See approval rate, backlog and processing time for one form over several years.
+
+1. The user opens the "USCIS forms" tab in the web app, picks up to five forms (or one type of a form, like I-130 Immediate Relative) and what to show: backlog, median processing time, approval rate, or forms received, approved, denied or completed.
+2. The tab draws one line per form by fiscal quarter, with the numbers in a table below, and the user can download them as a CSV.
+3. A form that USCIS splits into rows is added up, except for processing time, which cannot be added. For that the user picks one type at a time, because the types can differ a lot (in FY2026 Q3 the median for I-130 was 13.0 months for an immediate relative and 43.3 months for any other relative).
+
+The user can also work from the files directly:
 
 1. The user opens `data/processed/uscis_forms.csv` (by quarter) or `uscis_forms_year.csv` (by calendar year).
 2. The user filters on `form_number`, for example I-130, and adds up its rows where USCIS splits the form into types.

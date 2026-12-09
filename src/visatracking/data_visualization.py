@@ -130,7 +130,15 @@ def pick_colors(names):
     return colors
 
 
-def line_chart(table, color_by="visa_class", title="", source_note="", color_map=None):
+def line_chart(
+    table,
+    color_by="visa_class",
+    title="",
+    source_note="",
+    color_map=None,
+    y_title="Visas issued",
+    number_format=",.0f",
+):
     """One line per value of `color_by`, over time.
 
     Everything else in the table is added up, so a line for a visa class adds
@@ -139,6 +147,10 @@ def line_chart(table, color_by="visa_class", title="", source_note="", color_map
 
     color_map is an optional {name: color}. The app can use it to keep a
     country the same color when the user adds or removes other countries.
+
+    y_title names what the numbers are, and number_format is how they are
+    shown when you hover (",.0f" for whole numbers, ",.1f" for one decimal).
+    The period can be dates (months), numbers (years) or text like "FY2024 Q1".
     """
     lines = table.groupby(["period", color_by], as_index=False)["issuances"].sum(
         min_count=1
@@ -167,9 +179,9 @@ def line_chart(table, color_by="visa_class", title="", source_note="", color_map
         title=title,
         color_discrete_map=colors,
         category_orders={color_by: names},
-        labels={"period": "", "issuances": "Visas issued", color_by: ""},
+        labels={"period": "", "issuances": y_title, color_by: ""},
     )
-    fig.update_traces(line_width=2, hovertemplate="%{y:,.0f}")
+    fig.update_traces(line_width=2, hovertemplate="%{y:" + number_format + "}")
     style_figure(fig, title, source_note)
     fig.update_layout(
         hovermode="x unified",
@@ -178,11 +190,14 @@ def line_chart(table, color_by="visa_class", title="", source_note="", color_map
     )
     fig.update_xaxes(showgrid=False, linecolor=AXIS, ticks="outside", tickcolor=AXIS)
     fig.update_yaxes(rangemode="tozero", tickformat=",", gridcolor=GRID, zeroline=False)
-    if not pd.api.types.is_datetime64_any_dtype(lines["period"]):
+    if pd.api.types.is_datetime64_any_dtype(lines["period"]):
+        fig.update_xaxes(hoverformat="%B %Y")
+    elif pd.api.types.is_numeric_dtype(lines["period"]):
         # years: show 2022, 2023 and not 2,022
         fig.update_xaxes(dtick=1, tickformat="d")
     else:
-        fig.update_xaxes(hoverformat="%B %Y")
+        # text like "FY2024 Q1": label every fourth one so they do not crowd
+        fig.update_xaxes(dtick=4)
     return add_source_note(fig, source_note)
 
 
@@ -246,6 +261,8 @@ def make_chart(
     title="",
     source_note="",
     color_map=None,
+    y_title="Visas issued",
+    number_format=",.0f",
 ):
     """Make a chart from a data manager table.
 
@@ -258,6 +275,8 @@ def make_chart(
     title : text above the chart
     source_note : text under the chart, for the citation
     color_map : optional {name: color} for a line chart, see line_chart
+    y_title, number_format : what the numbers are called and how many decimals
+        they show on hover (line chart only), see line_chart
 
     Returns
     -------
@@ -272,7 +291,9 @@ def make_chart(
         return message_figure("Nothing to plot for this selection."), pd.DataFrame()
 
     if chart_type == "line":
-        fig = line_chart(table, color_by, title, source_note, color_map)
+        fig = line_chart(
+            table, color_by, title, source_note, color_map, y_title, number_format
+        )
     else:
         fig = bar_chart(table, color_by, title, source_note)
     return fig, table_version(table, chart_type, color_by)
