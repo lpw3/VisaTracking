@@ -10,11 +10,16 @@ INPUT_FILE = Path("data/processed/uscis_forms.csv")
 OUTPUT_FILE = Path("data/processed/uscis_forms_year.csv")
 
 # Read the counts as whole numbers that allow blanks ("Int64")
-COUNT_COLUMNS = ["total_forms_received", "forms_approved", "forms_denied",
-                 "forms_completed", "forms_pending_backlog"]
+COUNT_COLUMNS = [
+    "total_forms_received",
+    "forms_approved",
+    "forms_denied",
+    "forms_completed",
+    "forms_pending_backlog",
+]
 quarters = pd.read_csv(INPUT_FILE, dtype={column: "Int64" for column in COUNT_COLUMNS})
 
-# Keep only calendar years that have all 4 quarters 
+# Keep only calendar years that have all 4 quarters
 quarters_per_year = quarters.groupby("calendar_year")["fiscal_quarter"].nunique()
 complete_years = quarters_per_year[quarters_per_year == 4].index
 quarters = quarters[quarters["calendar_year"].isin(complete_years)]
@@ -39,26 +44,56 @@ year_end = quarters[quarters["fiscal_quarter"] == 1]
 year_end = year_end[group + ["forms_pending_backlog"]].rename(
     columns={"forms_pending_backlog": "forms_pending_backlog_year_end"}
 )
-yearly = yearly.merge(year_end, on=group, how="left")  # blank if the form had no Oct-Dec row
+yearly = yearly.merge(
+    year_end, on=group, how="left"
+)  # blank if the form had no Oct-Dec row
 
-for column in ["total_forms_received", "forms_approved", "forms_denied", "forms_completed",
-               "forms_pending_backlog_year_end"]:
-    yearly[column] = yearly[column].astype("Int64")  # keep counts as whole numers that allow blanks ("Int64")
+for column in [
+    "total_forms_received",
+    "forms_approved",
+    "forms_denied",
+    "forms_completed",
+    "forms_pending_backlog_year_end",
+]:
+    yearly[column] = yearly[column].astype(
+        "Int64"
+    )  # keep counts as whole numers that allow blanks ("Int64")
 
-# Percentages are derived from the yearly totals 
-completed = yearly["forms_completed"].where(yearly["forms_completed"] > 0)  # prevent division by zero
+# Percentages are derived from the yearly totals
+completed = yearly["forms_completed"].where(
+    yearly["forms_completed"] > 0
+)  # prevent division by zero
 yearly["percent_forms_approved"] = (yearly["forms_approved"] / completed * 100).round(1)
 yearly["percent_forms_denied"] = (yearly["forms_denied"] / completed * 100).round(1)
-yearly["average_median_processing_time_months"] = yearly["average_median_processing_time_months"].round(1)
+yearly["average_median_processing_time_months"] = yearly[
+    "average_median_processing_time_months"
+].round(1)
 
 # Put the columns in order and keep each year's forms in the order USCIS lists them
-yearly = yearly[[
-    "calendar_year", "form_category", "form_number", "form_title", "total_forms_received",
-    "forms_approved", "percent_forms_approved", "forms_denied", "percent_forms_denied",
-    "forms_completed", "forms_pending_backlog_year_end", "average_median_processing_time_months",
-]]
-first_seen = quarters.drop_duplicates(group).reset_index()[group + ["index"]]  # where each form first appears
-yearly = yearly.merge(first_seen, on=group).sort_values(["calendar_year", "index"]).drop(columns="index")
+yearly = yearly[
+    [
+        "calendar_year",
+        "form_category",
+        "form_number",
+        "form_title",
+        "total_forms_received",
+        "forms_approved",
+        "percent_forms_approved",
+        "forms_denied",
+        "percent_forms_denied",
+        "forms_completed",
+        "forms_pending_backlog_year_end",
+        "average_median_processing_time_months",
+    ]
+]
+first_seen = quarters.drop_duplicates(group).reset_index()[
+    group + ["index"]
+]  # where each form first appears
+yearly = (
+    yearly.merge(first_seen, on=group)
+    .sort_values(["calendar_year", "index"])
+    .drop(columns="index")
+)
 
 yearly.to_csv(OUTPUT_FILE, index=False)
 print(f"Wrote {len(yearly)} rows to {OUTPUT_FILE}")

@@ -9,7 +9,6 @@ Run from the repository root with:
     python src/visatracking/pdf_transcription_uscisforms.py
 """
 
-import re
 from pathlib import Path
 
 import pandas as pd
@@ -26,7 +25,9 @@ def column_edges(page):
         for row in table.rows:
             cells = row.cells  # each cell is (x0, top, x1, bottom), or None if merged
             if len(cells) >= 9 and all(cell is not None for cell in cells[2:9]):
-                return [cell[0] for cell in cells[2:9]], row.bbox[1]  # defines edges and where data starts
+                return [cell[0] for cell in cells[2:9]], row.bbox[
+                    1
+                ]  # defines edges and where data starts
     return None, None
 
 
@@ -34,7 +35,9 @@ def group_into_lines(words):
     """Group words that sit at the same height on the page into lines."""
     lines = []
     for word in sorted(words, key=lambda w: (round(w["top"]), w["x0"])):
-        if lines and abs(word["top"] - lines[-1][0]["top"]) < 3:  # same height as the line before
+        if (
+            lines and abs(word["top"] - lines[-1][0]["top"]) < 3
+        ):  # same height as the line before
             lines[-1].append(word)
         else:
             lines.append([word])
@@ -52,9 +55,13 @@ def page_rows(page, description_x):
     for line in group_into_lines(words):
         line = sorted(line, key=lambda w: w["x0"])  # left to right
         form = " ".join(w["text"] for w in line if w["x0"] < description_x)
-        title = " ".join(w["text"] for w in line if description_x <= w["x0"] < edges[0] - 2)
+        title = " ".join(
+            w["text"] for w in line if description_x <= w["x0"] < edges[0] - 2
+        )
         numbers = []
-        for left, right in zip(edges[:-1], edges[1:]):  # the 6 quarter columns
+        for left, right in zip(
+            edges[:-1], edges[1:], strict=True
+        ):  # the 6 quarter columns
             pieces = [w["text"] for w in line if left - 2 <= w["x0"] < right - 2]
             numbers.append("".join(pieces))  # glue "3" + "09" back into "309"
         rows.append([form, title] + numbers)
@@ -97,7 +104,9 @@ def extract_all(pdf_dir, output_csv):
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Extract USCIS form data from quarterly PDFs.")
+    parser = argparse.ArgumentParser(
+        description="Extract USCIS form data from quarterly PDFs."
+    )
     parser.add_argument(
         "--pdf-dir",
         type=Path,
