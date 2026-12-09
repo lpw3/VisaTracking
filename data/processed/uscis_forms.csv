@@ -1,0 +1,1335 @@
+fiscal_quarter,fiscal_year,calendar_year,form_category,form_number,form_title,total_forms_received,forms_approved,percent_forms_approved,forms_denied,percent_forms_denied,forms_completed,forms_pending_backlog,median_processing_time_months
+2,2021,2021,Total,TOTAL,,2177724,1414497,87.4,188014,11.6,1618528,6980438,
+2,2021,2021,Family Based,I-129F,Petition for Alien Fiancé(e),10856,7802,85.4,1338,14.6,9140,21106,8.1
+2,2021,2021,Family Based,I-130,Petition for Alien Relative,148039,195158,89.0,24121,11.0,219279,1431907,13.1
+2,2021,2021,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,295,330,85.9,54,14.1,384,522,
+2,2021,2021,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,6257,6046,93.7,405,6.3,6451,77033,16.8
+2,2021,2021,Family Based,I-751,Petition to Remove Conditions on Residence,53009,48903,96.6,1698,3.4,50601,204760,12.0
+2,2021,2021,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,582,905,98.0,18,2.0,923,553,
+2,2021,2021,Employment Based,I-129,Petition for a Nonimmigrant Worker,113288,116157,85.9,19069,14.1,135226,84730,1.7
+2,2021,2021,Employment Based,I-140,Immigrant Petition for Alien Workers,64566,28040,91.3,2662,8.7,30702,83579,6.9
+2,2021,2021,Employment Based,I-526,Immigrant Petition by Alien Investor,98,752,85.3,130,14.7,882,13044,30.0
+2,2021,2021,Employment Based,I-765,Application for Employment Authorization,693092,355220,90.3,38115,9.7,393335,1039697,3.1
+2,2021,2021,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1053,566,93.9,37,6.1,603,10356,35.3
+2,2021,2021,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,,,,,,10,152,34.8
+2,2021,2021,Employment Based,I-924A,Annual Certification of Regional Center,240,0,,0,,0,1808,
+2,2021,2021,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,15306,1986,18.7,4545,42.8,10628,398928,
+2,2021,2021,Humanitarian,Legalization,Legalization/ SAW,,,,266,98.5,270,584,
+2,2021,2021,Humanitarian,I-730,Refugee/Asylee Relative Petition,2314,1431,87.1,211,12.9,1642,26049,17.3
+2,2021,2021,Humanitarian,I-817,Application for Family Unity Benefits,87,162,45.5,194,54.5,356,445,10.5
+2,2021,2021,Humanitarian,I-821,Application for Temporary Protected Status,3356,1502,90.5,158,9.5,1660,5177,3.1
+2,2021,2021,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,135253,67167,98.8,810,1.2,67977,99721,0.9
+2,2021,2021,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,9017,3521,63.3,1477,26.6,5561,2910,
+2,2021,2021,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Remov. (Sect. 203 of Public Law 105-100,32,23,82.1,,,28,582,
+2,2021,2021,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1219,259,24.1,613,57.0,1075,90,
+2,2021,2021,Humanitarian,I-914,Application for T Nonimmigrant Status,613,418,61.2,265,38.8,683,3428,17.4
+2,2021,2021,Humanitarian,I-918,Petition for U Nonimmigrant Status,8765,4971,76.4,1538,23.6,6509,271726,59.0
+2,2021,2021,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,183,191,80.9,45,19.1,236,1236,11.5
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),44454,66147,86.0,10801,14.0,76948,323050,13.4
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),117584,17896,91.7,1610,8.3,19506,273712,11.6
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),13370,6161,95.4,294,4.6,6455,77937,12.2
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),8263,3377,90.7,346,9.3,3723,18056,6.9
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),4322,4764,88.4,628,11.6,5392,22419,8.6
+2,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),10083,4870,72.4,1852,27.6,6722,43090,12.3
+2,2021,2021,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+2,2021,2021,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),828,697,61.3,440,38.7,1137,4215,
+2,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization (Military),1004,1653,94.7,93,5.3,1746,5201,12.4
+2,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization,149725,197210,91.0,19484,9.0,216694,945313,
+2,2021,2021,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+2,2021,2021,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,6938,3910,85.4,667,14.6,4577,18227,5.7
+2,2021,2021,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,11884,10193,91.0,1008,9.0,11201,40704,6.1
+2,2021,2021,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+2,2021,2021,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,11109,,,,,11157,2204,
+2,2021,2021,Other,I-90,Application to Replace Permanent Resident Card,219674,116209,93.3,8341,6.7,124550,441807,4.9
+2,2021,2021,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1012,733,77.5,213,22.5,946,2672,4.7
+2,2021,2021,Other,I-131,Application for Travel Document,20510,12559,96.4,475,3.6,13034,35589,7.0
+2,2021,2021,Other,I-131,Application for Travel Document (Advance Parole),178645,59959,85.6,10064,14.4,70023,306122,4.6
+2,2021,2021,Other,I-131,Application for Travel Document (Parole-in-Place),2847,1650,82.1,359,17.9,2009,2894,5.4
+2,2021,2021,Other,I-193,Application for Waiver of Passport and/or Visa,15,16,61.5,10,38.5,26,466,65.0
+2,2021,2021,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",11905,8263,85.7,1384,14.3,9647,45268,4.5
+2,2021,2021,Other,I-539,Application To Extend/Change Nonimmigrant Status,72863,43906,63.1,25724,36.9,69630,352056,9.2
+2,2021,2021,Other,I-824,Application for Action on an Approved Application or Petition,3260,1578,76.5,485,23.5,2063,6861,5.2
+2,2021,2021,Other,Waivers,Waivers,14131,8501,72.1,3292,27.9,11793,218474,9.0
+2,2021,2021,Other,I-290B,Notice of Appeal or Motion,5768,2721,50.5,2667,49.5,5388,13964,4.3
+2,2021,2021,Supplemental Processing,DS-230,Immigrant Visas,36542,33563,100.0,,,33563,25723,
+2,2021,2021,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,8403,5510,65.6,2893,34.4,8403,8803,
+3,2021,2021,Total,TOTAL,,2575092,1488902,87.2,203870,11.9,1708182,7791959,
+3,2021,2021,Family Based,I-129F,Petition for Alien Fiancé(e),12637,5629,76.2,1761,23.8,7390,27437,8.0
+3,2021,2021,Family Based,I-130,Petition for Alien Relative,243753,161925,88.4,21344,11.6,183269,1465631,12.4
+3,2021,2021,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,321,296,83.4,59,16.6,355,531,
+3,2021,2021,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,11966,5040,91.0,498,9.0,5538,84032,17.9
+3,2021,2021,Family Based,I-751,Petition to Remove Conditions on Residence,56919,41866,95.6,1907,4.4,43773,221056,15.2
+3,2021,2021,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,653,843,98.4,14,1.6,857,430,
+3,2021,2021,Employment Based,I-129,Petition for a Nonimmigrant Worker,186822,149201,89.5,17509,10.5,166710,100997,1.2
+3,2021,2021,Employment Based,I-140,Immigrant Petition for Alien Workers,40225,34893,94.7,1964,5.3,36857,89454,8.3
+3,2021,2021,Employment Based,I-526,Immigrant Petition by Alien Investor,169,592,81.4,135,18.6,727,12798,31.6
+3,2021,2021,Employment Based,I-765,Application for Employment Authorization,752399,367091,89.6,42430,10.4,409521,1364128,2.8
+3,2021,2021,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1249,402,89.7,46,10.3,448,11160,36.0
+3,2021,2021,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,,18,94.7,,,19,133,17.7
+3,2021,2021,Employment Based,I-924A,Annual Certification of Regional Center,,0,,0,,0,1577,
+3,2021,2021,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,13371,2063,21.5,4603,48.0,9580,403957,
+3,2021,2021,Humanitarian,Legalization,Legalization/ SAW,19,,,60,96.8,62,583,
+3,2021,2021,Humanitarian,I-730,Refugee/Asylee Relative Petition,2159,1642,89.7,189,10.3,1831,25942,21.7
+3,2021,2021,Humanitarian,I-817,Application for Family Unity Benefits,125,146,67.9,69,32.1,215,400,4.0
+3,2021,2021,Humanitarian,I-821,Application for Temporary Protected Status,133019,4086,95.9,176,4.1,4262,125049,3.0
+3,2021,2021,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,134286,65903,98.3,1171,1.7,67074,167034,1.2
+3,2021,2021,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,24160,9574,68.9,3740,26.9,13886,9209,
+3,2021,2021,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Remov. (Sect. 203 of Public Law 105-100,45,55,93.2,,,59,575,
+3,2021,2021,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1197,261,26.6,529,54.0,980,179,
+3,2021,2021,Humanitarian,I-914,Application for T Nonimmigrant Status,832,375,57.6,276,42.4,651,3717,19.4
+3,2021,2021,Humanitarian,I-918,Petition for U Nonimmigrant Status,9123,2463,58.0,1787,42.0,4250,276899,60.6
+3,2021,2021,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,255,163,76.2,51,23.8,214,1275,15.4
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),91036,70044,85.8,11599,14.2,81643,339070,13.0
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),41332,29353,93.7,1988,6.3,31341,288677,8.7
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),13679,7066,96.3,269,3.7,7335,84835,12.8
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),6699,2690,88.0,367,12.0,3057,22315,9.3
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),4776,5644,91.2,544,8.8,6188,20750,9.1
+3,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),12103,5891,85.9,967,14.1,6858,49293,12.7
+3,2021,2021,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+3,2021,2021,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1441,987,63.1,577,36.9,1564,3977,
+3,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization (Military),1861,2129,94.7,120,5.3,2249,6471,
+3,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization,203591,229608,90.2,24831,9.8,254439,900953,
+3,2021,2021,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+3,2021,2021,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,9231,3596,88.6,463,11.4,4059,22888,6.8
+3,2021,2021,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,18177,10895,91.0,1077,9.0,11972,47231,6.0
+3,2021,2021,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+3,2021,2021,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,11667,,,,,11732,2305,
+3,2021,2021,Other,I-90,Application to Replace Permanent Resident Card,245301,125008,96.4,4718,3.6,129726,557451,6.6
+3,2021,2021,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1507,621,83.9,119,16.1,740,3421,2.5
+3,2021,2021,Other,I-131,Application for Travel Document,24119,10967,92.9,841,7.1,11808,48310,7.2
+3,2021,2021,Other,I-131,Application for Travel Document (Advance Parole),131800,53721,78.0,15192,22.0,68913,365705,7.3
+3,2021,2021,Other,I-131,Application for Travel Document (Parole-in-Place),4524,1648,79.4,427,20.6,2075,3200,4.7
+3,2021,2021,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,13,454,64.8
+3,2021,2021,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",16456,7683,86.3,1223,13.7,8906,53335,4.9
+3,2021,2021,Other,I-539,Application To Extend/Change Nonimmigrant Status,82247,54882,63.4,31669,36.6,86551,327485,11.4
+3,2021,2021,Other,I-824,Application for Action on an Approved Application or Petition,3547,2059,86.8,312,13.2,2371,8126,3.5
+3,2021,2021,Other,Waivers,Waivers,15705,6908,70.9,2833,29.1,9741,224224,7.7
+3,2021,2021,Other,I-290B,Notice of Appeal or Motion,8575,2966,46.5,3407,53.5,6373,17296,5.5
+3,2021,2021,Supplemental Processing,DS-230,Immigrant Visas,55227,52051,100.0,,,52051,30272,
+3,2021,2021,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,7567,4962,65.6,2605,34.4,7567,9143,
+4,2021,2021,Total,TOTAL,,2343364,1905587,87.6,251700,11.6,2176453,8037262,
+4,2021,2021,Family Based,I-129F,Petition for Alien Fiancé(e),10965,6284,73.5,2265,26.5,8549,30408,8.0
+4,2021,2021,Family Based,I-130,Petition for Alien Relative,216241,153184,90.3,16445,9.7,169629,1519906,10.8
+4,2021,2021,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,309,320,86.7,49,13.3,369,531,
+4,2021,2021,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,10876,2768,88.7,351,11.3,3119,91796,20.7
+4,2021,2021,Family Based,I-751,Petition to Remove Conditions on Residence,46669,33440,95.1,1716,4.9,35156,232803,14.8
+4,2021,2021,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,656,710,97.7,17,2.3,727,444,
+4,2021,2021,Employment Based,I-129,Petition for a Nonimmigrant Worker,145196,159861,87.8,22170,12.2,182031,84969,2.0
+4,2021,2021,Employment Based,I-140,Immigrant Petition for Alien Workers,48527,48974,96.3,1896,3.7,50870,88970,10.3
+4,2021,2021,Employment Based,I-526,Immigrant Petition by Alien Investor,456,50,15.8,266,84.2,316,13008,49.0
+4,2021,2021,Employment Based,I-765,Application for Employment Authorization,690175,546726,89.3,65838,10.7,612564,1482697,5.0
+4,2021,2021,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,794,404,82.3,87,17.7,491,11448,37.0
+4,2021,2021,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,,0,,0,,0,138,
+4,2021,2021,Employment Based,I-924A,Annual Certification of Regional Center,,0,,0,,0,1481,
+4,2021,2021,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,18270,1943,16.9,4677,40.6,11523,412796,
+4,2021,2021,Humanitarian,Legalization,Legalization/ SAW,19,0,0.0,15,100.0,15,521,
+4,2021,2021,Humanitarian,I-730,Refugee/Asylee Relative Petition,2067,1265,88.2,169,11.8,1434,26066,24.2
+4,2021,2021,Humanitarian,I-817,Application for Family Unity Benefits,80,54,67.5,26,32.5,80,359,8.8
+4,2021,2021,Humanitarian,I-821,Application for Temporary Protected Status,164274,15947,98.8,186,1.2,16133,281259,4.2
+4,2021,2021,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,94902,135974,99.3,953,0.7,136927,130333,2.7
+4,2021,2021,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,23591,15324,69.3,5959,26.9,22116,4645,
+4,2021,2021,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Remov. (Sect. 203 of Public Law 105-100,57,140,74.1,19,10.1,189,449,
+4,2021,2021,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1345,353,29.0,633,52.1,1216,151,
+4,2021,2021,Humanitarian,I-914,Application for T Nonimmigrant Status,806,441,72.4,168,27.6,609,4044,17.1
+4,2021,2021,Humanitarian,I-918,Petition for U Nonimmigrant Status,9268,217,11.0,1760,89.0,1977,285255,60.3
+4,2021,2021,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,245,89,70.6,37,29.4,126,1410,17.2
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),84943,67653,85.6,11402,14.4,79055,349350,11.7
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),45897,86704,97.5,2225,2.5,88929,245490,9.9
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),8020,4685,95.3,231,4.7,4916,87997,14.4
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),3527,752,80.6,181,19.4,933,24983,14.0
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),2161,6748,91.0,668,9.0,7416,14819,8.8
+4,2021,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),11898,10073,84.5,1845,15.5,11918,47747,3.6
+4,2021,2021,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+4,2021,2021,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1441,877,60.9,564,39.1,1441,4049,
+4,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization (Military),2117,3549,94.6,204,5.4,3753,5897,
+4,2021,2021,Citizenship and Nationality,N-400,Application for Naturalization,191005,237421,90.4,25342,9.6,262763,833738,
+4,2021,2021,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+4,2021,2021,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,7837,4106,88.4,541,11.6,4647,26100,7.7
+4,2021,2021,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,16642,11704,91.0,1157,9.0,12861,51266,5.5
+4,2021,2021,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+4,2021,2021,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,13174,,,,,13170,2512,
+4,2021,2021,Other,I-90,Application to Replace Permanent Resident Card,187600,115326,95.7,5131,4.3,120457,624634,7.6
+4,2021,2021,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1198,656,83.6,129,16.4,785,3814,1.9
+4,2021,2021,Other,I-131,Application for Travel Document,19527,12960,93.3,930,6.7,13890,54047,8.0
+4,2021,2021,Other,I-131,Application for Travel Document (Advance Parole),140142,110770,79.6,28386,20.4,139156,364644,8.7
+4,2021,2021,Other,I-131,Application for Travel Document (Parole-in-Place),4354,1542,82.4,329,17.6,1871,3521,4.3
+4,2021,2021,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,11,454,62.4
+4,2021,2021,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",17332,6086,81.4,1391,18.6,7477,63487,9.1
+4,2021,2021,Other,I-539,Application To Extend/Change Nonimmigrant Status,72373,89280,69.5,39248,30.5,128528,263913,9.6
+4,2021,2021,Other,I-824,Application for Action on an Approved Application or Petition,2678,1850,85.8,307,14.2,2157,8651,3.4
+4,2021,2021,Other,Waivers,Waivers,16472,5185,67.4,2512,32.6,7697,232228,6.6
+4,2021,2021,Other,I-290B,Notice of Appeal or Motion,7229,3185,49.3,3271,50.7,6456,18031,8.3
+4,2021,2021,Supplemental Processing,DS-230,Immigrant Visas,96833,76357,100.0,,,76357,54197,
+4,2021,2021,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,6771,4440,65.6,2331,34.4,6771,8787,
+1,2022,2021,Total,TOTAL,,2067422,1438543,84.9,240671,14.2,1695034,8407773,
+1,2022,2021,Family Based,I-129F,Petition for Alien Fiancé(e),11287,3167,63.3,1839,36.7,5006,36842,9.3
+1,2022,2021,Family Based,I-130,Petition for Alien Relative,206247,135300,85.8,22473,14.2,157773,1585539,10.4
+1,2022,2021,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,292,225,87.9,31,12.1,256,588,
+1,2022,2021,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,8366,1601,91.6,146,8.4,1747,97956,24.2
+1,2022,2021,Family Based,I-751,Petition to Remove Conditions on Residence,46928,24331,94.8,1347,5.2,25678,252775,16.8
+1,2022,2021,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,788,692,97.3,19,2.7,711,535,
+1,2022,2021,Employment Based,I-129,Petition for a Nonimmigrant Worker,122330,122916,87.9,16863,12.1,139779,89068,2.6
+1,2022,2021,Employment Based,I-140,Immigrant Petition for Alien Workers,42728,37304,95.6,1729,4.4,39033,93837,11.2
+1,2022,2021,Employment Based,I-526,Immigrant Petition by Alien Investor,189,16,26.2,45,73.8,61,13132,40.8
+1,2022,2021,Employment Based,I-765,Application for Employment Authorization (Asylum),134087,66662,89.6,7724,10.4,74386,395120,6.9
+1,2022,2021,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),163117,115377,68.3,53492,31.7,168869,481822,7.2
+1,2022,2021,Employment Based,I-765,Application for Employment Authorization (DACA),67752,78696,99.2,634,0.8,79330,121592,0.9
+1,2022,2021,Employment Based,I-765,Application for Employment Authorization (All Other),217961,155758,94.6,8950,5.4,164708,563933,2.1
+1,2022,2021,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,618,299,91.7,27,8.3,326,11731,41.2
+1,2022,2021,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,138,
+1,2022,2021,Employment Based,I-924A,Annual Certification of Regional Center,344,0,,0,,0,1734,
+1,2022,2021,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,27121,2175,22.4,4651,47.8,9727,432341,
+1,2022,2021,Humanitarian,Legalization,Legalization/SAW,15,0,0.0,13,100.0,13,514,
+1,2022,2021,Humanitarian,I-730,Refugee/Asylee Relative Petition,2436,1006,89.2,122,10.8,1128,26830,25.3
+1,2022,2021,Humanitarian,I-817,Application for Family Unity Benefits,79,40,70.2,17,29.8,57,378,5.3
+1,2022,2021,Humanitarian,I-821,Application for Temporary Protected Status,49195,16798,98.7,219,1.3,17017,313852,6.4
+1,2022,2021,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,67258,77725,99.2,640,0.8,78365,119249,0.9
+1,2022,2021,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,19596,10757,64.6,5451,32.7,16653,3197,
+1,2022,2021,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),44,59,81.9,,,72,435,
+1,2022,2021,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1278,373,29.6,619,49.0,1262,99,
+1,2022,2021,Humanitarian,I-914,Application for T Nonimmigrant Status,929,503,79.5,130,20.5,633,4431,15.2
+1,2022,2021,Humanitarian,I-918,Petition for U Nonimmigrant Status,9525,7992,88.0,1092,12.0,9084,286504,58.8
+1,2022,2021,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,233,140,82.8,29,17.2,169,1488,15.9
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),73795,68273,87.2,10063,12.8,78336,354751,10.3
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),43524,33619,94.7,1866,5.3,35485,253068,11.1
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5671,2361,91.6,216,8.4,2577,90971,26.2
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),3028,229,70.7,95,29.3,324,27560,23.4
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),2603,3607,86.1,582,13.9,4189,12821,9.3
+1,2022,2021,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),10244,6591,88.1,887,11.9,7478,50255,15.0
+1,2022,2021,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+1,2022,2021,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1333,704,61.3,445,38.7,1149,4233,
+1,2022,2021,Citizenship and Nationality,N-400,Application for Naturalization (Military),2056,2486,93.2,182,6.8,2668,5956,12.0
+1,2022,2021,Citizenship and Nationality,N-400,Application for Naturalization,175857,195050,88.8,24681,11.2,219731,792416,
+1,2022,2021,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+1,2022,2021,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,6883,3714,86.1,600,13.9,4314,28739,8.9
+1,2022,2021,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,14049,10450,91.0,1034,9.0,11484,53572,5.6
+1,2022,2021,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+1,2022,2021,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,12288,,,,,12197,2787,
+1,2022,2021,Other,I-90,Application to Replace Permanent Resident Card,183367,80124,97.0,2485,3.0,82609,725418,1.2
+1,2022,2021,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1061,555,76.8,168,23.2,723,4157,1.5
+1,2022,2021,Other,I-131,Application for Travel Document,17289,8064,89.3,971,10.7,9035,61341,8.9
+1,2022,2021,Other,I-131,Application for Travel Document (Advance Parole),201697,82523,67.6,39523,32.4,122046,411473,7.2
+1,2022,2021,Other,I-131,Application for Travel Document (Parole-in-Place),4328,1461,85.2,254,14.8,1715,4333,4.4
+1,2022,2021,Other,I-193,Application for Waiver of Passport and/or Visa,,16,76.2,,,21,440,70.7
+1,2022,2021,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",19645,9283,89.7,1066,10.3,10349,72501,6.7
+1,2022,2021,Other,I-539,Application To Extend/Change Nonimmigrant Status,61186,53949,71.6,21414,28.4,75363,242863,7.0
+1,2022,2021,Other,I-824,Application for Action on an Approved Application or Petition,2794,1316,82.1,286,17.9,1602,9721,4.3
+1,2022,2021,Other,Waivers,Waivers,16304,10840,83.7,2110,16.3,12950,234916,7.5
+1,2022,2021,Other,I-290B,Notice of Appeal or Motion,7668,3415,49.9,3431,50.1,6846,27819,10.5
+1,2022,2021,Supplemental Processing,DS-230,Immigrant Visas,106211,,,,,85371,79982,
+1,2022,2021,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,6116,,,,,6116,9262,
+2,2022,2022,Total,TOTAL,,2132619,1737651,84.2,307782,14.9,2064926,8565559,
+2,2022,2022,Family Based,I-129F,Petition for Alien Fiancé(e),12021,3487,54.3,2937,45.7,6424,42907,10.8
+2,2022,2022,Family Based,I-130,Petition for Alien Relative,207227,167962,73.5,60700,26.5,228662,1622266,10.7
+2,2022,2022,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,309,276,74.2,96,25.8,372,548,
+2,2022,2022,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9552,1548,86.2,248,13.8,1796,106109,27.8
+2,2022,2022,Family Based,I-751,Petition to Remove Conditions on Residence,24155,29985,94.4,1780,5.6,31765,246885,17.9
+2,2022,2022,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,669,749,97.0,23,3.0,772,446,
+2,2022,2022,Employment Based,I-129,Petition for a Nonimmigrant Worker,137117,150711,83.2,30472,16.8,181183,61020,3.4
+2,2022,2022,Employment Based,I-140,Immigrant Petition for Alien Workers,41767,43782,92.3,3630,7.7,47412,90647,11.0
+2,2022,2022,Employment Based,I-526,Immigrant Petition by Alien Investor,420,50,32.9,102,67.1,152,13385,36.7
+2,2022,2022,Employment Based,I-765,Application for Employment Authorization (Asylum),155708,97639,90.3,10522,9.7,108161,443159,8.8
+2,2022,2022,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),155095,170337,81.9,37646,18.1,207983,397650,6.5
+2,2022,2022,Employment Based,I-765,Application for Employment Authorization (DACA),91271,99843,99.3,727,0.7,100570,112622,0.5
+2,2022,2022,Employment Based,I-765,Application for Employment Authorization (All Other),195267,165494,94.4,9767,5.6,175261,584171,5.7
+2,2022,2022,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,383,396,88.6,51,11.4,447,11690,40.4
+2,2022,2022,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,,0,,0,,0,139,
+2,2022,2022,Employment Based,I-924A,Annual Certification of Regional Center,180,0,,0,,0,1810,
+2,2022,2022,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,40919,2961,25.9,5035,44.1,11423,468080,
+2,2022,2022,Humanitarian,Legalization,Legalization/SAW,14,0,0.0,11,100.0,11,500,2.0
+2,2022,2022,Humanitarian,I-730,Refugee/Asylee Relative Petition,2479,1713,90.5,180,9.5,1893,26785,23.6
+2,2022,2022,Humanitarian,I-817,Application for Family Unity Benefits,79,56,70.9,23,29.1,79,359,6.1
+2,2022,2022,Humanitarian,I-821,Application for Temporary Protected Status,16187,36389,99.0,369,1.0,36758,295511,8.9
+2,2022,2022,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,90549,98077,99.2,763,0.8,98840,110977,0.5
+2,2022,2022,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,10755,6253,65.7,2811,29.5,9524,2036,
+2,2022,2022,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),49,30,85.7,,,35,456,
+2,2022,2022,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1477,387,30.2,636,49.6,1283,121,
+2,2022,2022,Humanitarian,I-914,Application for T Nonimmigrant Status,1295,826,79.3,215,20.7,1041,4774,13.7
+2,2022,2022,Humanitarian,I-918,Petition for U Nonimmigrant Status,10537,7880,81.3,1813,18.7,9693,291169,60.5
+2,2022,2022,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,247,182,78.8,49,21.2,231,1532,16.8
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),77205,68861,85.8,11356,14.2,80217,360073,10.3
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),39397,30686,94.0,1970,6.0,32656,257564,9.9
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),4893,9983,94.3,607,5.7,10590,85296,23.4
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2236,2289,94.8,125,5.2,2414,26939,9.4
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),5209,4040,83.0,826,17.0,4866,12088,8.8
+2,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),12608,6192,88.9,772,11.1,6964,54622,14.9
+2,2022,2022,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+2,2022,2022,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1486,878,60.0,586,40.0,1464,4224,
+2,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization (Military),2608,2882,92.7,226,7.3,3108,6055,11.0
+2,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization,202361,221013,88.7,28019,11.3,249032,745710,
+2,2022,2022,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+2,2022,2022,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8040,4458,90.0,494,10.0,4952,32435,10.2
+2,2022,2022,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,17637,12801,91.0,1266,9.0,14067,59588,6.7
+2,2022,2022,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+2,2022,2022,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,15132,,,,,15082,3039,
+2,2022,2022,Other,I-90,Application to Replace Permanent Resident Card,267380,101383,97.8,2320,2.2,103703,888550,1.0
+2,2022,2022,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1046,417,67.3,203,32.7,620,4515,3.1
+2,2022,2022,Other,I-131,Application for Travel Document,18793,10787,91.3,1034,8.7,11821,69269,9.7
+2,2022,2022,Other,I-131,Application for Travel Document (Advance Parole),127598,78697,66.5,39630,33.5,118327,412305,6.9
+2,2022,2022,Other,I-131,Application for Travel Document (Parole-in-Place),5515,2138,83.1,435,16.9,2573,4920,5.1
+2,2022,2022,Other,I-131,Application for Travel Document (Humanitarian Parole),8054,781,24.9,2096,66.8,3139,47416,
+2,2022,2022,Other,I-193,Application for Waiver of Passport and/or Visa,,20,66.7,10,33.3,30,414,71.0
+2,2022,2022,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",16051,10206,85.1,1788,14.9,11994,77221,9.0
+2,2022,2022,Other,I-539,Application To Extend/Change Nonimmigrant Status,65232,65058,63.9,36818,36.1,101876,207739,7.9
+2,2022,2022,Other,I-824,Application for Action on an Approved Application or Petition,2793,2190,80.2,539,19.8,2729,9862,8.4
+2,2022,2022,Other,Waivers,Waivers,19793,11518,80.3,2829,19.7,14347,239905,9.8
+2,2022,2022,Other,I-290B,Notice of Appeal or Motion,5818,3360,51.0,3224,49.0,6584,18055,10.7
+2,2022,2022,Supplemental Processing,DS-230,Immigrant Visas,97939,,,,,105516,76589,
+2,2022,2022,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,5391,,,,,5391,11411,
+3,2022,2022,Total,TOTAL,,2157941,1767705,85.2,283832,13.7,2074419,8753371,
+3,2022,2022,Family Based,I-129F,Petition for Alien Fiancé(e),12686,4486,62.0,2744,38.0,7230,50103,12.9
+3,2022,2022,Family Based,I-130,Petition for Alien Relative,228500,153227,87.8,21250,12.2,174477,1699329,11.0
+3,2022,2022,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,291,279,81.1,65,18.9,344,512,
+3,2022,2022,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9042,892,72.5,339,27.5,1231,113692,35.4
+3,2022,2022,Family Based,I-751,Petition to Remove Conditions on Residence,11639,27045,95.0,1426,5.0,28471,230538,16.6
+3,2022,2022,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,678,718,98.5,11,1.5,729,431,
+3,2022,2022,Employment Based,I-129,Petition for a Nonimmigrant Worker,206334,160111,84.6,29218,15.4,189329,100571,2.2
+3,2022,2022,Employment Based,I-140,Immigrant Petition for Alien Workers,42839,57438,94.6,3277,5.4,60715,73761,10.4
+3,2022,2022,Employment Based,I-526,Immigrant Petition by Alien Investor,32,264,58.0,191,42.0,455,12988,43.8
+3,2022,2022,Employment Based,I-765,Application for Employment Authorization (Asylum),153286,128954,87.4,18616,12.6,147570,450580,11.4
+3,2022,2022,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),155107,128331,79.7,32654,20.3,160985,379034,6.2
+3,2022,2022,Employment Based,I-765,Application for Employment Authorization (DACA),58272,61625,98.9,666,1.1,62291,108215,0.5
+3,2022,2022,Employment Based,I-765,Application for Employment Authorization (All Other),219734,213929,93.9,13896,6.1,227825,574429,5.1
+3,2022,2022,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,200,340,87.4,49,12.6,389,11523,48.1
+3,2022,2022,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,139,
+3,2022,2022,Employment Based,I-924A,Annual Certification of Regional Center,,0,,0,,0,1813,
+3,2022,2022,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,42492,2971,27.6,4627,43.0,10771,505093,
+3,2022,2022,Humanitarian,Legalization,Legalization/SAW,11,1,5.3,18,94.7,19,399,2.0
+3,2022,2022,Humanitarian,I-730,Refugee/Asylee Relative Petition,2841,2895,93.1,215,6.9,3110,25880,30.1
+3,2022,2022,Humanitarian,I-817,Application for Family Unity Benefits,87,26,72.2,10,27.8,36,308,6.1
+3,2022,2022,Humanitarian,I-821,Application for Temporary Protected Status,29379,73217,99.2,622,0.8,73839,251614,9.9
+3,2022,2022,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,57303,60748,99.0,625,1.0,61373,106947,0.5
+3,2022,2022,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,17591,5378,52.0,3343,32.3,10347,4603,
+3,2022,2022,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),63,24,77.4,,,31,495,
+3,2022,2022,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2036,535,30.1,954,53.6,1779,166,
+3,2022,2022,Humanitarian,I-914,Application for T Nonimmigrant Status,1254,881,84.8,158,15.2,1039,5085,11.3
+3,2022,2022,Humanitarian,I-918,Petition for U Nonimmigrant Status,10180,1160,41.0,1666,59.0,2826,300648,59.4
+3,2022,2022,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,280,107,84.9,19,15.1,126,1705,17.2
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),83798,62395,86.4,9851,13.6,72246,387183,9.8
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),47366,57356,95.3,2814,4.7,60170,244570,9.3
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),5914,25932,97.7,613,2.3,26545,64465,22.2
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2174,6930,98.0,138,2.0,7068,21850,13.5
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),9558,3435,86.1,554,13.9,3989,16236,4.0
+3,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),10885,5656,89.3,678,10.7,6334,57880,7.4
+3,2022,2022,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+3,2022,2022,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1533,779,60.1,517,39.9,1296,4465,
+3,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization (Military),2432,2531,92.6,203,7.4,2734,6312,11.0
+3,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization,196952,245528,90.3,26371,9.7,271899,666473,
+3,2022,2022,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+3,2022,2022,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8109,6480,91.7,583,8.3,7063,35929,10.7
+3,2022,2022,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,16973,13314,91.0,1317,9.0,14631,61868,6.8
+3,2022,2022,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+3,2022,2022,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,17634,,,,,17469,3403,
+3,2022,2022,Other,I-90,Application to Replace Permanent Resident Card,207137,81731,96.6,2870,3.4,84601,1009769,1.1
+3,2022,2022,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1159,718,68.4,331,31.6,1049,4660,14.2
+3,2022,2022,Other,I-131,Application for Travel Document,18487,11327,92.5,921,7.5,12248,75368,10.8
+3,2022,2022,Other,I-131,Application for Travel Document (Advance Parole),128338,68243,56.2,53215,43.8,121458,418538,6.6
+3,2022,2022,Other,I-131,Application for Travel Document (Parole-in-Place),5471,1896,85.1,333,14.9,2229,5488,4.5
+3,2022,2022,Other,I-131,Application for Travel Document (Humanitarian Parole),4592,936,15.8,4649,78.7,5906,45839,
+3,2022,2022,Other,I-193,Application for Waiver of Passport and/or Visa,13,,,,,11,394,74.1
+3,2022,2022,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",22326,12288,85.5,2078,14.5,14366,82981,8.0
+3,2022,2022,Other,I-539,Application To Extend/Change Nonimmigrant Status,72166,62420,65.2,33331,34.8,95751,241939,6.3
+3,2022,2022,Other,I-824,Application for Action on an Approved Application or Petition,4569,3349,82.5,708,17.5,4057,10392,9.4
+3,2022,2022,Other,Waivers,Waivers,21757,5822,72.0,2268,28.0,8090,258112,8.2
+3,2022,2022,Other,I-290B,Notice of Appeal or Motion,6436,3050,51.9,2822,48.1,5872,18655,11.9
+3,2022,2022,Supplemental Processing,DS-230,Immigrant Visas,112286,,,,,129363,62908,
+3,2022,2022,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,4864,,,,,4864,23989,
+4,2022,2022,Total,TOTAL,,2200024,1939071,83.9,345272,14.9,2311183,8686971,
+4,2022,2022,Family Based,I-129F,Petition for Alien Fiancé(e),12124,5061,72.0,1972,28.0,7033,55425,14.0
+4,2022,2022,Family Based,I-130,Petition for Alien Relative,231099,110459,79.3,28828,20.7,139287,1808240,14.0
+4,2022,2022,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,194,176,67.2,86,32.8,262,469,
+4,2022,2022,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9349,1011,78.4,279,21.6,1290,121793,37.9
+4,2022,2022,Family Based,I-751,Petition to Remove Conditions on Residence,40081,22453,93.5,1558,6.5,24011,270925,19.3
+4,2022,2022,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,436,464,96.5,17,3.5,481,426,
+4,2022,2022,Employment Based,I-129,Petition for a Nonimmigrant Worker,170702,160655,85.5,27303,14.5,187958,100296,2.6
+4,2022,2022,Employment Based,I-140,Immigrant Petition for Alien Workers,57746,83790,95.1,4325,4.9,88115,55514,7.1
+4,2022,2022,Employment Based,I-526,Immigrant Petition by Alien Investor,188,259,48.4,276,51.6,535,13062,45.3
+4,2022,2022,Employment Based,I-765,Application for Employment Authorization (Asylum),155775,145972,86.2,23444,13.8,169416,440771,4.3
+4,2022,2022,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),146858,171115,85.4,29270,14.6,200385,310445,5.2
+4,2022,2022,Employment Based,I-765,Application for Employment Authorization (DACA),72032,59741,98.7,757,1.3,60498,119912,12.3
+4,2022,2022,Employment Based,I-765,Application for Employment Authorization (All Other),207240,249722,93.2,18233,6.8,267955,513174,3.8
+4,2022,2022,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,69,418,91.1,41,8.9,459,11150,47.8
+4,2022,2022,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,139,
+4,2022,2022,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1813,
+4,2022,2022,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,60204,3052,28.5,3047,28.4,10718,571628,
+4,2022,2022,Humanitarian,Legalization,Legalization/SAW,23,0,0.0,15,100.0,15,401,
+4,2022,2022,Humanitarian,I-730,Refugee/Asylee Relative Petition,3857,3971,79.8,1004,20.2,4975,22707,30.4
+4,2022,2022,Humanitarian,I-817,Application for Family Unity Benefits,90,40,70.2,17,29.8,57,342,9.8
+4,2022,2022,Humanitarian,I-821,Application for Temporary Protected Status,87072,89156,98.8,1086,1.2,90242,247356,12.3
+4,2022,2022,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,74613,58957,99.0,575,1.0,59532,118548,0.7
+4,2022,2022,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,20399,9153,52.2,7158,40.8,17543,4421,
+4,2022,2022,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),50,54,78.3,,,69,476,
+4,2022,2022,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2138,578,32.7,843,47.7,1768,304,
+4,2022,2022,Humanitarian,I-914,Application for T Nonimmigrant Status,1409,824,86.1,133,13.9,957,5698,11.7
+4,2022,2022,Humanitarian,I-918,Petition for U Nonimmigrant Status,13028,514,26.0,1463,74.0,1977,314834,58.0
+4,2022,2022,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,240,50,83.3,10,16.7,60,1892,22.9
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),92386,30721,77.5,8931,22.5,39652,441992,13.5
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),38177,82970,93.3,5918,6.7,88888,191190,12.6
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6227,16555,95.6,762,4.4,17317,53488,22.7
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),2771,3825,96.0,161,4.0,3986,20611,16.5
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),11768,5550,86.1,895,13.9,6445,20716,3.5
+4,2022,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),8365,8797,90.1,962,9.9,9759,47892,4.5
+4,2022,2022,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+4,2022,2022,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1488,817,60.6,532,39.4,1349,4577,
+4,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization (Military),2721,2663,91.3,255,8.7,2918,6386,9.0
+4,2022,2022,Citizenship and Nationality,N-400,Application for Naturalization,194819,292098,90.2,31695,9.8,323793,543838,9.0
+4,2022,2022,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+4,2022,2022,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8118,6464,90.9,650,9.1,7114,32060,11.5
+4,2022,2022,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,17701,13706,91.0,1356,9.0,15062,55975,6.1
+4,2022,2022,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+4,2022,2022,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,20338,,,,,20157,3833,
+4,2022,2022,Other,I-90,Application to Replace Permanent Resident Card,155616,128651,96.8,4212,3.2,132863,1032494,4.3
+4,2022,2022,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1006,1327,69.1,593,30.9,1920,3729,9.9
+4,2022,2022,Other,I-131,Application for Travel Document,18288,10491,89.2,1270,10.8,11761,82206,12.7
+4,2022,2022,Other,I-131,Application for Travel Document (Advance Parole),120382,72897,43.8,93700,56.2,166597,368522,8.4
+4,2022,2022,Other,I-131,Application for Travel Document (Parole-in-Place),5407,1746,87.3,253,12.7,1999,6068,4.8
+4,2022,2022,Other,I-131,Application for Travel Document (Humanitarian Parole),2985,1314,20.1,4757,72.6,6550,43871,
+4,2022,2022,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,11,394,79.2
+4,2022,2022,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",22085,8149,76.7,2477,23.3,10626,88276,8.7
+4,2022,2022,Other,I-539,Application To Extend/Change Nonimmigrant Status,68934,59031,67.4,28582,32.6,87613,224260,5.4
+4,2022,2022,Other,I-824,Application for Action on an Approved Application or Petition,6833,3939,86.4,619,13.6,4558,13300,3.4
+4,2022,2022,Other,Waivers,Waivers,20041,6630,74.2,2300,25.8,8930,269549,3.6
+4,2022,2022,Other,I-290B,Notice of Appeal or Motion,6544,3077,53.8,2640,46.2,5717,19582,9.2
+4,2022,2022,Supplemental Processing,DS-230,Immigrant Visas,127462,,,,,133099,60656,
+4,2022,2022,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,4992,,,,,4992,24258,
+1,2023,2022,Total,TOTAL,,2247341,2013904,85.1,326139,13.8,2365447,8839226,
+1,2023,2022,Family Based,I-129F,Petition for Alien Fiancé(e),11423,6214,73.0,2295,27.0,8509,58479,14.5
+1,2023,2022,Family Based,I-130,Petition for Alien Relative,222588,138041,91.8,12274,8.2,150315,1899166,13.6
+1,2023,2022,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,135,71,87.7,10,12.3,81,585,4.2
+1,2023,2022,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,7604,1304,83.0,268,17.0,1572,127694,34.3
+1,2023,2022,Family Based,I-751,Petition to Remove Conditions on Residence,50443,25303,95.5,1205,4.5,26508,264901,19.5
+1,2023,2022,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,489,202,94.8,11,5.2,213,535,1.8
+1,2023,2022,Employment Based,I-129,Petition for a Nonimmigrant Worker,105573,133124,82.3,28551,17.7,161675,64605,3.9
+1,2023,2022,Employment Based,I-140,Immigrant Petition for Alien Workers,57506,61990,91.6,5650,8.4,67640,48022,4.3
+1,2023,2022,Employment Based,I-526,Immigrant Petition by Alien Investor,556,273,56.9,207,43.1,480,13232,47.5
+1,2023,2022,Employment Based,I-765,Application for Employment Authorization (Asylum),188084,212799,90.1,23446,9.9,236245,387871,2.8
+1,2023,2022,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),144576,106474,55.8,84357,44.2,190831,322455,4.6
+1,2023,2022,Employment Based,I-765,Application for Employment Authorization (DACA),66167,61765,99.0,594,1.0,62359,122686,1.1
+1,2023,2022,Employment Based,I-765,Application for Employment Authorization (All Other),264076,199604,91.6,18373,8.4,217977,558497,3.3
+1,2023,2022,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,81,307,91.4,29,8.6,336,10906,46.5
+1,2023,2022,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,139,
+1,2023,2022,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1813,
+1,2023,2022,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,100139,4680,59.1,1207,15.2,7918,708099,
+1,2023,2022,Humanitarian,Legalization,Legalization/SAW,12,1,4.3,22,95.7,23,395,
+1,2023,2022,Humanitarian,I-730,Refugee/Asylee Relative Petition,3652,3907,90.5,408,9.5,4315,20487,13.8
+1,2023,2022,Humanitarian,I-817,Application for Family Unity Benefits,90,31,70.5,13,29.5,44,388,9.0
+1,2023,2022,Humanitarian,I-821,Application for Temporary Protected Status,124225,58953,97.8,1355,2.2,60308,311206,13.9
+1,2023,2022,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,65353,61126,99.4,343,0.6,61469,122467,1.1
+1,2023,2022,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,21829,13963,65.8,5931,27.9,21231,2999,
+1,2023,2022,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),55,,,0,,,539,
+1,2023,2022,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2040,701,34.7,879,43.5,2023,200,
+1,2023,2022,Humanitarian,I-914,Application for T Nonimmigrant Status,2054,829,85.9,136,14.1,965,6977,10.4
+1,2023,2022,Humanitarian,I-918,Petition for U Nonimmigrant Status,14140,8857,88.2,1185,11.8,10042,319798,56.6
+1,2023,2022,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,199,143,78.1,40,21.9,183,1926,24.9
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),94174,45475,85.7,7587,14.3,53062,486435,12.8
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),44181,49851,93.5,3445,6.5,53296,205065,10.0
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),6615,8234,93.6,566,6.4,8800,51931,21.3
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),3727,1947,91.1,190,8.9,2137,22404,19.1
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),15038,5892,87.1,872,12.9,6764,28519,3.5
+1,2023,2022,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),7110,4852,88.8,611,11.2,5463,44537,7.1
+1,2023,2022,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+1,2023,2022,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1484,0,0.0,268,100.0,268,4822,
+1,2023,2022,Citizenship and Nationality,N-400,Application for Naturalization (Military),2894,2049,88.5,265,11.5,2314,6919,6.7
+1,2023,2022,Citizenship and Nationality,N-400,Application for Naturalization,181235,232387,89.6,26940,10.4,259327,474725,6.7
+1,2023,2022,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+1,2023,2022,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,6932,9620,92.6,767,7.4,10387,32658,10.8
+1,2023,2022,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,17053,13227,91.0,1308,9.0,14535,66092,6.2
+1,2023,2022,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+1,2023,2022,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,20784,,,,,21575,1563,
+1,2023,2022,Other,I-90,Application to Replace Permanent Resident Card,121966,357276,98.6,5229,1.4,362505,791971,11.3
+1,2023,2022,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,840,979,73.1,360,26.9,1339,3181,5.0
+1,2023,2022,Other,I-131,Application for Travel Document,15317,10287,79.7,2627,20.3,12914,84568,14.7
+1,2023,2022,Other,I-131,Application for Travel Document (Advance Parole),119143,69746,61.6,43521,38.4,113267,371260,5.5
+1,2023,2022,Other,I-131,Application for Travel Document (Parole-in-Place),5501,2006,88.8,253,11.2,2259,6593,5.2
+1,2023,2022,Other,I-131,Application for Travel Document (Humanitarian Parole),3185,935,58.4,647,40.4,1600,44206,
+1,2023,2022,Other,I-193,Application for Waiver of Passport and/or Visa,,15,78.9,,,19,380,68.1
+1,2023,2022,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",20257,5091,73.2,1863,26.8,6954,94854,8.0
+1,2023,2022,Other,I-539,Application To Extend/Change Nonimmigrant Status,59208,68299,69.6,29879,30.4,98178,186964,5.9
+1,2023,2022,Other,I-824,Application for Action on an Approved Application or Petition,7555,3919,90.6,405,9.4,4324,15863,3.4
+1,2023,2022,Other,Waivers,Waivers,21791,12893,84.6,2346,15.4,15239,273574,12.8
+1,2023,2022,Other,I-290B,Notice of Appeal or Motion,18257,8253,52.7,7397,47.3,15650,163074,13.3
+1,2023,2022,Supplemental Processing,DS-230,Immigrant Visas,134655,,,,,144865,58105,
+1,2023,2022,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,5206,,,,,5206,26625,
+2,2023,2023,Total,TOTAL,,2651506,2381614,87.9,303173,11.2,2708956,8875675,
+2,2023,2023,Family Based,I-129F,Petition for Alien Fiancé(e),11896,10001,72.3,3823,27.7,13824,57295,14.5
+2,2023,2023,Family Based,I-130,Petition for Alien Relative,231764,218819,93.6,15041,6.4,233860,1918709,12.7
+2,2023,2023,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,303,268,83.8,52,16.2,320,648,3.5
+2,2023,2023,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9124,1771,87.8,247,12.2,2018,134878,42.7
+2,2023,2023,Family Based,I-751,Petition to Remove Conditions on Residence,41716,29734,95.5,1391,4.5,31125,225264,20.0
+2,2023,2023,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,657,684,97.4,18,2.6,702,1024,1.8
+2,2023,2023,Employment Based,I-129,Petition for a Nonimmigrant Worker,117705,128401,78.5,35193,21.5,163594,54748,2.2
+2,2023,2023,Employment Based,I-140,Immigrant Petition for Alien Workers,70661,67238,91.2,6483,8.8,73721,47088,3.4
+2,2023,2023,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,406,44.9,498,55.1,904,11602,50.1
+2,2023,2023,Employment Based,I-526,Immigrant Petition by Standalone Investor,40,,,,,,90,
+2,2023,2023,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,495,,,,,,1127,
+2,2023,2023,Employment Based,I-765,Application for Employment Authorization (Asylum),281028,246969,87.5,35281,12.5,282250,417759,1.9
+2,2023,2023,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),147143,125138,75.6,40405,24.4,165543,311533,6.7
+2,2023,2023,Employment Based,I-765,Application for Employment Authorization (DACA),82391,85561,99.3,614,0.7,86175,128127,0.9
+2,2023,2023,Employment Based,I-765,Application for Employment Authorization (All Other),365339,240134,92.7,19048,7.3,259182,679259,2.8
+2,2023,2023,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,352,362,81.0,85,19.0,447,10542,48.8
+2,2023,2023,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,,,,84,
+2,2023,2023,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1734,
+2,2023,2023,Employment Based,I-956,Application for Regional Center Designation,176,18,,,,,280,7.3
+2,2023,2023,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,50,,,0,,,132,
+2,2023,2023,Employment Based,I-956G,Regional Center Annual Statement,287,0,,0,,0,282,
+2,2023,2023,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,1007,0,,0,,0,2147,
+2,2023,2023,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,38,0,,0,,0,,
+2,2023,2023,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,94880,6359,56.3,1666,14.7,11301,797576,
+2,2023,2023,Humanitarian,Legalization,Legalization/SAW,15,1,5.9,16,94.1,17,397,
+2,2023,2023,Humanitarian,I-730,Refugee/Asylee Relative Petition,4201,4401,90.1,481,9.9,4882,17504,12.1
+2,2023,2023,Humanitarian,I-817,Application for Family Unity Benefits,78,29,46.8,33,53.2,62,389,11.6
+2,2023,2023,Humanitarian,I-821,Application for Temporary Protected Status,144283,63830,95.8,2781,4.2,66611,428647,16.7
+2,2023,2023,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,81487,84887,99.4,475,0.6,85362,118588,0.9
+2,2023,2023,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,30761,18679,69.6,6790,25.3,26824,4903,
+2,2023,2023,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),43,12,75.0,,,16,569,
+2,2023,2023,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2372,734,34.1,944,43.8,2155,228,
+2,2023,2023,Humanitarian,I-914,Application for T Nonimmigrant Status,2685,852,70.6,354,29.4,1206,8695,13.4
+2,2023,2023,Humanitarian,I-918,Petition for U Nonimmigrant Status,13608,5443,70.5,2283,29.5,7726,326121,58.6
+2,2023,2023,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,333,195,76.5,60,23.5,255,2005,18.2
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),95800,97768,93.7,6537,6.3,104305,489835,11.3
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),34584,33932,90.6,3528,9.4,37460,202006,9.2
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),9280,7820,92.8,605,7.2,8425,53193,23.5
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),4375,2523,91.1,245,8.9,2768,24124,22.2
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),21047,9765,94.2,605,5.8,10370,36578,3.8
+2,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),9879,7682,92.0,668,8.0,8350,46165,7.4
+2,2023,2023,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+2,2023,2023,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1464,714,57.3,532,42.7,1246,4645,
+2,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization (Military),3323,2987,88.3,396,11.7,3383,6858,6.3
+2,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization,217159,214040,88.8,27065,11.2,241105,452018,6.3
+2,2023,2023,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+2,2023,2023,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8300,14643,93.4,1029,6.6,15672,24726,8.5
+2,2023,2023,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,19199,12015,91.0,1188,9.0,13203,70819,7.0
+2,2023,2023,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+2,2023,2023,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,18519,,,,,19076,1422,
+2,2023,2023,Other,I-90,Application to Replace Permanent Resident Card,172193,420781,99.1,3648,0.9,424429,539780,11.8
+2,2023,2023,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,934,863,68.5,397,31.5,1260,2852,7.5
+2,2023,2023,Other,I-131,Application for Travel Document,19274,13493,85.2,2343,14.8,15836,87034,15.8
+2,2023,2023,Other,I-131,Application for Travel Document (Advance Parole),137404,67684,64.4,37357,35.6,105041,380333,6.1
+2,2023,2023,Other,I-131,Application for Travel Document (Parole-in-Place),5983,2342,87.6,332,12.4,2674,7043,5.8
+2,2023,2023,Other,I-131,Application for Travel Document (Humanitarian Parole),2328,1105,53.8,947,46.2,2052,44220,
+2,2023,2023,Other,I-193,Application for Waiver of Passport and/or Visa,,,,10,55.6,18,363,80.1
+2,2023,2023,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",25418,4580,73.2,1676,26.8,6256,104039,7.7
+2,2023,2023,Other,I-539,Application To Extend/Change Nonimmigrant Status,56812,100116,79.6,25606,20.4,125722,120139,13.2
+2,2023,2023,Other,I-824,Application for Action on an Approved Application or Petition,9602,3840,89.0,473,11.0,4313,21071,3.6
+2,2023,2023,Other,Waivers,Waivers,23067,10271,75.2,3394,24.8,13665,283011,14.7
+2,2023,2023,Other,I-290B,Notice of Appeal or Motion,18637,11716,52.7,10526,47.3,22242,163426,6.5
+2,2023,2023,Supplemental Processing,DS-230,Immigrant Visas,123747,,,,,130276,57116,
+2,2023,2023,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,5750,,,,,5750,28529,
+3,2023,2023,Total,TOTAL,,2741873,2253808,85.6,352516,13.4,2633617,8944240,
+3,2023,2023,Family Based,I-129F,Petition for Alien Fiancé(e),11036,13548,78.3,3750,21.7,17298,51506,13.3
+3,2023,2023,Family Based,I-130,Petition for Alien Relative,235954,229160,93.5,15857,6.5,245017,1912805,11.9
+3,2023,2023,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,314,269,81.5,61,18.5,330,466,3.4
+3,2023,2023,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,8550,4081,95.7,182,4.3,4263,138216,43.4
+3,2023,2023,Family Based,I-751,Petition to Remove Conditions on Residence,869,30927,95.7,1390,4.3,32317,217706,21.4
+3,2023,2023,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,576,702,95.1,36,4.9,738,405,1.6
+3,2023,2023,Employment Based,I-129,Petition for a Nonimmigrant Worker,180888,125772,78.5,34472,21.5,160244,91729,1.9
+3,2023,2023,Employment Based,I-140,Immigrant Petition for Alien Workers,77273,61698,91.2,5955,8.8,67653,53006,3.9
+3,2023,2023,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,637,71.7,251,28.3,888,10802,48.2
+3,2023,2023,Employment Based,I-526,Immigrant Petition by Standalone Investor,50,,,,,,137,
+3,2023,2023,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,649,,,,,,1761,
+3,2023,2023,Employment Based,I-765,Application for Employment Authorization (Asylum),308543,315383,85.5,53513,14.5,368896,363769,0.9
+3,2023,2023,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),178023,164609,82.4,35193,17.6,199802,306962,5.1
+3,2023,2023,Employment Based,I-765,Application for Employment Authorization (DACA),98109,86420,99.3,611,0.7,87031,141168,0.9
+3,2023,2023,Employment Based,I-765,Application for Employment Authorization (All Other),363752,280634,94.0,17782,6.0,298416,750222,2.2
+3,2023,2023,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,484,444,93.7,30,6.3,474,10507,48.6
+3,2023,2023,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,40,
+3,2023,2023,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1734,
+3,2023,2023,Employment Based,I-956,Application for Regional Center Designation,41,48,,,,,273,10.8
+3,2023,2023,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,61,,,0,,,187,11.1
+3,2023,2023,Employment Based,I-956G,Regional Center Annual Statement,12,0,,0,,0,276,
+3,2023,2023,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,493,0,,0,,0,2635,
+3,2023,2023,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,258,0,,0,,0,,
+3,2023,2023,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,129818,5756,48.1,1580,13.2,11956,920963,
+3,2023,2023,Humanitarian,Legalization,Legalization/SAW,13,,,21,,,382,
+3,2023,2023,Humanitarian,I-730,Refugee/Asylee Relative Petition,5138,4991,90.8,505,9.2,5496,14563,9.0
+3,2023,2023,Humanitarian,I-817,Application for Family Unity Benefits,75,87,47.0,98,53.0,185,274,7.7
+3,2023,2023,Humanitarian,I-821,Application for Temporary Protected Status,33968,70764,94.6,4040,5.4,74804,349691,7.1
+3,2023,2023,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,97040,84637,99.5,454,0.5,85091,130556,0.9
+3,2023,2023,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,42876,22500,56.7,13280,33.4,39705,6663,
+3,2023,2023,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),44,17,85.0,0,0.0,20,609,
+3,2023,2023,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2722,729,28.5,1242,48.5,2561,259,
+3,2023,2023,Humanitarian,I-914,Application for T Nonimmigrant Status,3895,959,81.8,214,18.2,1173,11470,12.2
+3,2023,2023,Humanitarian,I-918,Petition for U Nonimmigrant Status,12222,3064,63.2,1781,36.8,4845,334018,56.5
+3,2023,2023,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,275,219,82.0,48,18.0,267,2018,15.5
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),108045,98203,90.2,10685,9.8,108888,479922,11.5
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),24580,31920,89.7,3676,10.3,35596,189295,7.6
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),14549,11301,95.5,531,4.5,11832,53193,24.0
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),5192,5215,96.4,195,3.6,5410,24124,22.4
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),56764,9238,92.9,704,7.1,9942,36578,3.3
+3,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),10427,9615,92.7,757,7.3,10372,46067,6.8
+3,2023,2023,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+3,2023,2023,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1532,847,56.5,651,43.5,1498,4676,
+3,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization (Military),4004,3161,90.2,345,9.8,3506,7127,5.8
+3,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization,201615,188607,89.3,22562,10.7,211169,433486,5.8
+3,2023,2023,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+3,2023,2023,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,7652,12318,92.5,995,7.5,13313,15606,5.2
+3,2023,2023,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,16751,22847,91.0,2260,9.0,25107,63872,7.3
+3,2023,2023,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+3,2023,2023,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,17485,,,,,17906,1394,
+3,2023,2023,Other,I-90,Application to Replace Permanent Resident Card,156170,129855,99.0,1336,1.0,131191,564892,0.9
+3,2023,2023,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,946,847,71.4,339,28.6,1186,2577,4.2
+3,2023,2023,Other,I-131,Application for Travel Document,18789,14012,86.0,2287,14.0,16299,87636,16.4
+3,2023,2023,Other,I-131,Application for Travel Document (Advance Parole),140556,77129,51.8,71712,48.2,148841,394051,5.6
+3,2023,2023,Other,I-131,Application for Travel Document (Parole-in-Place),6160,2863,87.2,421,12.8,3284,6892,5.8
+3,2023,2023,Other,I-131,Application for Travel Document (Humanitarian Parole),2297,1266,48.0,1120,42.5,2635,44524,
+3,2023,2023,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,13,340,80.1
+3,2023,2023,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",29485,3098,68.1,1453,31.9,4551,113809,6.2
+3,2023,2023,Other,I-539,Application To Extend/Change Nonimmigrant Status,62971,95949,80.8,22847,19.2,118796,66206,6.1
+3,2023,2023,Other,I-824,Application for Action on an Approved Application or Petition,11005,5768,93.3,417,6.7,6185,25949,3.0
+3,2023,2023,Other,Waivers,Waivers,23884,9002,76.7,2728,23.3,11730,295326,11.7
+3,2023,2023,Other,I-290B,Notice of Appeal or Motion,26987,12678,51.1,12142,48.9,24820,158919,3.6
+3,2023,2023,Supplemental Processing,DS-230,Immigrant Visas,139254,,,,,152093,60040,
+3,2023,2023,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,5941,,,,,5941,29591,
+4,2023,2023,Total,TOTAL,,2913049,2256871,87.0,287943,11.1,2594795,9027348,
+4,2023,2023,Family Based,I-129F,Petition for Alien Fiancé(e),9920,12898,76.5,3965,23.5,16863,45143,12.2
+4,2023,2023,Family Based,I-130,Petition for Alien Relative,233896,209459,92.3,17567,7.7,227026,1933785,10.8
+4,2023,2023,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,244,207,69.7,90,30.3,297,464,2.5
+4,2023,2023,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,10108,4568,93.3,327,6.7,4895,133147,
+4,2023,2023,Family Based,I-751,Petition to Remove Conditions on Residence,870,28177,94.8,1545,5.2,29722,216404,22.2
+4,2023,2023,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,526,565,93.4,40,6.6,605,448,
+4,2023,2023,Employment Based,I-129,Petition for a Nonimmigrant Worker,144834,140146,82.3,30098,17.7,170244,80404,2.1
+4,2023,2023,Employment Based,I-140,Immigrant Petition for Alien Workers,76537,64953,90.4,6899,9.6,71852,61294,5.6
+4,2023,2023,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,814,63.1,477,36.9,1291,9527,50.5
+4,2023,2023,Employment Based,I-526,Immigrant Petition by Standalone Investor,57,0,,0,,0,182,
+4,2023,2023,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,888,63,100.0,0,0.0,63,2431,
+4,2023,2023,Employment Based,I-765,Application for Employment Authorization (Asylum),297270,281738,86.3,44730,13.7,326468,287256,0.7
+4,2023,2023,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),184757,154767,85.8,25693,14.2,180460,277677,5.5
+4,2023,2023,Employment Based,I-765,Application for Employment Authorization (DACA),90518,73244,99.1,696,0.9,73940,145533,1.1
+4,2023,2023,Employment Based,I-765,Application for Employment Authorization (All Other),449139,362391,93.3,25929,6.7,388320,777223,2.8
+4,2023,2023,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,240,671,85.2,117,14.8,788,9989,52.7
+4,2023,2023,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,,,0,,0,29,23.1
+4,2023,2023,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1734,
+4,2023,2023,Employment Based,I-956,Application for Regional Center Designation,25,,,,,66,231,9.0
+4,2023,2023,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,46,,,,,,231,12.8
+4,2023,2023,Employment Based,I-956G,Regional Center Annual Statement,,0,,0,,0,256,
+4,2023,2023,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,530,0,,0,,0,3188,
+4,2023,2023,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,192,0,,0,,0,579,
+4,2023,2023,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,123317,6975,22.1,1478,4.7,31578,1022163,
+4,2023,2023,Humanitarian,Legalization,Legalization/SAW,10,0,,,,,359,
+4,2023,2023,Humanitarian,I-730,Refugee/Asylee Relative Petition,4890,4084,87.8,566,12.2,4650,12782,5.3
+4,2023,2023,Humanitarian,I-817,Application for Family Unity Benefits,48,44,47.3,49,52.7,93,219,7.7
+4,2023,2023,Humanitarian,I-821,Application for Temporary Protected Status,169957,68863,91.0,6786,9.0,75649,442486,7.2
+4,2023,2023,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,89561,73741,99.4,463,0.6,74204,145938,1.1
+4,2023,2023,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,54969,26758,55.1,16639,34.3,48540,12730,
+4,2023,2023,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),48,,,0,,,647,
+4,2023,2023,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,3305,885,28.9,1394,45.5,3062,319,
+4,2023,2023,Humanitarian,I-914,Application for T Nonimmigrant Status,4760,1048,78.3,290,21.7,1338,14955,12.5
+4,2023,2023,Humanitarian,I-918,Petition for U Nonimmigrant Status,11626,527,21.0,1980,79.0,2507,344600,58.3
+4,2023,2023,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,343,162,74.3,56,25.7,218,2153,20.5
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),115293,87115,88.0,11902,12.0,99017,499765,10.1
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),17858,30091,87.1,4448,12.9,34539,171697,8.0
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),15203,12790,95.0,674,5.0,13464,57598,21.4
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),6470,5133,92.1,443,7.9,5576,24722,20.9
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),57541,19831,94.8,1085,5.2,20916,116048,3.2
+4,2023,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),9267,8804,88.6,1137,11.4,9941,45229,6.9
+4,2023,2023,Citizenship and Nationality,N-300,Application to File Declaration of Intention,0,0,,0,,0,0,
+4,2023,2023,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1413,1017,60.0,679,40.0,1696,4336,
+4,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization (Military),3997,3526,88.8,445,11.2,3971,7126,5.4
+4,2023,2023,Citizenship and Nationality,N-400,Application for Naturalization,209475,228749,91.1,22294,8.9,251043,400908,5.4
+4,2023,2023,Citizenship and Nationality,N-470,Application to Preserve Residence for Naturalization Purposes,0,0,,0,,0,,
+4,2023,2023,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,7526,8496,87.4,1220,12.6,9716,13855,3.9
+4,2023,2023,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,16466,25897,91.0,2561,9.0,28458,54013,6.8
+4,2023,2023,Citizenship and Nationality,N-644,Application for Posthumous Citizenship,0,0,,0,,0,0,
+4,2023,2023,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,20066,,,,,20402,1364,
+4,2023,2023,Other,I-90,Application to Replace Permanent Resident Card,142851,122221,97.9,2678,2.1,124899,582852,0.9
+4,2023,2023,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1017,816,53.2,717,46.8,1533,1971,4.8
+4,2023,2023,Other,I-131,Application for Travel Document,18597,17485,89.4,2064,10.6,19549,84620,16.3
+4,2023,2023,Other,I-131,Application for Travel Document (Advance Parole),151547,82728,76.8,24967,23.2,107695,376295,6.1
+4,2023,2023,Other,I-131,Application for Travel Document (Parole-in-Place),5972,2798,85.4,478,14.6,3276,6606,4.6
+4,2023,2023,Other,I-131,Application for Travel Document (Humanitarian Parole),2302,1308,40.1,1428,43.8,3264,43104,
+4,2023,2023,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,,324,77.8
+4,2023,2023,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",36303,2180,65.2,1166,34.8,3346,128396,4.7
+4,2023,2023,Other,I-539,Application To Extend/Change Nonimmigrant Status,61390,59134,83.6,11624,16.4,70758,57840,10.0
+4,2023,2023,Other,I-824,Application for Action on an Approved Application or Petition,11374,6891,93.1,511,6.9,7402,29341,7.8
+4,2023,2023,Other,Waivers,Waivers,27558,7246,71.7,2857,28.3,10103,312485,8.1
+4,2023,2023,Other,I-290B,Notice of Appeal or Motion,10122,4789,50.6,4675,49.4,9464,20346,2.1
+4,2023,2023,Supplemental Processing,DS-230,Immigrant Visas,135751,,,,,152826,52615,
+4,2023,2023,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,4946,,,,,4946,25759,
+1,2024,2023,Total,TOTAL,,3013379,2475578,87.9,298221,10.6,2815671,9341448,
+1,2024,2023,Family Based,I-129F,Petition for Alien Fiancé(e),9689,13771,85.8,2283,14.2,16054,39185,10.4547831
+1,2024,2023,Family Based,I-130,Petition for Alien Relative,235480,172582,84.5,31667,15.5,204249,2026350,10.8821799
+1,2024,2023,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,225,219,81.4,50,18.6,269,478,2.8602708
+1,2024,2023,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9352,12287,93.0,921,7.0,13208,139893,4.1753379
+1,2024,2023,Family Based,I-751,Petition to Remove Conditions on Residence,29596,22079,93.8,1453,6.2,23532,249285,23.2438101
+1,2024,2023,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,455,582,95.6,27,4.4,609,489,1.8739705
+1,2024,2023,Employment Based,I-129,Petition for a Nonimmigrant Worker,113939,109584,82.2,23735,17.8,133319,69866,2.7287641
+1,2024,2023,Employment Based,I-140,Immigrant Petition for Alien Workers,54596,40034,91.7,3631,8.3,43665,69978,6.2794452
+1,2024,2023,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,694,64.1,388,35.9,1082,8539,51.83008015
+1,2024,2023,Employment Based,I-526,Immigrant Petition by Standalone Investor,32,0,,0,,0,214,
+1,2024,2023,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,581,194,100.0,0,0.0,194,2667,
+1,2024,2023,Employment Based,I-765,Application for Employment Authorization (Asylum),343549,338305,88.8,42668,11.2,380973,282886,0.5589035
+1,2024,2023,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),211496,154113,81.4,35149,18.6,189262,314326,3.9780778
+1,2024,2023,Employment Based,I-765,Application for Employment Authorization (DACA),72873,63487,98.8,753,1.2,64240,162171,1.8082172
+1,2024,2023,Employment Based,I-765,Application for Employment Authorization (All Other),493217,489346,95.2,24478,4.8,513824,791189,1.9068472
+1,2024,2023,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,87,902,92.7,71,7.3,973,9121,49.5122745
+1,2024,2023,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,,,,,15,,52.0437786
+1,2024,2023,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1734,
+1,2024,2023,Employment Based,I-956,Application for Regional Center Designation,33,,,,,89,170,10.3725914
+1,2024,2023,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,64,,,,,19,267,15.2219011
+1,2024,2023,Employment Based,I-956G,Regional Center Annual Statement,231,0,,0,,0,292,
+1,2024,2023,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,677,0,,0,,0,3799,
+1,2024,2023,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,184,,,0,,,801,
+1,2024,2023,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,107126,6824,36.7,836,4.5,18587,1117565,
+1,2024,2023,Humanitarian,Legalization,Legalization/SAW,22,,,,,17,370,
+1,2024,2023,Humanitarian,I-730,Refugee/Asylee Relative Petition,6855,1459,85.6,246,14.4,1705,17658,10.0931396
+1,2024,2023,Humanitarian,I-817,Application for Family Unity Benefits,52,28,47.1,31,52.9,59,193,9.69861955
+1,2024,2023,Humanitarian,I-821,Application for Temporary Protected Status,244602,242696,98.6,3382,1.4,246078,438494,9.6328662
+1,2024,2023,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,72120,63180,99.5,324,0.5,63504,154872,1.8082172
+1,2024,2023,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,46306,23415,49.3,14930,31.4,47482,15968,
+1,2024,2023,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),52,,,,,,694,
+1,2024,2023,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,4573,1315,34.7,1505,39.8,3785,924,
+1,2024,2023,Humanitarian,I-914,Application for T Nonimmigrant Status,4747,1095,80.5,266,19.5,1361,18385,13.8739574
+1,2024,2023,Humanitarian,I-918,Petition for U Nonimmigrant Status,12851,4730,81.0,1108,19.0,5838,354487,43.068446
+1,2024,2023,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,311,186,77.8,53,22.2,239,2228,25.3479174
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),110189,82552,89.4,9770,10.6,92322,519467,9.2712227
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),42780,18855,88.2,2521,11.8,21376,193698,8.1534157
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),15023,11674,94.7,649,5.3,12323,61038,13.7424507
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7118,5530,90.8,557,9.2,6087,27134,13.1506705
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),72847,24795,93.9,1602,6.1,26397,157338,4.471228
+1,2024,2023,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),8869,6920,89.2,836,10.8,7756,47310,9.4684828
+1,2024,2023,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1301,813,58.4,580,41.6,1393,4256,
+1,2024,2023,Citizenship and Nationality,N-400,Application for Naturalization (Military),3979,3382,90.5,354,9.5,3736,6882,5.1945149
+1,2024,2023,Citizenship and Nationality,N-400,Application for Naturalization,191731,175615,89.3,20966,10.7,196581,393563,5.1945149
+1,2024,2023,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,7007,5480,86.8,836,13.2,6316,14336,3.9452012
+1,2024,2023,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,15705,21182,94.2,1306,5.8,22488,47414,5.7534184
+1,2024,2023,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,20305,,,,,20604,1437,
+1,2024,2023,Other,I-90,Application to Replace Permanent Resident Card,135755,191140,94.9,10230,5.1,201370,407859,3.8465711
+1,2024,2023,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,948,794,75.4,259,24.6,1053,1833,2.8438325
+1,2024,2023,Other,I-131,Application for Travel Document,15529,17105,85.5,2901,14.5,20006,84705,15.5177912
+1,2024,2023,Other,I-131,Application for Travel Document (Advance Parole),142929,59172,61.6,36887,38.4,96059,446014,4.668488
+1,2024,2023,Other,I-131,Application for Travel Document (Parole-in-Place),6599,2938,86.8,447,13.2,3385,6840,4.9972548
+1,2024,2023,Other,I-131,Application for Travel Document (Humanitarian Parole),2541,2051,60.9,1078,32.0,3368,42265,
+1,2024,2023,Other,I-193,Application for Waiver of Passport and/or Visa,0,,,,,15,341,87.6820957
+1,2024,2023,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",34281,16640,73.0,6168,27.0,22808,139778,3.8465711
+1,2024,2023,Other,I-539,Application To Extend/Change Nonimmigrant Status,57032,49517,87.8,6887,12.2,56404,59112,13.13423215
+1,2024,2023,Other,I-824,Application for Action on an Approved Application or Petition,10073,5687,92.3,475,7.7,6162,33238,7.824649
+1,2024,2023,Other,Waivers,Waivers,26011,9862,81.2,2282,18.8,12144,325947,19.3314857
+1,2024,2023,Other,I-290B,Notice of Appeal or Motion,8854,640,50.2,636,49.8,1276,24096,4.471228
+1,2024,2023,Supplemental Processing,DS-230,Immigrant Visas,118093,,,,,125543,53604,
+1,2024,2023,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,3902,,,,,3268,28388,
+2,2024,2024,Total,TOTAL,,3469695,2909618,88.0,324648,9.8,3306130,9667781,
+2,2024,2024,Family Based,I-129F,Petition for Alien Fiancé(e),10938,18586,84.5,3406,15.5,21992,30137,8.5479358
+2,2024,2024,Family Based,I-130,Petition for Alien Relative,272351,175572,90.4,18693,9.6,194265,2109145,11.5725901
+2,2024,2024,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,189,181,79.7,46,20.3,227,561,4.20821455
+2,2024,2024,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,8897,16832,85.6,2841,14.4,19673,130009,41.3588588
+2,2024,2024,Family Based,I-751,Petition to Remove Conditions on Residence,30463,29033,95.1,1488,4.9,30521,248868,26.104081
+2,2024,2024,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,576,653,95.6,30,4.4,683,491,2.3999974
+2,2024,2024,Employment Based,I-129,Petition for a Nonimmigrant Worker,123587,131945,87.2,19322,12.8,151267,56871,2.432874
+2,2024,2024,Employment Based,I-140,Immigrant Petition for Alien Workers,55567,42958,89.1,5267,10.9,48225,78754,6.7725953
+2,2024,2024,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,1443,77.0,431,23.0,1874,6666,52.5369287
+2,2024,2024,Employment Based,I-526,Immigrant Petition by Standalone Investor,69,10,100.0,0,0.0,10,267,
+2,2024,2024,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1810,,,,,162,3672,
+2,2024,2024,Employment Based,I-765,Application for Employment Authorization (Asylum),431297,382765,87.3,55449,12.7,438214,341498,0.5589035
+2,2024,2024,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),212389,188272,82.8,39059,17.2,227331,304587,3.8794478
+2,2024,2024,Employment Based,I-765,Application for Employment Authorization (DACA),81260,83339,99.2,713,0.8,84052,169214,1.8082172
+2,2024,2024,Employment Based,I-765,Application for Employment Authorization (All Other),567598,562253,92.7,44059,7.3,606312,813742,1.3479437
+2,2024,2024,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,237,1868,96.4,70,3.6,1938,7367,38.9259847
+2,2024,2024,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,,20.26847095
+2,2024,2024,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1733,
+2,2024,2024,Employment Based,I-956,Application for Regional Center Designation,76,,,,,75,132,14.3342309
+2,2024,2024,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,88,60,85.7,10,14.3,70,248,6.9698554
+2,2024,2024,Employment Based,I-956G,Regional Center Annual Statement,268,0,,0,,0,672,
+2,2024,2024,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,914,0,,0,,0,4440,
+2,2024,2024,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,124,0,,,,,925,
+2,2024,2024,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,109320,4723,8.4,559,1.0,56071,1180010,
+2,2024,2024,Humanitarian,Legalization,Legalization/SAW,11,,,,,11,112,
+2,2024,2024,Humanitarian,I-730,Refugee/Asylee Relative Petition,6804,2426,92.7,192,7.3,2618,21938,6.55889695
+2,2024,2024,Humanitarian,I-817,Application for Family Unity Benefits,39,,,,,113,124,6.0821851
+2,2024,2024,Humanitarian,I-821,Application for Temporary Protected Status,275180,232775,97.4,6190,2.6,238965,486418,5.3260216
+2,2024,2024,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,80260,82697,99.5,451,0.5,83148,151940,1.8082172
+2,2024,2024,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,50820,22179,35.9,19939,32.2,61853,9001,
+2,2024,2024,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),56,,,0,,,747,
+2,2024,2024,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,4780,1714,33.5,2106,41.2,5110,491,
+2,2024,2024,Humanitarian,I-914,Application for T Nonimmigrant Status,4566,1499,89.7,173,10.3,1672,21319,13.2821772
+2,2024,2024,Humanitarian,I-918,Petition for U Nonimmigrant Status,14444,6962,78.9,1859,21.1,8821,366819,55.9232264
+2,2024,2024,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,270,267,87.3,39,12.7,306,2195,11.37533
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),117706,96649,89.0,11992,11.0,108641,536161,10.1260163
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),37760,31544,91.1,3100,8.9,34644,198313,5.1945149
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),17971,6658,91.8,592,8.2,7250,71102,13.98902575
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),7569,2900,84.4,538,15.6,3438,30843,14.5643676
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),65124,54597,98.7,722,1.3,55319,161300,3.9780778
+2,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),9004,7305,88.9,916,11.1,8221,48785,10.1260163
+2,2024,2024,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1193,938,59.3,643,40.7,1581,3890,
+2,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization (Military),3973,3704,89.4,441,10.6,4145,7323,4.9972548
+2,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization,277909,209491,90.4,22145,9.6,231636,455661,4.9972548
+2,2024,2024,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8623,5380,87.0,804,13.0,6184,16464,5.1616382
+2,2024,2024,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,20067,19921,93.0,1494,7.0,21415,45119,4.3068446
+2,2024,2024,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,21628,22194,100.0,0,0.0,22194,1263,
+2,2024,2024,Other,I-90,Application to Replace Permanent Resident Card,211483,227924,95.0,11888,5.0,239812,378794,0.7890402
+2,2024,2024,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,929,1101,71.5,438,28.5,1539,1303,5.73698005
+2,2024,2024,Other,I-131,Application for Travel Document,18177,18489,87.5,2645,12.5,21134,81606,14.4657376
+2,2024,2024,Other,I-131,Application for Travel Document (Advance Parole),157205,98425,78.6,26728,21.4,125153,455510,5.9506784
+2,2024,2024,Other,I-131,Application for Travel Document (Parole-in-Place),4143,3130,87.7,437,12.3,3567,8419,4.42191295
+2,2024,2024,Other,I-131,Application for Travel Document (Humanitarian Parole),3371,339,48.7,308,44.3,696,2675,
+2,2024,2024,Other,I-193,Application for Waiver of Passport and/or Visa,0,,,,,20,316,88.94784775
+2,2024,2024,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",32986,23839,94.2,1467,5.8,25306,148538,2.9917775
+2,2024,2024,Other,I-539,Application To Extend/Change Nonimmigrant Status,61747,57773,89.9,6522,10.1,64295,58219,2.5972574
+2,2024,2024,Other,I-824,Application for Action on an Approved Application or Petition,9593,8237,91.9,722,8.1,8959,36217,9.4356061
+2,2024,2024,Other,Waivers,Waivers,27849,12896,82.4,2754,17.6,15650,346494,22.6849066
+2,2024,2024,Other,I-290B,Notice of Appeal or Motion,8437,4816,49.4,4927,50.6,9743,22344,3.353421
+2,2024,2024,Supplemental Processing,DS-230,Immigrant Visas,118301,,,,,131467,51129,
+2,2024,2024,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,3700,,,,,4471,27502,
+3,2024,2024,Total,TOTAL,,3103538,2835527,88.4,340099,10.6,3208784,9248521,
+3,2024,2024,Family Based,I-129F,Petition for Alien Fiancé(e),11537,17360,85.4,2974,14.6,20334,22328,8.5479358
+3,2024,2024,Family Based,I-130,Petition for Alien Relative,243397,175966,85.8,29058,14.2,205024,1949814,11.5725901
+3,2024,2024,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,141,184,81.4,42,18.6,226,540,4.20821455
+3,2024,2024,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,10393,17541,89.5,2068,10.5,19609,120902,41.3588588
+3,2024,2024,Family Based,I-751,Petition to Remove Conditions on Residence,20211,31829,95.9,1358,4.1,33187,236111,26.104081
+3,2024,2024,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,527,549,93.8,36,6.2,585,472,2.3999974
+3,2024,2024,Employment Based,I-129,Petition for a Nonimmigrant Worker,205338,140346,87.7,19697,12.3,160043,117448,2.432874
+3,2024,2024,Employment Based,I-140,Immigrant Petition for Alien Workers,59356,40142,88.8,5050,11.2,45192,94241,6.7725953
+3,2024,2024,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,1266,74.8,426,25.2,1692,5017,52.5369287
+3,2024,2024,Employment Based,I-526,Immigrant Petition by Standalone Investor,35,,,,,37,307,
+3,2024,2024,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,229,,,,,295,4685,
+3,2024,2024,Employment Based,I-765,Application for Employment Authorization (Asylum),406804,351107,86.1,56833,13.9,407940,285819,0.5589035
+3,2024,2024,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),164713,187399,77.7,53660,22.3,241059,218513,3.8794478
+3,2024,2024,Employment Based,I-765,Application for Employment Authorization (DACA),61410,72608,98.8,886,1.2,73494,146669,1.8082172
+3,2024,2024,Employment Based,I-765,Application for Employment Authorization (All Other),547516,499277,93.5,34579,6.5,533856,763229,1.3479437
+3,2024,2024,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1812,1788,94.6,102,5.4,1890,7249,38.9259847
+3,2024,2024,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,,,,,0,,20.26847095
+3,2024,2024,Employment Based,I-924A,Annual Certification of Regional Center,0,0,,0,,0,1733,
+3,2024,2024,Employment Based,I-956,Application for Regional Center Designation,50,,,,,58,173,14.3342309
+3,2024,2024,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,56,88,86.3,14,13.7,102,244,6.9698554
+3,2024,2024,Employment Based,I-956G,Regional Center Annual Statement,,0,,0,,0,589,
+3,2024,2024,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,683,0,,0,,0,5433,
+3,2024,2024,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,108,0,,0,,0,1154,
+3,2024,2024,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,101576,3961,14.6,1074,3.9,27206,1260915,
+3,2024,2024,Humanitarian,Legalization,Legalization/SAW,16,,,,,18,112,
+3,2024,2024,Humanitarian,I-730,Refugee/Asylee Relative Petition,7620,3673,93.3,265,6.7,3938,30571,6.55889695
+3,2024,2024,Humanitarian,I-817,Application for Family Unity Benefits,36,66,85.7,11,14.3,77,80,6.0821851
+3,2024,2024,Humanitarian,I-821,Application for Temporary Protected Status,71510,214724,97.2,6198,2.8,220922,344263,5.3260216
+3,2024,2024,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,60455,72069,99.4,406,0.6,72475,139653,1.8082172
+3,2024,2024,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,45180,21585,42.6,19396,38.3,50699,6193,
+3,2024,2024,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),30,,,0,,,775,
+3,2024,2024,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,3514,942,26.2,1680,46.8,3590,246,
+3,2024,2024,Humanitarian,I-914,Application for T Nonimmigrant Status,6702,1594,86.3,253,13.7,1847,26209,13.2821772
+3,2024,2024,Humanitarian,I-918,Petition for U Nonimmigrant Status,19109,5099,71.3,2050,28.7,7149,381677,55.9232264
+3,2024,2024,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,322,147,84.5,27,15.5,174,2349,11.37533
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),124926,113472,90.7,11699,9.3,125171,530739,8.7780726
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),21588,36211,92.2,3064,7.8,39275,184428,6.4438286
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),18829,6343,94.1,398,5.9,6741,82565,13.5451906
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),11638,2244,86.4,352,13.6,2596,39435,13.7424507
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),38165,49965,98.7,662,1.3,50627,145707,4.6027347
+3,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),8429,7334,89.3,875,10.7,8209,49415,10.5205364
+3,2024,2024,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1109,793,55.6,632,44.4,1425,3585,
+3,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization (Military),5154,4297,89.1,523,10.9,4820,7777,4.9972548
+3,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization,235372,215392,90.9,21479,9.1,236871,462784,4.9972548
+3,2024,2024,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8804,5657,88.6,726,11.4,6383,18780,5.1616382
+3,2024,2024,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,16509,16088,92.7,1261,7.3,17349,42011,4.3068446
+3,2024,2024,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,19759,20216,100.0,0,0.0,20216,1176,
+3,2024,2024,Other,I-90,Application to Replace Permanent Resident Card,198842,220975,96.9,7102,3.1,228077,346111,0.7890402
+3,2024,2024,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1068,912,77.0,272,23.0,1184,1193,5.73698005
+3,2024,2024,Other,I-131,Application for Travel Document,19197,16433,90.5,1726,9.5,18159,82508,14.4657376
+3,2024,2024,Other,I-131,Application for Travel Document (Advance Parole),155583,142068,81.9,31463,18.1,173531,417413,5.9506784
+3,2024,2024,Other,I-131,Application for Travel Document (Parole-in-Place),4367,3078,84.3,574,15.7,3652,9209,4.42191295
+3,2024,2024,Other,I-131,Application for Travel Document (Humanitarian Parole),3567,1963,48.4,1790,44.1,4055,2946,
+3,2024,2024,Other,I-193,Application for Waiver of Passport and/or Visa,,,,,,23,299,90.2300381
+3,2024,2024,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",38832,20413,93.5,1424,6.5,21837,165754,2.9917775
+3,2024,2024,Other,I-539,Application To Extend/Change Nonimmigrant Status,64349,58607,89.5,6840,10.5,65447,57669,2.5972574
+3,2024,2024,Other,I-824,Application for Action on an Approved Application or Petition,7511,15946,92.5,1299,7.5,17245,26535,9.4356061
+3,2024,2024,Other,Waivers,Waivers,40955,10937,79.3,2859,20.7,13796,373666,22.6849066
+3,2024,2024,Other,I-290B,Notice of Appeal or Motion,8592,4474,47.7,4898,52.3,9372,21150,3.353421
+3,2024,2024,Supplemental Processing,DS-230,Immigrant Visas,153239,,,,,139267,79691,
+3,2024,2024,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,2726,,,,,2977,27890,
+4,2024,2024,Total,TOTAL,,3339578,2909621,89.1,328526,10.1,3265193,9474182,
+4,2024,2024,Family Based,I-129F,Petition for Alien Fiancé(e),10966,6665,66.6,3337,33.4,10002,23920,5.5561583
+4,2024,2024,Family Based,I-130,Petition for Alien Relative,229978,186535,87.9,25593,12.1,212128,2194373,13.5451906
+4,2024,2024,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,160,107,69.0,48,31.0,155,582,6.1808151
+4,2024,2024,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,5807,20551,89.1,2514,10.9,23065,103605,36.9205075
+4,2024,2024,Family Based,I-751,Petition to Remove Conditions on Residence,14910,33469,96.2,1330,3.8,34799,216280,22.0273731
+4,2024,2024,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,561,476,90.2,52,9.8,528,515,1.5780805
+4,2024,2024,Employment Based,I-129,Petition for a Nonimmigrant Worker,142999,156384,87.0,23320,13.0,179704,99966,2.3013673
+4,2024,2024,Employment Based,I-140,Immigrant Petition for Alien Workers,57144,38388,86.6,5951,13.4,44339,108043,7.824649
+4,2024,2024,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,903,69.9,388,30.1,1291,3744,57.5341835
+4,2024,2024,Employment Based,I-526,Immigrant Petition by Standalone Investor,43,14,50.0,14,50.0,28,377,
+4,2024,2024,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1038,382,97.2,11,2.8,393,5850,
+4,2024,2024,Employment Based,I-765,Application for Employment Authorization (Asylum),457141,371098,88.4,48519,11.6,419617,283096,0.4273968
+4,2024,2024,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),150757,181802,89.8,20556,10.2,202358,154513,3.6493111
+4,2024,2024,Employment Based,I-765,Application for Employment Authorization (DACA),52704,71868,98.5,1113,1.5,72981,117977,1.8410939
+4,2024,2024,Employment Based,I-765,Application for Employment Authorization (All Other),529741,583362,94.2,36059,5.8,619421,624931,1.4794504
+4,2024,2024,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,2008,1532,95.5,72,4.5,1604,7758,39.20543645
+4,2024,2024,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,,,,,13,,112.0437128
+4,2024,2024,Employment Based,I-956,Application for Regional Center Designation,,,,,,58,128,7.6273889
+4,2024,2024,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,32,94,79.0,25,21.0,119,150,5.9999934
+4,2024,2024,Employment Based,I-956G,Regional Center Annual Statement,,0,,0,,0,530,
+4,2024,2024,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,504,,,0,,,5957,
+4,2024,2024,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,295,92,100.0,0,0.0,92,1104,
+4,2024,2024,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,99232,2608,9.7,2182,8.1,26800,1344743,
+4,2024,2024,Humanitarian,Legalization,Legalization/SAW,,,,,,15,110,
+4,2024,2024,Humanitarian,I-730,Refugee/Asylee Relative Petition,6656,3634,92.3,303,7.7,3937,33967,8.4821825
+4,2024,2024,Humanitarian,I-817,Application for Family Unity Benefits,41,,,,,37,83,3.9287628
+4,2024,2024,Humanitarian,I-821,Application for Temporary Protected Status,441433,202466,96.7,6916,3.3,209382,585873,5.6219116
+4,2024,2024,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,51813,71774,99.1,683,0.9,72457,119291,1.8739705
+4,2024,2024,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,4186,1721,24.4,1330,18.9,7040,5586,
+4,2024,2024,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),39,,,,,,812,
+4,2024,2024,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2533,519,21.3,1153,47.4,2433,235,
+4,2024,2024,Humanitarian,I-914,Application for T Nonimmigrant Status,7715,2002,85.4,343,14.6,2345,31648,16.5369682
+4,2024,2024,Humanitarian,I-918,Petition for U Nonimmigrant Status,18164,1055,31.8,2260,68.2,3315,396963,43.1013226
+4,2024,2024,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,289,140,78.7,38,21.3,178,2466,30.4109256
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),120643,119802,89.5,14035,10.5,133837,515225,7.6931423
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),27686,32418,87.1,4800,12.9,37218,173752,6.9369787
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),16169,16857,96.8,564,3.2,17421,80954,13.1506705
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),13636,7441,94.9,398,5.1,7839,44601,12.8547804
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),34414,30705,97.6,740,2.4,31445,144620,5.9835551
+4,2024,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),6131,5961,88.4,781,11.6,6742,48801,7.1999921
+4,2024,2024,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1067,788,59.1,546,40.9,1334,3340,
+4,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization (Military),4828,4870,92.4,401,7.6,5271,7454,4.7342414
+4,2024,2024,Citizenship and Nationality,N-400,Application for Naturalization,271180,200398,90.9,20105,9.1,220503,507412,4.7342414
+4,2024,2024,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,9055,8823,90.5,929,9.5,9752,18102,5.7534184
+4,2024,2024,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,17932,16386,92.9,1255,7.1,17641,42458,4.4054746
+4,2024,2024,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,17558,18027,100.0,0,0.0,18027,1048,
+4,2024,2024,Other,I-90,Application to Replace Permanent Resident Card,192920,233454,96.8,7717,3.2,241171,293335,1.3479437
+4,2024,2024,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,909,584,69.4,257,30.6,841,1240,2.8931475
+4,2024,2024,Other,I-131,Application for Travel Document,20366,19925,92.4,1630,7.6,21555,81039,13.9725874
+4,2024,2024,Other,I-131,Application for Travel Document (Advance Parole),129215,146174,67.5,70278,32.5,216452,302552,5.786295
+4,2024,2024,Other,I-131,Application for Travel Document (Parole-in-Place),4515,2872,84.6,521,15.4,3393,10423,3.9123245
+4,2024,2024,Other,I-131,Application for Travel Document (Humanitarian Parole),4573,1055,30.2,2158,61.7,3498,42083,
+4,2024,2024,Other,I-193,Application for Waiver of Passport and/or Visa,0,,,,,,295,92.9916789
+4,2024,2024,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",37574,20292,92.6,1612,7.4,21904,181482,2.7945175
+4,2024,2024,Other,I-539,Application To Extend/Change Nonimmigrant Status,69414,57022,90.3,6116,9.7,63138,63713,2.5972574
+4,2024,2024,Other,I-824,Application for Action on an Approved Application or Petition,5667,13218,89.7,1515,10.3,14733,17486,6.5424586
+4,2024,2024,Other,Waivers,Waivers,35120,8776,74.3,3040,25.7,11816,396966,9.1068393
+4,2024,2024,Other,I-290B,Notice of Appeal or Motion,9186,4437,47.0,4995,53.0,9432,20618,2.7945175
+4,2024,2024,Supplemental Processing,DS-230,Immigrant Visas,134973,,,,,139555,90687,
+4,2024,2024,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,3355,,,,,2327,6542,
+1,2025,2024,Total,TOTAL,,3201071,2784805,90.1,273599,8.9,3089741,9675432,
+1,2025,2024,Family Based,I-129F,Petition for Alien Fiancé(e),11609,4728,59.6,3211,40.4,7939,28839,6.1
+1,2025,2024,Family Based,I-130,Petition for Alien Relative (Immediate Relative),193443,126933,92.8,9833,7.2,136766,852120,14.3
+1,2025,2024,Family Based,I-130,Petition for Alien Relative (All Other Relative),67593,18591,71.6,7371,28.4,25962,1448873,33.6
+1,2025,2024,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,149,126,81.3,29,18.7,155,610,4.8
+1,2025,2024,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,6528,17780,90.2,1930,9.8,19710,90582,32.3
+1,2025,2024,Family Based,I-751,Petition to Remove Conditions on Residence,29804,27819,96.2,1093,3.8,28912,217204,21.6
+1,2025,2024,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,526,543,94.4,32,5.6,575,444,2.3
+1,2025,2024,Employment Based,I-129,Petition for a Nonimmigrant Worker,122514,128612,86.7,19811,13.3,148423,89852,3.5
+1,2025,2024,Employment Based,I-140,Immigrant Petition for Alien Workers,57827,33105,88.3,4396,11.7,37501,132938,7.6
+1,2025,2024,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,595,75.2,196,24.8,791,2668,70.9
+1,2025,2024,Employment Based,I-526,Immigrant Petition by Standalone Investor,63,,,,,,380,10.1
+1,2025,2024,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1359,,,,,202,6922,12.0
+1,2025,2024,Employment Based,I-765,Application for Employment Authorization (Asylum),587335,520914,90.4,55568,9.6,576482,293131,0.4
+1,2025,2024,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),163642,161634,94.9,8622,5.1,170256,154469,2.2
+1,2025,2024,Employment Based,I-765,Application for Employment Authorization (DACA),73115,69830,98.7,884,1.3,70714,120895,0.4
+1,2025,2024,Employment Based,I-765,Application for Employment Authorization (All Other),431379,440722,95.9,18900,4.1,459622,606045,1.0
+1,2025,2024,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1182,945,94.5,55,5.5,1000,7553,19.2
+1,2025,2024,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,,,,,147.2
+1,2025,2024,Employment Based,I-956,Application for Regional Center Designation,13,,,,,17,105,8.7
+1,2025,2024,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,60,30,73.2,11,26.8,41,147,8.5
+1,2025,2024,Employment Based,I-956G,Regional Center Annual Statement,453,0,,0,,0,640,0.0
+1,2025,2024,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,712,0,,0,,0,6615,0.0
+1,2025,2024,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,228,0,,0,,0,1127,0.0
+1,2025,2024,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,124783,2938,10.3,2753,9.7,28403,1452620,0.0
+1,2025,2024,Humanitarian,Legalization,Legalization/SAW,,,,,,16,96,0.0
+1,2025,2024,Humanitarian,I-730,Refugee/Asylee Relative Petition,5559,2436,89.6,283,10.4,2719,40931,9.4
+1,2025,2024,Humanitarian,I-817,Application for Family Unity Benefits,50,,,,,48,84,3.9
+1,2025,2024,Humanitarian,I-821,Application for Temporary Protected Status,122816,248391,97.1,7383,2.9,255774,465118,5.6
+1,2025,2024,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,72159,69392,99.3,483,0.7,69875,121328,0.4
+1,2025,2024,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,38074,17600,45.9,13061,34.1,38357,10468,0.0
+1,2025,2024,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),29,,,,,82,765,0.0
+1,2025,2024,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2316,510,21.6,1121,47.4,2363,133,0.0
+1,2025,2024,Humanitarian,I-914,Application for T Nonimmigrant Status,8596,1289,79.9,324,20.1,1613,37216,17.0
+1,2025,2024,Humanitarian,I-918,Petition for U Nonimmigrant Status,19986,4086,72.7,1531,27.3,5617,409196,32.9
+1,2025,2024,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,219,344,84.5,63,15.5,407,2269,18.7
+1,2025,2024,Humanitarian,G-325A,Biographic Information (for Deferred Action),8881,5410,99.5,25,0.5,5435,6487,1.7
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),129472,84044,87.2,12356,12.8,96400,548621,9.4
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),39680,29418,89.0,3643,11.0,33061,181732,6.9
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),21727,28275,97.2,814,2.8,29089,74318,10.3
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),16725,17349,97.7,407,2.3,17756,43532,8.0
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),57797,26687,96.7,915,3.3,27602,173596,7.5
+1,2025,2024,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),5860,4856,87.2,716,12.8,5572,49446,17.3
+1,2025,2024,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1080,708,57.9,514,42.1,1222,3217,0.0
+1,2025,2024,Citizenship and Nationality,N-400,Application for Naturalization (Military),4275,3714,95.3,185,4.7,3899,7197,2.0
+1,2025,2024,Citizenship and Nationality,N-400,Application for Naturalization,236744,201774,92.2,17117,7.8,218891,524675,5.5
+1,2025,2024,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8961,10036,91.7,910,8.3,10946,16449,5.5
+1,2025,2024,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,17988,19078,93.9,1250,6.1,20328,41231,4.1
+1,2025,2024,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,19494,19728,100.0,0,0.0,19728,1176,0.0
+1,2025,2024,Other,I-90,Application to Replace Permanent Resident Card,189639,204180,95.3,10140,4.7,214320,265606,0.8
+1,2025,2024,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,998,811,79.8,205,20.2,1016,1224,2.4
+1,2025,2024,Other,I-131,Application for Travel Document,19220,15516,91.9,1365,8.1,16881,83685,13.7
+1,2025,2024,Other,I-131,Application for Travel Document (Advance Parole),113196,109963,70.1,46915,29.9,156878,276778,6.8
+1,2025,2024,Other,I-131,Application for Travel Document (Parole-in-Place),4903,3284,81.6,740,18.4,4024,11575,3.8
+1,2025,2024,Other,I-131,Application for Travel Document (Humanitarian Parole),3423,578,35.3,866,52.9,1637,44124,0.0
+1,2025,2024,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",38265,18457,90.9,1851,9.1,20308,199910,3.1
+1,2025,2024,Other,I-539,Application To Extend/Change Nonimmigrant Status,69012,58754,91.5,5433,8.5,64187,69780,2.4
+1,2025,2024,Other,I-824,Application for Action on an Approved Application or Petition,4926,8593,84.0,1639,16.0,10232,12241,6.0
+1,2025,2024,Other,I-941,Application for Entrepreneur Parole,4,0,0.0,3,100.0,3,14,7.9
+1,2025,2024,Other,Waivers,Waivers,34620,9594,79.9,2421,20.1,12015,413968,16.1
+1,2025,2024,Other,I-290B,Notice of Appeal or Motion,10056,3767,47.3,4192,52.7,7959,22461,2.4
+1,2025,2024,Supplemental Processing,DS-230,Immigrant Visas,137904,,,,,130141,111860,
+1,2025,2024,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,3007,,,,,2385,7269,
+2,2025,2025,Total,TOTAL,,3880211,2396026,88.0,260768,9.6,2721747,11316574,
+2,2025,2025,Family Based,I-129F,Petition for Alien Fiancé(e),12269,7169,67.9,3393,32.1,10562,31019,5.7
+2,2025,2025,Family Based,I-130,Petition for Alien Relative (Immediate Relative),203682,147093,92.0,12734,8.0,159827,902455,15.7
+2,2025,2025,Family Based,I-130,Petition for Alien Relative (All Other Relative),66182,15023,62.7,8931,37.3,23954,1493382,35.3
+2,2025,2025,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,145,114,64.8,62,35.2,176,618,6.1
+2,2025,2025,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,8688,12529,88.8,1583,11.2,14112,85272,30.2
+2,2025,2025,Family Based,I-751,Petition to Remove Conditions on Residence,45246,24360,95.7,1100,4.3,25460,236839,21.7
+2,2025,2025,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,516,559,91.9,49,8.1,608,436,2.4
+2,2025,2025,Employment Based,I-129,Petition for a Nonimmigrant Worker,131375,152510,89.2,18550,10.8,171060,63452,4.4
+2,2025,2025,Employment Based,I-140,Immigrant Petition for Alien Workers,57947,36476,88.1,4926,11.9,41402,150112,7.5
+2,2025,2025,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,456,69.5,200,30.5,656,1854,71.7
+2,2025,2025,Employment Based,I-526,Immigrant Petition by Standalone Investor,94,0,,,,,516,12.0
+2,2025,2025,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1824,208,95.0,11,5.0,219,8340,11.7
+2,2025,2025,Employment Based,I-765,Application for Employment Authorization (Asylum),698586,491184,89.5,57651,10.5,548835,444406,0.7
+2,2025,2025,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),195971,151981,94.7,8520,5.3,160501,191393,2.0
+2,2025,2025,Employment Based,I-765,Application for Employment Authorization (DACA),94926,75865,99.1,704,0.9,76569,137815,0.8
+2,2025,2025,Employment Based,I-765,Application for Employment Authorization (All Other),545848,280801,94.5,16227,5.5,297028,1324271,1.5
+2,2025,2025,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,790,1006,93.9,65,6.1,1071,6963,8.2
+2,2025,2025,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,,0.0
+2,2025,2025,Employment Based,I-956,Application for Regional Center Designation,12,,,,,27,82,11.0
+2,2025,2025,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,57,,,,,42,146,5.6
+2,2025,2025,Employment Based,I-956G,Regional Center Annual Statement,65,0,,0,,0,883,0.0
+2,2025,2025,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,567,0,,0,,0,7215,0.0
+2,2025,2025,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,294,139,85.3,24,14.7,163,1071,0.0
+2,2025,2025,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,153786,3688,5.5,4573,6.8,67648,1548261,0.0
+2,2025,2025,Humanitarian,Legalization,Legalization/SAW,13,0,,,,,102,0.0
+2,2025,2025,Humanitarian,I-730,Refugee/Asylee Relative Petition,5267,2202,85.4,375,14.6,2577,32514,11.2
+2,2025,2025,Humanitarian,I-817,Application for Family Unity Benefits,106,,,,,89,103,2.3
+2,2025,2025,Humanitarian,I-821,Application for Temporary Protected Status,396238,45251,93.0,3416,7.0,48667,808124,5.4
+2,2025,2025,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,93320,75538,99.5,370,0.5,75908,138744,0.8
+2,2025,2025,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,11929,7493,44.1,4857,28.6,17009,5472,0.0
+2,2025,2025,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),48,,,,,34,782,0.0
+2,2025,2025,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,2037,314,16.0,993,50.6,1962,200,0.0
+2,2025,2025,Humanitarian,I-914,Application for T Nonimmigrant Status,7677,880,53.8,755,46.2,1635,40089,19.6
+2,2025,2025,Humanitarian,I-918,Petition for U Nonimmigrant Status,11344,4346,71.1,1769,28.9,6115,412815,27.0
+2,2025,2025,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,122,328,81.8,73,18.2,401,2013,20.4
+2,2025,2025,Humanitarian,G-325A,Biographic Information (for Deferred Action),4487,2583,96.1,105,3.9,2688,8032,1.5
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),132064,77139,84.4,14216,15.6,91355,588723,9.7
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),24066,24729,85.7,4119,14.3,28848,179081,7.1
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),19340,24426,97.2,695,2.8,25121,68389,10.0
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),19776,17114,97.4,455,2.6,17569,45779,6.9
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),73438,29052,97.2,847,2.8,29899,217359,5.4
+2,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),5304,6089,86.2,974,13.8,7063,47782,18.5
+2,2025,2025,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1102,724,56.3,561,43.7,1285,2992,0.0
+2,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization (Military),5067,3649,95.0,191,5.0,3840,8282,2.9
+2,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization,260621,231696,91.1,22610,8.9,254306,527837,5.6
+2,2025,2025,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,12133,8415,89.4,1002,10.6,9417,18891,4.9
+2,2025,2025,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,21574,21301,93.1,1571,6.9,22872,42897,3.6
+2,2025,2025,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,25293,25484,100.0,0,0.0,25484,1405,0.0
+2,2025,2025,Other,I-90,Application to Replace Permanent Resident Card,285794,180864,93.3,12938,6.7,193802,356184,8.3
+2,2025,2025,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1229,659,74.2,229,25.8,888,1573,1.3
+2,2025,2025,Other,I-131,Application for Travel Document,19836,17532,92.1,1491,7.8,19026,84608,13.4
+2,2025,2025,Other,I-131,Application for Travel Document (Advance Parole),81312,72368,74.5,24832,25.5,97200,260381,5.8
+2,2025,2025,Other,I-131,Application for Travel Document (Parole-in-Place),6240,2651,78.6,721,21.4,3372,14487,4.9
+2,2025,2025,Other,I-131,Application for Travel Document (Humanitarian Parole),1989,705,16.3,3375,78.0,4325,41780,0.0
+2,2025,2025,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",29412,20399,92.1,1739,7.9,22138,207378,3.8
+2,2025,2025,Other,I-539,Application To Extend/Change Nonimmigrant Status,68251,72249,91.4,6840,8.6,79089,59994,2.8
+2,2025,2025,Other,I-824,Application for Action on an Approved Application or Petition,4486,5014,86.4,791,13.6,5805,10967,4.0
+2,2025,2025,Other,I-941,Application for Entrepreneur Parole,,0,,0,,0,20,0.0
+2,2025,2025,Other,Waivers,Waivers,21427,8845,72.7,3322,27.3,12167,422705,21.6
+2,2025,2025,Other,I-290B,Notice of Appeal or Motion,8993,4667,47.3,5191,52.7,9858,21286,2.8
+2,2025,2025,Supplemental Processing,DS-230,Immigrant Visas,143882,,,,,150550,114712,
+2,2025,2025,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,3348,,,,,3082,6946,
+3,2025,2025,Total,TOTAL,,3286857,2251593,83.3,323827,12.0,2701542,11557942,
+3,2025,2025,Family Based,I-129F,Petition for Alien Fiancé(e),11903,4804,64.2,2683,35.8,7487,36053,7.2
+3,2025,2025,Family Based,I-130,Petition for Alien Relative (Immediate Relative),188381,211975,93.3,15209,6.7,227184,871740,14.4
+3,2025,2025,Family Based,I-130,Petition for Alien Relative (All Other Relative),58328,15627,46.9,17707,53.1,33334,1529528,36.5
+3,2025,2025,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,143,101,55.8,80,44.2,181,617,8.5
+3,2025,2025,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9957,14359,89.6,1664,10.4,16023,79281,27.8
+3,2025,2025,Family Based,I-751,Petition to Remove Conditions on Residence,39617,19022,95.6,874,4.4,19896,256167,19.7
+3,2025,2025,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,534,540,92.0,47,8.0,587,433,1.9
+3,2025,2025,Employment Based,I-129,Petition for a Nonimmigrant Worker,242593,147141,85.2,25631,14.8,172772,154684,2.7
+3,2025,2025,Employment Based,I-140,Immigrant Petition for Alien Workers,62186,34794,83.5,6864,16.5,41658,170699,11.2
+3,2025,2025,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,368,54.1,312,45.9,680,1248,77.4
+3,2025,2025,Employment Based,I-526,Immigrant Petition by Standalone Investor,96,,,,,21,574,25.0
+3,2025,2025,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1643,1047,94.1,66,5.9,1113,8965,9.2
+3,2025,2025,Employment Based,I-765,Application for Employment Authorization (Asylum),567509,536258,91.6,49301,8.4,585559,434003,0.8
+3,2025,2025,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),231894,153398,93.4,10908,6.6,164306,283486,2.3
+3,2025,2025,Employment Based,I-765,Application for Employment Authorization (DACA),69366,76760,99.1,671,0.9,77431,129249,0.9
+3,2025,2025,Employment Based,I-765,Application for Employment Authorization (All Other),308340,178261,72.6,67258,27.4,245519,963913,3.2
+3,2025,2025,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1316,1225,94.4,73,5.6,1298,7136,10.8
+3,2025,2025,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,,0.0
+3,2025,2025,Employment Based,I-956,Application for Regional Center Designation,12,,,,,22,72,13.2
+3,2025,2025,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,78,37,68.5,17,31.5,54,178,5.2
+3,2025,2025,Employment Based,I-956G,Regional Center Annual Statement,,0,,0,,0,0,0.0
+3,2025,2025,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,714,0,,0,,0,0,0.0
+3,2025,2025,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,296,255,76.6,78,23.4,333,995,19.6
+3,2025,2025,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,85328,3871,2.9,6850,5.1,135091,1503715,0.0
+3,2025,2025,Humanitarian,Legalization,Legalization/SAW,,0,0.0,10,100.0,10,100,0.0
+3,2025,2025,Humanitarian,I-730,Refugee/Asylee Relative Petition,4664,1115,77.6,322,22.4,1437,13442,14.8
+3,2025,2025,Humanitarian,I-817,Application for Family Unity Benefits,85,,,,,100,90,1.7
+3,2025,2025,Humanitarian,I-821,Application for Temporary Protected Status,246274,36166,81.2,8361,18.8,44527,1014324,8.4
+3,2025,2025,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,68416,76494,99.3,511,0.7,77005,130207,0.8
+3,2025,2025,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,2808,363,20.2,613,34.1,1800,6037,0.0
+3,2025,2025,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),32,,,,,,806,0.0
+3,2025,2025,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1803,100,5.8,915,52.9,1731,360,0.0
+3,2025,2025,Humanitarian,I-914,Application for T Nonimmigrant Status,5798,438,22.9,1472,77.1,1910,50511,21.8
+3,2025,2025,Humanitarian,I-918,Petition for U Nonimmigrant Status,137,4741,73.5,1711,26.5,6452,415881,18.6
+3,2025,2025,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,144,115,78.2,32,21.8,147,2017,21.0
+3,2025,2025,Humanitarian,G-325A,Biographic Information (for Deferred Action),2362,216,94.7,12,5.3,228,9866,6.7
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),132422,122813,87.7,17198,12.3,140011,589287,7.2
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),22622,26691,88.7,3413,11.3,30104,173106,7.2
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),17615,2884,91.3,275,8.7,3159,83446,11.7
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),23253,2326,90.1,257,9.9,2583,67502,8.5
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),72541,10432,93.2,757,6.8,11189,277836,5.7
+3,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),4731,5557,86.3,879,13.7,6436,46287,21.0
+3,2025,2025,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1375,627,54.1,533,45.9,1160,3221,0.0
+3,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization (Military),5588,4402,95.9,189,4.1,4591,9100,2.3
+3,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization,245879,236924,91.1,23099,8.9,260023,519918,5.5
+3,2025,2025,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,13701,11685,91.0,1155,9.0,12840,19634,3.9
+3,2025,2025,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,23560,21488,93.0,1607,7.0,23095,46464,2.3
+3,2025,2025,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,24075,24555,100.0,0,0.0,24555,1440,0.0
+3,2025,2025,Other,I-90,Application to Replace Permanent Resident Card,231662,110568,88.2,14744,11.8,125312,460793,4.5
+3,2025,2025,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,1207,330,83.1,67,16.9,397,2385,1.1
+3,2025,2025,Other,I-131,Application for Travel Document,23894,13338,89.4,1589,10.6,14927,93462,12.9
+3,2025,2025,Other,I-131,Application for Travel Document (Advance Parole),68370,43008,76.2,13452,23.8,56460,265724,5.6
+3,2025,2025,Other,I-131,Application for Travel Document (Parole-in-Place),5421,4194,82.6,881,17.4,5075,15129,4.1
+3,2025,2025,Other,I-131,Application for Travel Document (Humanitarian Parole),1260,483,6.9,6259,90.0,6952,36101,0.0
+3,2025,2025,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",29336,17167,89.2,2086,10.8,19253,217571,4.0
+3,2025,2025,Other,I-539,Application To Extend/Change Nonimmigrant Status,79378,55938,90.8,5684,9.2,61622,78637,2.1
+3,2025,2025,Other,I-824,Application for Action on an Approved Application or Petition,4731,3192,87.4,459,12.6,3651,12094,6.3
+3,2025,2025,Other,I-941,Application for Entrepreneur Parole,,0,,,,,21,25.7
+3,2025,2025,Other,Waivers,Waivers,29267,8854,69.3,3919,30.7,12773,438643,23.6
+3,2025,2025,Other,I-290B,Notice of Appeal or Motion,12201,4351,46.4,5033,53.6,9384,23761,2.0
+3,2025,2025,Supplemental Processing,DS-230,Immigrant Visas,133951,,,,,192682,68405,
+3,2025,2025,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,4936,,,,,2184,92578,
+4,2025,2025,Total,TOTAL,,2566968,2157402,84.9,282387,11.1,2541464,11651012,
+4,2025,2025,Family Based,I-129F,Petition for Alien Fiancé(e),10958,7214,78.1,2025,21.9,9239,38599,7.9
+4,2025,2025,Family Based,I-130,Petition for Alien Relative (Immediate Relative),173595,232609,93.3,16679,6.7,249288,801745,13.7
+4,2025,2025,Family Based,I-130,Petition for Alien Relative (All Other Relative),51382,18496,58.4,13156,41.6,31652,1555603,38.0
+4,2025,2025,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,120,92,57.5,68,42.5,160,560,7.8
+4,2025,2025,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,10360,14645,89.7,1675,10.3,16320,73373,25.2
+4,2025,2025,Family Based,I-751,Petition to Remove Conditions on Residence,37320,28908,97.8,637,2.2,29545,263655,18.8
+4,2025,2025,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,489,482,93.8,32,6.2,514,312,1.9
+4,2025,2025,Employment Based,I-129,Petition for a Nonimmigrant Worker,140984,140496,82.8,29128,17.2,169624,150876,3.6
+4,2025,2025,Employment Based,I-140,Immigrant Petition for Alien Workers,66692,48882,84.9,8710,15.1,57592,180439,6.4
+4,2025,2025,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,98,50.8,95,49.2,193,1105,78.5
+4,2025,2025,Employment Based,I-526,Immigrant Petition by Standalone Investor,91,,,,,26,664,11.2
+4,2025,2025,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1478,1349,94.3,81,5.7,1430,9005,6.5
+4,2025,2025,Employment Based,I-765,Application for Employment Authorization (Asylum),350010,510262,89.9,57034,10.1,567296,225764,1.3
+4,2025,2025,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),173073,95219,86.4,14960,13.6,110179,373007,2.3
+4,2025,2025,Employment Based,I-765,Application for Employment Authorization (DACA),64538,64451,98.6,910,1.4,65361,129154,0.4
+4,2025,2025,Employment Based,I-765,Application for Employment Authorization (All Other),163141,167644,94.5,9839,5.5,177483,968972,3.3
+4,2025,2025,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1114,1316,90.2,143,9.8,1459,6835,12.8
+4,2025,2025,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,,0,,0,,0.0
+4,2025,2025,Employment Based,I-956,Application for Regional Center Designation,,,,,,27,49,11.9
+4,2025,2025,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,49,61,83.6,12,16.4,73,155,6.4
+4,2025,2025,Employment Based,I-956G,Regional Center Annual Statement,,0,,0,,0,0,0.0
+4,2025,2025,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,341,0,,0,,0,0,0.0
+4,2025,2025,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,180,419,75.6,135,24.4,554,680,12.8
+4,2025,2025,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,43480,5996,5.1,12150,10.4,116795,1435560,0.0
+4,2025,2025,Humanitarian,Legalization,Legalization/SAW,,,,,,,99,0.0
+4,2025,2025,Humanitarian,I-730,Refugee/Asylee Relative Petition,4789,407,79.0,108,21.0,515,14161,16.9
+4,2025,2025,Humanitarian,I-817,Application for Family Unity Benefits,54,,,,,52,91,1.6
+4,2025,2025,Humanitarian,I-821,Application for Temporary Protected Status,183767,9318,87.2,1363,12.8,10681,1173699,7.0
+4,2025,2025,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,64795,64279,98.8,749,1.2,65028,130064,0.4
+4,2025,2025,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,4354,1783,29.6,2333,38.7,6031,1210,0.0
+4,2025,2025,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),26,,,,,27,821,0.0
+4,2025,2025,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1713,190,8.4,1133,50.1,2263,341,0.0
+4,2025,2025,Humanitarian,I-914,Application for T Nonimmigrant Status,15836,353,25.9,1012,74.1,1365,68410,24.2
+4,2025,2025,Humanitarian,I-918,Petition for U Nonimmigrant Status,7450,3790,65.1,2032,34.9,5822,421782,14.9
+4,2025,2025,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,143,225,75.0,75,25.0,300,1874,28.0
+4,2025,2025,Humanitarian,G-325A,Biographic Information (for Deferred Action),2445,419,63.1,245,36.9,664,11472,7.7
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),124297,149075,88.9,18619,11.1,167694,543486,6.0
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),24614,27107,90.2,2930,9.8,30037,166945,7.5
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),16610,5108,94.9,273,5.1,5381,94482,11.9
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),25989,5635,96.2,220,3.8,5855,87573,7.5
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),44247,8560,93.5,593,6.5,9153,309922,9.1
+4,2025,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),5234,9567,89.0,1183,11.0,10750,41509,18.5
+4,2025,2025,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1295,741,53.7,638,46.3,1379,3146,0.0
+4,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization (Military),4830,4299,94.7,239,5.3,4538,9486,3.2
+4,2025,2025,Citizenship and Nationality,N-400,Application for Naturalization,236898,211592,90.6,21936,9.4,233528,524972,5.7
+4,2025,2025,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,12006,8074,89.6,938,10.4,9012,22610,4.7
+4,2025,2025,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,20706,11877,91.6,1093,8.4,12970,48105,3.8
+4,2025,2025,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,19964,20439,100.0,0,0.0,20439,1276,0.0
+4,2025,2025,Other,I-90,Application to Replace Permanent Resident Card,194085,134424,92.2,11333,7.8,145757,506523,4.6
+4,2025,2025,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,973,170,90.4,18,9.6,188,3176,1.1
+4,2025,2025,Other,I-131,Application for Travel Document,25862,12723,88.6,1629,11.4,14352,104527,14.8
+4,2025,2025,Other,I-131,Application for Travel Document (Advance Parole),62617,29516,60.9,18918,39.1,48434,273659,6.9
+4,2025,2025,Other,I-131,Application for Travel Document (Parole-in-Place),6035,3346,78.3,928,21.7,4274,16841,5.4
+4,2025,2025,Other,I-131,Application for Travel Document (Humanitarian Parole),964,213,4.0,4898,92.8,5280,32013,0.0
+4,2025,2025,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",34849,17602,88.1,2386,11.9,19988,232676,5.0
+4,2025,2025,Other,I-539,Application To Extend/Change Nonimmigrant Status,74968,60847,90.9,6128,9.1,66975,87172,2.9
+4,2025,2025,Other,I-824,Application for Action on an Approved Application or Petition,4753,3253,88.9,407,11.1,3660,13171,6.1
+4,2025,2025,Other,I-941,Application for Entrepreneur Parole,,0,,0,,0,23,0.0
+4,2025,2025,Other,Waivers,Waivers,37009,8421,65.7,4406,34.3,12827,462401,24.2
+4,2025,2025,Other,I-290B,Notice of Appeal or Motion,13383,5298,46.4,6131,53.6,11429,25179,2.4
+4,2025,2025,Supplemental Processing,DS-230,Immigrant Visas,128939,,,,,166921,35934,
+4,2025,2025,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,5673,,,,,1656,96327,
+1,2026,2025,Total,TOTAL,,2124032,1520373,83.2,222895,12.2,1828256,11331331,
+1,2026,2025,Family Based,I-129F,Petition for Alien Fiancé(e),9385,8612,74.7,2919,25.3,11531,36875,7.5
+1,2026,2025,Family Based,I-130,Petition for Alien Relative (Immediate Relative),146726,167401,91.3,15913,8.7,183314,772234,13.1
+1,2026,2025,Family Based,I-130,Petition for Alien Relative (All Other Relative),47649,21035,65.7,10968,34.3,32003,1576284,38.0
+1,2026,2025,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,110,72,66.7,36,33.3,108,571,8.4
+1,2026,2025,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9328,9099,89.1,1115,10.9,10214,72504,24.1
+1,2026,2025,Family Based,I-751,Petition to Remove Conditions on Residence,36050,22593,97.8,497,2.2,23090,276028,21.3
+1,2026,2025,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,391,348,92.8,27,7.2,375,348,2.9
+1,2026,2025,Employment Based,I-129,Petition for a Nonimmigrant Worker,96769,113607,84.1,21520,15.9,135127,129909,4.5
+1,2026,2025,Employment Based,I-140,Immigrant Petition for Alien Workers,59148,47922,88.1,6453,11.9,54375,186875,4.9
+1,2026,2025,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,29,41.4,41,58.6,70,1071,93.2
+1,2026,2025,Employment Based,I-526,Immigrant Petition by Standalone Investor,98,5,50.0,5,50.0,10,736,22.3
+1,2026,2025,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1667,764,81.3,176,18.7,940,9734,8.4
+1,2026,2025,Employment Based,I-765,Application for Employment Authorization (Asylum),211289,286500,91.3,27263,8.7,313763,124993,0.8
+1,2026,2025,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),164763,63429,73.1,23327,26.9,86756,461884,4.4
+1,2026,2025,Employment Based,I-765,Application for Employment Authorization (DACA),63919,35859,98.2,651,1.8,36510,159122,1.9
+1,2026,2025,Employment Based,I-765,Application for Employment Authorization (All Other),151156,139555,91.0,13725,9.0,153280,875191,4.1
+1,2026,2025,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1013,941,93.6,64,6.4,1005,6824,8.9
+1,2026,2025,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,1,100.0,0,0.0,1,3,157.1
+1,2026,2025,Employment Based,I-956,Application for Regional Center Designation,10,13,81.2,3,18.8,16,42,10.5
+1,2026,2025,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,55,39,76.5,12,23.5,51,152,7.1
+1,2026,2025,Employment Based,I-956G,Regional Center Annual Statement,280,0,,0,,0,0,0.0
+1,2026,2025,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,496,0,,0,,0,0,0.0
+1,2026,2025,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,174,302,87.3,44,12.7,346,515,0.0
+1,2026,2025,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,53633,2666,3.5,9670,12.6,76786,1418576,0.0
+1,2026,2025,Humanitarian,Legalization,Legalization/SAW,3,0,0.0,3,100.0,3,101,0.0
+1,2026,2025,Humanitarian,I-730,Refugee/Asylee Relative Petition,4226,2382,90.9,239,9.1,2621,38082,
+1,2026,2025,Humanitarian,I-817,Application for Family Unity Benefits,59,55,88.7,7,11.3,62,87,4.3
+1,2026,2025,Humanitarian,I-821,Application for Temporary Protected Status,1417,10148,93.2,742,6.8,10890,582813,9.9
+1,2026,2025,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,63303,35648,98.3,613,1.7,36261,157238,1.9
+1,2026,2025,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,3006,1333,26.1,1932,37.8,5105,0,0.0
+1,2026,2025,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),28,12,80.0,2,13.3,15,836,0.0
+1,2026,2025,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1293,63,3.9,807,50.4,1601,0,0.0
+1,2026,2025,Humanitarian,I-914,Application for T Nonimmigrant Status,10602,315,51.7,294,48.3,609,88745,26.5
+1,2026,2025,Humanitarian,I-918,Petition for U Nonimmigrant Status,7884,4841,72.6,1831,27.4,6672,433470,13.3
+1,2026,2025,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,252,204,77.9,58,22.1,262,1872,28.0
+1,2026,2025,Humanitarian,G-325A,Biographic Information (for Deferred Action),1865,301,12.7,2075,87.3,2376,10514,3.5
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),103187,94355,88.3,12455,11.7,106810,536170,5.3
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),65723,21924,91.4,2076,8.6,24000,210629,7.5
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),13008,4084,93.8,272,6.2,4356,102484,12.1
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),25746,3387,95.8,149,4.2,3536,109700,7.6
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),24909,4098,91.7,373,8.3,4471,327255,10.4
+1,2026,2025,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),9924,5683,85.4,969,14.6,6652,44048,19.1
+1,2026,2025,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1341,380,45.1,462,54.9,842,3424,0.0
+1,2026,2025,Citizenship and Nationality,N-400,Application for Naturalization (Military),4350,3636,93.4,257,6.6,3893,9457,2.8
+1,2026,2025,Citizenship and Nationality,N-400,Application for Naturalization,247840,143564,88.8,18054,11.2,161618,611463,6.2
+1,2026,2025,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8810,6947,90.5,727,9.5,7674,23758,6.0
+1,2026,2025,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,15969,10754,95.3,534,4.7,11288,52823,4.3
+1,2026,2025,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,17968,,,,,17890,1675,0.0
+1,2026,2025,Other,I-90,Application to Replace Permanent Resident Card,166639,138756,93.8,9167,6.2,147923,522778,9.0
+1,2026,2025,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,826,347,75.6,112,24.4,459,3541,3.4
+1,2026,2025,Other,I-131,"Application for Travel Documents, Parole Documents, and Arrival/Departure Records",18792,12111,87.5,1727,12.5,13838,109439,15.2
+1,2026,2025,Other,I-131,Application for Advance Parole Document for Aliens Inside the United States,90819,17376,53.3,15237,46.7,32613,324141,8.4
+1,2026,2025,Other,I-131,"Application for Travel Document, Parole Documents, and Arrival/Departure Records (Parole in Place)",5449,605,54.2,511,45.8,1116,21133,8.3
+1,2026,2025,Other,I-131,Application for Initial Parole Document for Aliens Outside the United States,760,12,1.5,690,88.7,778,32396,0.0
+1,2026,2025,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",36816,16177,88.3,2141,11.7,18318,251172,5.5
+1,2026,2025,Other,I-539,Application To Extend/Change Nonimmigrant Status,59660,47947,89.4,5710,10.6,53657,93568,3.2
+1,2026,2025,Other,I-824,Application for Action on an Approved Application or Petition,4255,2861,88.5,373,11.5,3234,14266,6.9
+1,2026,2025,Other,I-941,Application for Entrepreneur Parole,3,0,,0,,0,26,0.0
+1,2026,2025,Other,Waivers,Waivers,43455,7786,69.6,3405,30.4,11191,494362,35.2
+1,2026,2025,Other,I-290B,Notice of Appeal or Motion,9736,3576,43.4,4655,56.6,8231,26452,2.0
+1,2026,2025,Supplemental Processing,DS-230,Application for Immigrant Visa and Alien Registration (IV),120453,,,,,119068,41683,
+1,2026,2025,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,2244,,,,,1376,96998,
+2,2026,2026,Total,TOTAL,,2135145,1287186,85.2,170121,11.3,1510594,12129905,
+2,2026,2026,Family Based,I-129F,Petition for Alien Fiancé(e),8676,8604,75.2,2839,24.8,11443,34676,7.5
+2,2026,2026,Family Based,I-130,Petition for Alien Relative (Immediate Relative),126666,132960,88.5,17243,11.5,150203,761638,12.5
+2,2026,2026,Family Based,I-130,Petition for Alien Relative (All Other Relative),37808,13402,56.8,10182,43.2,23584,1597832,39.4
+2,2026,2026,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,108,57,64.0,32,36.0,89,605,5.8
+2,2026,2026,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,8545,8171,89.9,921,10.1,9092,71985,24.0
+2,2026,2026,Family Based,I-751,Petition to Remove Conditions on Residence,42372,16645,95.8,727,4.2,17372,299880,25.0
+2,2026,2026,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,436,396,92.3,33,7.7,429,357,3.0
+2,2026,2026,Employment Based,I-129,Petition for a Nonimmigrant Worker,130202,134218,89.6,15512,10.4,149730,120477,7.1
+2,2026,2026,Employment Based,I-140,Immigrant Petition for Alien Workers,51110,47406,86.7,7241,13.3,54647,184209,3.4
+2,2026,2026,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,15,20.8,57,79.2,72,1030,94.1
+2,2026,2026,Employment Based,I-526,Immigrant Petition by Standalone Investor,73,11,47.8,12,52.2,23,776,23.7
+2,2026,2026,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1699,781,79.7,199,20.3,980,10453,11.7
+2,2026,2026,Employment Based,I-765,Application for Employment Authorization (Asylum),151673,177355,92.5,14371,7.5,191726,107579,0.6
+2,2026,2026,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),144512,38122,77.4,11145,22.6,49267,584851,4.3
+2,2026,2026,Employment Based,I-765,Application for Employment Authorization (DACA),86462,18282,97.7,431,2.3,18713,226375,3.9
+2,2026,2026,Employment Based,I-765,Application for Employment Authorization (All Other),205995,111071,88.5,14445,11.5,125516,998662,4.5
+2,2026,2026,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1136,742,92.1,64,7.9,806,7171,10.9
+2,2026,2026,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,0.0,27,100.0,27,2,142.3
+2,2026,2026,Employment Based,I-956,Application for Regional Center Designation,15,11,61.1,7,38.9,18,47,10.3
+2,2026,2026,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,91,47,79.7,12,20.3,59,186,8.1
+2,2026,2026,Employment Based,I-956G,Regional Center Annual Statement,92,0,,0,,0,0,0.0
+2,2026,2026,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,721,0,,0,,0,0,0.0
+2,2026,2026,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,282,168,75.0,56,25.0,224,599,0.0
+2,2026,2026,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,29261,66,0.2,215,0.5,43414,1414955,0.0
+2,2026,2026,Humanitarian,Legalization,Legalization/SAW,1,0,0.0,5,100.0,5,155,0.0
+2,2026,2026,Humanitarian,I-730,Refugee/Asylee Relative Petition,2805,1934,88.6,250,11.4,2184,37779,
+2,2026,2026,Humanitarian,I-817,Application for Family Unity Benefits,54,58,92.1,5,7.9,63,75,3.1
+2,2026,2026,Humanitarian,I-821,Application for Temporary Protected Status,839,8071,87.6,1145,12.4,9216,574448,12.6
+2,2026,2026,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,84857,18220,97.8,418,2.2,18638,223522,3.9
+2,2026,2026,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,1374,578,16.5,1016,29.0,3504,0,0.0
+2,2026,2026,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),15,0,0.0,0,0.0,1,850,0.0
+2,2026,2026,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1205,52,3.5,727,49.5,1468,0,0.0
+2,2026,2026,Humanitarian,I-914,Application for T Nonimmigrant Status,14759,340,52.2,311,47.8,651,106957,28.6
+2,2026,2026,Humanitarian,I-918,Petition for U Nonimmigrant Status,16256,4258,63.7,2429,36.3,6687,461200,15.2
+2,2026,2026,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,361,184,81.1,43,18.9,227,2005,27.2
+2,2026,2026,Humanitarian,G-325A,Biographic Information (for Deferred Action),3045,196,99.5,1,0.5,197,12999,5.7
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),127189,71514,86.0,11689,14.0,83203,579684,5.9
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),47514,41979,93.9,2717,6.1,44696,215177,4.9
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),12195,1465,88.1,197,11.9,1662,113567,22.0
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),23448,80,66.1,41,33.9,121,132538,14.6
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),15312,50,52.6,45,47.4,95,341232,19.5
+2,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),11533,2740,78.4,754,21.6,3494,55012,20.7
+2,2026,2026,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),971,425,49.2,438,50.8,863,3548,0.0
+2,2026,2026,Citizenship and Nationality,N-400,Application for Naturalization (Military),5181,2312,92.6,185,7.4,2497,12109,3.7
+2,2026,2026,Citizenship and Nationality,N-400,Application for Naturalization,135586,81147,84.5,14837,15.5,95984,648583,7.4
+2,2026,2026,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,10103,7651,91.5,711,8.5,8362,25339,6.9
+2,2026,2026,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,15260,10578,93.2,772,6.8,11350,57163,6.1
+2,2026,2026,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,7148,,,,,7511,1548,0.0
+2,2026,2026,Other,I-90,Application to Replace Permanent Resident Card,227316,183109,96.4,6913,3.6,190022,558086,9.3
+2,2026,2026,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,720,501,79.8,127,20.2,628,4447,6.6
+2,2026,2026,Other,I-131,"Application for Travel Documents, Parole Documents, and Arrival/Departure Records",19233,13502,91.4,1274,8.6,14776,113901,15.2
+2,2026,2026,Other,I-131,Application for Advance Parole Document for Aliens Inside the United States,120457,59015,86.9,8916,13.1,67931,375024,6.5
+2,2026,2026,Other,I-131,"Application for Travel Document, Parole Documents, and Arrival/Departure Records (Parole in Place)",4953,598,54.5,499,45.5,1097,24961,12.6
+2,2026,2026,Other,I-131,Application for Initial Parole Document for Aliens Outside the United States,690,24,3.9,555,89.2,622,32573,0.0
+2,2026,2026,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",62410,14731,90.8,1489,9.2,16220,297394,6.1
+2,2026,2026,Other,I-539,Application To Extend/Change Nonimmigrant Status,62388,40770,85.9,6716,14.1,47486,109156,3.4
+2,2026,2026,Other,I-824,Application for Action on an Approved Application or Petition,4142,2807,89.5,329,10.5,3136,15208,8.5
+2,2026,2026,Other,I-941,Application for Entrepreneur Parole,2,0,0.0,1,100.0,1,28,0.0
+2,2026,2026,Other,Waivers,Waivers,60085,6882,61.2,4366,38.8,11248,542885,35.9
+2,2026,2026,Other,I-290B,Notice of Appeal or Motion,7803,2885,39.4,4429,60.6,7314,26407,3.9
+2,2026,2026,Supplemental Processing,DS-230,Application for Immigrant Visa and Alien Registration (IV),110778,,,,,124417,33782,
+2,2026,2026,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,31,,,,,1678,95162,
+3,2026,2026,Total,TOTAL,,2176844,1301896,82.2,245471,15.5,1583671,12807907,
+3,2026,2026,Family Based,I-129F,Petition for Alien Fiancé(e),9737,6966,75.1,2307,24.9,9273,35871,9.0
+3,2026,2026,Family Based,I-130,Petition for Alien Relative (Immediate Relative),126417,82636,83.2,16661,16.8,99297,786723,13.0
+3,2026,2026,Family Based,I-130,Petition for Alien Relative (All Other Relative),39905,7951,47.2,8883,52.8,16834,1617823,43.3
+3,2026,2026,Family Based,I-600,Petition to Classify Orphan as an Immediate Relative,103,101,60.5,66,39.5,167,556,12.2
+3,2026,2026,Family Based,I-601A,Application for Provisional Unlawful Presence Waiver,9993,3556,86.1,576,13.9,4132,77755,25.4
+3,2026,2026,Family Based,I-751,Petition to Remove Conditions on Residence,51225,10368,94.3,626,5.7,10994,339830,22.6
+3,2026,2026,Family Based,I-800,Petition to Classify Convention Adoptee as an Immediate Relative,479,486,96.4,18,3.6,504,356,2.6
+3,2026,2026,Employment Based,I-129,Petition for a Nonimmigrant Worker,220566,143748,78.4,39560,21.6,183308,192712,9.5
+3,2026,2026,Employment Based,I-140,Immigrant Petition for Alien Workers,62932,37975,84.3,7069,15.7,45044,203204,3.9
+3,2026,2026,Employment Based,I-526,Immigrant Petition by Alien Investor (Legacy),0,17,17.5,80,82.5,97,960,99.2
+3,2026,2026,Employment Based,I-526,Immigrant Petition by Standalone Investor,66,5,31.2,11,68.8,16,858,32.3
+3,2026,2026,Employment Based,I-526E,Immigrant Petition by Regional Center Investor,1599,687,76.0,217,24.0,904,11192,13.6
+3,2026,2026,Employment Based,I-765,Application for Employment Authorization (Asylum),125663,117965,91.5,10986,8.5,128951,108565,0.8
+3,2026,2026,Employment Based,I-765,Application for Employment Authorization (Adjustment Of Status),153039,46405,56.5,35767,43.5,82172,671362,6.4
+3,2026,2026,Employment Based,I-765,Application for Employment Authorization (DACA),81835,76053,99.4,482,0.6,76535,231872,4.1
+3,2026,2026,Employment Based,I-765,Application for Employment Authorization (All Other),212410,125656,86.4,19787,13.6,145443,1098913,3.3
+3,2026,2026,Employment Based,I-829,Petition by Investor to Remove Conditions on Permanent Resident Status,1944,767,90.8,78,9.2,845,8244,12.8
+3,2026,2026,Employment Based,I-924,Application For Regional Center Designation Under the Immigrant Investor Program,0,0,0.0,2,100.0,2,2,189.4
+3,2026,2026,Employment Based,I-956,Application for Regional Center Designation,9,9,90.0,1,10.0,10,46,11.4
+3,2026,2026,Employment Based,I-956F,Application for Approval of Investment in a Commercial Enterprise,77,60,73.2,22,26.8,82,177,5.4
+3,2026,2026,Employment Based,I-956G,Regional Center Annual Statement,6,0,,0,,0,0,0.0
+3,2026,2026,Employment Based,I-956H,Bona Fides of Person Involved in Regional Center Program,630,0,,0,,0,0,0.0
+3,2026,2026,Employment Based,I-956K,Registration for Direct and Third-Party Promoters,300,51,65.4,27,34.6,78,746,0.0
+3,2026,2026,Humanitarian,I-589,Application for Asylum and for Withholding of Removal,20159,1620,3.4,18779,39.4,47654,1392782,0.0
+3,2026,2026,Humanitarian,Legalization,Legalization/SAW,4,0,0.0,10,100.0,10,150,0.0
+3,2026,2026,Humanitarian,I-730,Refugee/Asylee Relative Petition,2401,151,62.9,89,37.1,240,23562,
+3,2026,2026,Humanitarian,I-817,Application for Family Unity Benefits,34,41,95.3,2,4.7,43,63,2.5
+3,2026,2026,Humanitarian,I-821,Application for Temporary Protected Status,657,7400,91.3,706,8.7,8106,567110,15.5
+3,2026,2026,Humanitarian,I-821D,Consideration of Deferred Action for Childhood Arrivals,81975,76158,99.4,471,0.6,76629,228969,4.1
+3,2026,2026,Humanitarian,I-870,Record of Determination/Credible Fear Worksheet,2715,453,10.8,1014,24.2,4191,0,0.0
+3,2026,2026,Humanitarian,I-881,App. for Susp. of Deport. or Spec. Rule Cancel. of Removal (Sect. 203 of Public Law 105-100 (NACARA)),21,3,42.9,0,0.0,7,868,0.0
+3,2026,2026,Humanitarian,I-899,Record of Determination/Reasonable Fear Worksheet,1249,33,2.0,755,46.5,1623,0,0.0
+3,2026,2026,Humanitarian,I-914,Application for T Nonimmigrant Status,12088,252,47.1,283,52.9,535,122593,31.2
+3,2026,2026,Humanitarian,I-918,Petition for U Nonimmigrant Status,15170,4476,68.7,2039,31.3,6515,480114,15.2
+3,2026,2026,Humanitarian,I-929,Petition for Qualifying Family Member of a U-1 Nonimmigrant,414,117,76.5,36,23.5,153,2265,26.0
+3,2026,2026,Humanitarian,G-325A,Biographic Information (for Deferred Action),6002,150,96.8,5,3.2,155,18522,4.2
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Family),95175,54678,81.7,12240,18.3,66918,611067,7.0
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Employment),97501,42076,93.0,3160,7.0,45236,268408,6.0
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Asylum),15141,2350,88.9,292,11.1,2642,126267,25.6
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Refugee),16819,103,69.6,45,30.4,148,149470,17.6
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Cuban),6279,139,23.7,447,76.3,586,342360,16.3
+3,2026,2026,Lawful Permanent Residence,I-485,Application to Register Permanent Residence or Adjust Status (Other),12074,2222,78.3,614,21.7,2836,62718,21.0
+3,2026,2026,Citizenship and Nationality,N-336,Req. for a Hearing on a Decision in Natz. Proceedings (Under Sect. 336 of the INA),1072,243,36.8,418,63.2,661,3975,4.9
+3,2026,2026,Citizenship and Nationality,N-400,Application for Naturalization (Military),5693,2723,91.6,251,8.4,2974,14767,2.6
+3,2026,2026,Citizenship and Nationality,N-400,Application for Naturalization,140179,54974,81.4,12591,18.6,67565,727371,9.5
+3,2026,2026,Citizenship and Nationality,N-565,Application for Replacement Naturalization/Citizenship Document,8524,7976,91.9,702,8.1,8678,25286,7.6
+3,2026,2026,Citizenship and Nationality,N-600,Application for Certificate of Citizenship,12660,9199,91.7,831,8.3,10030,58165,6.9
+3,2026,2026,Citizenship and Nationality,N-648,Medical Certification for Disability Exceptions,13001,,,,,5427,9302,0.0
+3,2026,2026,Other,I-90,Application to Replace Permanent Resident Card,208311,247819,97.5,6408,2.5,254227,506891,5.5
+3,2026,2026,Other,I-102,Application for Replacement/Initial Nonimmigrant Arrival-Departure Document,689,338,65.3,180,34.7,518,3845,8.4
+3,2026,2026,Other,I-131,"Application for Travel Documents, Parole Documents, and Arrival/Departure Records",21904,13551,91.5,1255,8.5,14806,120768,14.4
+3,2026,2026,Other,I-131,Application for Advance Parole Document for Aliens Inside the United States,113627,43791,70.6,18200,29.4,61991,425511,5.8
+3,2026,2026,Other,I-131,"Application for Travel Document, Parole Documents, and Arrival/Departure Records (Parole in Place)",5352,845,61.2,535,38.8,1380,29022,14.6
+3,2026,2026,Other,I-131,Application for Initial Parole Document for Aliens Outside the United States,644,102,16.2,469,74.4,630,32373,0.0
+3,2026,2026,Other,I-360,"Petition for Amerasian, Widow(er), or Special Immigrant",30129,14604,88.9,1827,11.1,16431,311184,6.4
+3,2026,2026,Other,I-539,Application To Extend/Change Nonimmigrant Status,70011,38751,82.6,8163,17.4,46914,133056,5.7
+3,2026,2026,Other,I-824,Application for Action on an Approved Application or Petition,4469,2222,86.9,336,13.1,2558,17141,5.6
+3,2026,2026,Other,I-941,Application for Entrepreneur Parole,1,0,,0,,0,29,0.0
+3,2026,2026,Other,Waivers,Waivers,45621,7907,65.5,4170,34.5,12077,575908,36.3
+3,2026,2026,Other,I-290B,Notice of Appeal or Motion,10144,2967,37.6,4922,62.4,7889,28258,2.9
+3,2026,2026,Supplemental Processing,DS-230,Application for Immigrant Visa and Alien Registration (IV),78997,,,,,91482,25445,
+3,2026,2026,Supplemental Processing,EOIR Adjustment,EOIR Adjustment,50,,,,,1797,93370,
