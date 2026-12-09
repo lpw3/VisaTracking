@@ -122,6 +122,16 @@ def count_months(start, end):
     return (end.year - start.year) * 12 + end.month - start.month + 1
 
 
+def year_cuts(fy):
+    """Are the first or the last months of a fiscal year missing from the data?
+
+    Returns (starts_late, ends_early). The data starts in January 2021, so
+    FY2021 starts late. The newest year ends early because it is still going.
+    """
+    start, end = year_months(fy)
+    return start > pd.Timestamp(fy - 1, 10, 1), end < pd.Timestamp(fy, 9, 1)
+
+
 @lru_cache
 def read_lookup():
     """The immigrant visa classes from the lookup table."""
@@ -249,7 +259,14 @@ def hero_text(place, visa, fy):
     who = "all countries" if place == ALL_COUNTRIES else place
     only = "" if visa == ALL_TYPES else f", {visa} only"
     months = count_months(start, end)
-    partial = f" ({months} of 12 months so far)" if months < 12 else ""
+    starts_late, ends_early = year_cuts(fy)
+    if ends_early:
+        partial = f" ({months} of 12 months so far)"
+    elif starts_late:
+        first = find_months()[0]
+        partial = f" ({months} of 12 months, our data starts in {first:%B %Y})"
+    else:
+        partial = ""
     sentence = (
         f"immigrant visas issued to people from {who} in fiscal year {fy}, "
         f"{start:%b %Y} to {end:%b %Y}{partial}{only}."
@@ -258,7 +275,14 @@ def hero_text(place, visa, fy):
     # compare with the same months a year earlier
     before_start = start - pd.DateOffset(years=1)
     if before_start < find_months()[0]:
-        return f"{total:,.0f}", sentence, "This is the first year in the data."
+        if fy - 1 in fiscal_years():
+            text = (
+                f"FY{fy - 1} is missing its first months in our data, "
+                "so there is nothing fair to compare with."
+            )
+        else:
+            text = "This is the first year in the data."
+        return f"{total:,.0f}", sentence, text
     before_table, _ = get_table(
         place_list(place), visa, before_start, end - pd.DateOffset(years=1)
     )
@@ -503,7 +527,7 @@ def make_layout():
     years = []
     for fy in fiscal_years():
         start, end = year_months(fy)
-        so_far = " so far" if count_months(start, end) < 12 else ""
+        so_far = " so far" if year_cuts(fy)[1] else ""
         label = f"FY{fy}{so_far} ({start:%b %Y} to {end:%b %Y})"
         years.append({"label": label, "value": fy})
 
@@ -943,6 +967,8 @@ def update_table(place, visa, fy, search):
     if "Change" in rows.columns:
         note += " Change is against the same months a year earlier."
         note += " A percent is only shown when that year had 100 or more visas."
+    elif fy - 1 in fiscal_years():
+        note += f" There is no Change column because FY{fy - 1} is missing its first months in our data."
     return rows.to_dict("records"), columns, highlight, note
 
 
