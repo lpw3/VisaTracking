@@ -29,6 +29,19 @@ SOURCE = (
     "The numbers may be revised later."
 )
 
+MAX_FORMS = 5
+DEFAULT_FORMS = ["I-130", "I-485", "I-140"]
+# for each thing to show about a form: menu label, y axis title, how it shows on hover
+FORM_MEASURE_INFO = {
+    "backlog": ("Forms still waiting (backlog)", "Forms waiting", ",.0f"),
+    "months": ("Median processing time (months)", "Median months", ",.1f"),
+    "approval_rate": ("Approval rate (%)", "Approval rate (%)", ",.1f"),
+    "received": ("Forms received", "Forms received", ",.0f"),
+    "approved": ("Forms approved", "Forms approved", ",.0f"),
+    "denied": ("Forms denied", "Forms denied", ",.0f"),
+    "completed": ("Forms completed", "Forms completed", ",.0f"),
+}
+
 # the menu groups, and the start of the lookup category that goes in each one
 GROUPS = [
     ("Immediate relatives", "Immediate"),
@@ -336,6 +349,81 @@ def country_table(visa, fy):
     return rows[rows["Visas issued"] > 0]
 
 
+@lru_cache
+def forms_quarters():
+    """The first and last quarter in the USCIS file, like "FY2021 Q2"."""
+    forms = data_manager.load_forms().sort_values("date")
+    return forms["quarter"].iloc[0], forms["quarter"].iloc[-1]
+
+
+@lru_cache
+def form_menu():
+    """The menu for choosing forms, with the title of each form beside its number."""
+    return [
+        {"label": menu_label(name, title), "value": name, "search": f"{name} {title}"}
+        for name, title in data_manager.form_choices()
+    ]
+
+
+def forms_chart(series, measure, slots):
+    """One line for each chosen form. Returns (figure, numbers, notes)."""
+    if not series:
+        return message_figure("Choose a form above to see its line."), None, []
+    table, notes = data_manager.query_forms(series, measure)
+    if table.empty:
+        return message_figure("Nothing to plot for this selection."), None, notes
+
+    # make_chart wants the visa column names
+    table = table.rename(columns={"value": "issuances"})
+    table["visa_class"] = measure
+    colors = {name: COLORS[i] for i, name in enumerate(slots) if name}
+    _, y_title, number_format = FORM_MEASURE_INFO[measure]
+    fig, numbers = make_chart(
+        table,
+        "line",
+        color_by="name",
+        color_map=colors,
+        y_title=y_title,
+        number_format=number_format,
+    )
+    return fig, numbers, notes
+
+
+def forms_table(numbers, measure):
+    """The numbers behind the forms chart for the table, newest quarter first."""
+    numbers = numbers.sort_index(ascending=False).reset_index()
+    numbers = numbers.rename(columns={"period": "Quarter"})
+    specifier = FORM_MEASURE_INFO[measure][2]
+    columns = [{"name": "Quarter", "id": "Quarter"}]
+    columns += [number_column(name, specifier) for name in numbers.columns[1:]]
+    return numbers.to_dict("records"), columns
+
+
+def brand_text(tab):
+    """The line at the top. It says what the page is showing."""
+    first, last = find_months()
+    if tab == "forms":
+        start, end = forms_quarters()
+        text = (
+            "USCIS forms received, approved, denied and waiting, by fiscal "
+            f"quarter, {start} to {end}"
+        )
+    else:
+        text = (
+            f"Immigrant visas issued by U.S. consulates, {first:%B %Y} to {last:%B %Y}"
+        )
+    return [html.B("VisaTracking "), text]
+
+
+def uscis_source():
+    start, end = forms_quarters()
+    return (
+        "Source: U.S. Citizenship and Immigration Services, the quarterly All "
+        f"Forms reports, {start} to {end}. USCIS counts forms, not people. "
+        "The numbers may be revised later."
+    )
+
+
 # ---------- the layout ----------
 
 
@@ -422,67 +510,69 @@ def make_layout():
     return html.Div(
         className="wrap",
         children=[
-            html.P(
-                [
-                    html.B("VisaTracking "),
-                    f"Immigrant visas issued by U.S. consulates, "
-                    f"{first:%B %Y} to {last:%B %Y}",
-                ],
-                className="brand",
-            ),
+            html.P(brand_text("time"), id="brand", className="brand"),
             html.Div(
-                className="hero",
-                children=[
-                    html.P(id="hero-number", className="hero-number"),
-                    html.P(id="hero-text", className="hero-text"),
-                    html.P(id="hero-delta", className="hero-delta"),
-                ],
-            ),
-            html.Div(
-                className="filters",
+                id="visa-top",
+                className="visa-top",
                 children=[
                     html.Div(
-                        [
-                            html.Label("Where from", htmlFor="place"),
-                            dcc.Dropdown(
-                                countries, ALL_COUNTRIES, id="place", clearable=False
-                            ),
+                        className="hero",
+                        children=[
+                            html.P(id="hero-number", className="hero-number"),
+                            html.P(id="hero-text", className="hero-text"),
+                            html.P(id="hero-delta", className="hero-delta"),
                         ],
-                        className="field",
                     ),
                     html.Div(
-                        [
-                            html.Label("Visa type", htmlFor="group"),
-                            dcc.Dropdown(
-                                group_options(),
-                                ALL_TYPES,
-                                id="group",
-                                clearable=False,
+                        className="filters",
+                        children=[
+                            html.Div(
+                                [
+                                    html.Label("Where from", htmlFor="place"),
+                                    dcc.Dropdown(
+                                        countries,
+                                        ALL_COUNTRIES,
+                                        id="place",
+                                        clearable=False,
+                                    ),
+                                ],
+                                className="field",
+                            ),
+                            html.Div(
+                                [
+                                    html.Label("Visa type", htmlFor="group"),
+                                    dcc.Dropdown(
+                                        group_options(),
+                                        ALL_TYPES,
+                                        id="group",
+                                        clearable=False,
+                                    ),
+                                ],
+                                className="field",
+                            ),
+                            html.Div(
+                                [
+                                    html.Label("Within this type", htmlFor="category"),
+                                    dcc.Dropdown(
+                                        [{"label": ALL_TYPES, "value": ALL_TYPES}],
+                                        ALL_TYPES,
+                                        id="category",
+                                        clearable=False,
+                                        disabled=True,
+                                    ),
+                                ],
+                                className="field wide",
+                            ),
+                            html.Div(
+                                [
+                                    html.Label("Fiscal year", htmlFor="fy"),
+                                    dcc.Dropdown(
+                                        years, default_year(), id="fy", clearable=False
+                                    ),
+                                ],
+                                className="field wide",
                             ),
                         ],
-                        className="field",
-                    ),
-                    html.Div(
-                        [
-                            html.Label("Within this type", htmlFor="category"),
-                            dcc.Dropdown(
-                                [{"label": ALL_TYPES, "value": ALL_TYPES}],
-                                ALL_TYPES,
-                                id="category",
-                                clearable=False,
-                                disabled=True,
-                            ),
-                        ],
-                        className="field wide",
-                    ),
-                    html.Div(
-                        [
-                            html.Label("Fiscal year", htmlFor="fy"),
-                            dcc.Dropdown(
-                                years, default_year(), id="fy", clearable=False
-                            ),
-                        ],
-                        className="field wide",
                     ),
                 ],
             ),
@@ -494,6 +584,7 @@ def make_layout():
                     dcc.Tab(label="Over time", value="time"),
                     dcc.Tab(label="Compare", value="compare"),
                     dcc.Tab(label="Table", value="table"),
+                    dcc.Tab(label="USCIS forms", value="forms"),
                 ],
             ),
             html.Div(
@@ -530,6 +621,81 @@ def make_layout():
                                 id="compare-graph",
                                 config={"displayModeBar": False},
                                 style={"height": "420px"},
+                            ),
+                        ],
+                    ),
+                    html.Div(
+                        id="panel-forms",
+                        children=[
+                            html.H2(
+                                "How is USCIS handling each form?",
+                                className="chart-title",
+                            ),
+                            html.P(id="forms-note", className="chart-sub"),
+                            html.Div(
+                                className="filters",
+                                children=[
+                                    html.Div(
+                                        [
+                                            html.Label("Forms", htmlFor="forms"),
+                                            dcc.Dropdown(
+                                                form_menu(),
+                                                [
+                                                    name
+                                                    for name in DEFAULT_FORMS
+                                                    if name
+                                                    in [o["value"] for o in form_menu()]
+                                                ],
+                                                id="forms",
+                                                multi=True,
+                                                placeholder="Add a form",
+                                            ),
+                                        ],
+                                        className="field wide",
+                                    ),
+                                    html.Div(
+                                        [
+                                            html.Label(
+                                                "What to show", htmlFor="measure"
+                                            ),
+                                            dcc.Dropdown(
+                                                [
+                                                    {"label": info[0], "value": key}
+                                                    for key, info in FORM_MEASURE_INFO.items()
+                                                ],
+                                                "backlog",
+                                                id="measure",
+                                                clearable=False,
+                                            ),
+                                        ],
+                                        className="field wide",
+                                    ),
+                                ],
+                            ),
+                            dcc.Graph(
+                                id="forms-graph",
+                                config={"displayModeBar": False},
+                                style={"height": "420px"},
+                            ),
+                            html.Div(id="forms-notes", className="notes"),
+                            html.H3("The numbers", className="table-title"),
+                            dash_table.DataTable(
+                                id="forms-table",
+                                style_table={"height": "320px", "overflowY": "auto"},
+                                style_cell={
+                                    "fontFamily": FONT,
+                                    "fontSize": "14px",
+                                    "padding": "7px 8px",
+                                    "textAlign": "left",
+                                    "minWidth": "120px",
+                                },
+                                style_cell_conditional=[
+                                    {
+                                        "if": {"column_type": "numeric"},
+                                        "textAlign": "right",
+                                    }
+                                ],
+                                style_header={"fontWeight": "600", "color": "#52514e"},
                             ),
                         ],
                     ),
@@ -591,7 +757,8 @@ def make_layout():
                         ]
                     ),
                     html.Details(
-                        [
+                        id="visa-help",
+                        children=[
                             html.Summary("What do the visa types mean?"),
                             html.Dl(
                                 [
@@ -603,12 +770,13 @@ def make_layout():
                                     )
                                 ]
                             ),
-                        ]
+                        ],
                     ),
                 ],
             ),
-            html.Footer(SOURCE),
+            html.Footer(SOURCE, id="footer"),
             dcc.Store(id="slots", data=[None] * MAX_COMPARE),
+            dcc.Store(id="form-slots", data=[None] * MAX_FORMS),
         ],
     )
 
@@ -662,11 +830,48 @@ def update_hero(place, visa, fy):
     Output("panel-time", "style"),
     Output("panel-compare", "style"),
     Output("panel-table", "style"),
+    Output("panel-forms", "style"),
+    Output("visa-top", "style"),
+    Output("notes", "style"),
+    Output("visa-help", "style"),
+    Output("brand", "children"),
+    Output("footer", "children"),
     Input("tabs", "value"),
 )
 def show_tab(tab):
+    """Show one panel. The USCIS tab hides what only belongs to the visas."""
     hidden = {"display": "none"}
-    return [{} if tab == name else hidden for name in ("time", "compare", "table")]
+    panels = [
+        {} if tab == name else hidden for name in ("time", "compare", "table", "forms")
+    ]
+    visa_only = hidden if tab == "forms" else {}
+    source = uscis_source() if tab == "forms" else SOURCE
+    return panels + [visa_only, visa_only, visa_only, brand_text(tab), source]
+
+
+@app.callback(
+    Output("forms-graph", "figure"),
+    Output("forms-note", "children"),
+    Output("forms-notes", "children"),
+    Output("forms-table", "data"),
+    Output("forms-table", "columns"),
+    Output("form-slots", "data"),
+    Input("forms", "value"),
+    Input("measure", "value"),
+    State("form-slots", "data"),
+)
+def update_forms(chosen, measure, slots):
+    chosen = chosen or []
+    series = chosen[:MAX_FORMS]
+    slots = keep_slots(slots, series)
+    fig, numbers, notes = forms_chart(series, measure, slots)
+
+    label = FORM_MEASURE_INFO[measure][0]
+    note = f"{label}, by fiscal quarter. Choose up to {MAX_FORMS} forms, or one type of a form."
+    if len(chosen) > MAX_FORMS:
+        note += f" Only the first {MAX_FORMS} are shown."
+    data, columns = ([], []) if numbers is None else forms_table(numbers, measure)
+    return fig, note, html.Ul([html.Li(text) for text in notes]), data, columns, slots
 
 
 @app.callback(
@@ -750,12 +955,20 @@ def update_table(place, visa, fy, search):
     State("fy", "value"),
     State("compare", "value"),
     State("slots", "data"),
+    State("forms", "value"),
+    State("measure", "value"),
+    State("form-slots", "data"),
     prevent_initial_call=True,
 )
-def download_csv(_, tab, place, visa, fy, chosen, slots):
+def download_csv(_, tab, place, visa, fy, chosen, slots, forms, measure, form_slots):
     """Send the numbers behind whatever tab is showing."""
     if tab == "table":
         numbers = country_table(visa, fy)
+    elif tab == "forms":
+        numbers = forms_chart((forms or [])[:MAX_FORMS], measure, form_slots)[1]
+        numbers = None if numbers is None else numbers.reset_index()
+        if measure == "approval_rate" and numbers is not None:
+            numbers = numbers.round(1)  # not 85.96324790767791
     elif tab == "compare":
         numbers = compare_chart(chosen[:MAX_COMPARE], visa, fy, slots)[1]
         numbers = None if numbers is None else numbers.reset_index()
