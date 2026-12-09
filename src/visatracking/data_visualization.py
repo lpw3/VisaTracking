@@ -195,6 +195,9 @@ def line_chart(
     elif pd.api.types.is_numeric_dtype(lines["period"]):
         # years: show 2022, 2023 and not 2,022
         fig.update_xaxes(dtick=1, tickformat="d")
+    else:
+        # text like "FY2024 Q1": label every fourth one so they do not crowd
+        fig.update_xaxes(dtick=4)
     return add_source_note(fig, source_note)
 
 
