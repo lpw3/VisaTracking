@@ -24,6 +24,7 @@ SAMPLE_TABLE = pd.DataFrame(
     }
 )
 
+
 def test_smoke_line_plot():
     """
     author: jmudong
@@ -33,6 +34,7 @@ def test_smoke_line_plot():
     fig, _ = data_visualization.make_chart(SAMPLE_TABLE, chart_type="line")
     assert isinstance(fig, go.Figure)
     return
+
 
 def test_correct_colors():
     """
@@ -47,6 +49,7 @@ def test_correct_colors():
     assert ret["F1"] == data_visualization.COLORS[2]
     return
 
+
 def test_empty_dataframe():
     """
     author: jmudong
@@ -59,6 +62,7 @@ def test_empty_dataframe():
     assert isinstance(fig, go.Figure)
     assert table_version.empty
     return
+
 
 @pytest.mark.parametrize("num_categories", [1, 2, 3, 4, 5])
 def test_consistent_colors(num_categories):
