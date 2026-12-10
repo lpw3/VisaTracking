@@ -18,11 +18,14 @@ def test_smoke_read_file_runs():  # smoke test: checks that read_file function r
     reviewer: lpw3
     category: smoke test
     """
-    table = read_file(DATA / "quarterly_all_forms_fy2025_q1.xlsx")
+    path = DATA / "Quarterly_All_Forms_FY2025_Q1.xlsx"
+    if not path.exists():
+        pytest.skip("data file not present")
+    table = read_file(path)
     assert len(table) > 0
 
 
-def test_one_shot_fy2022_q1_i130():  # one-shot test: checks that functions for producing combined data columns match the expected (hand calculated) values for a specific form (I-130) in a specific quarter (FY2022 Q1)
+def test_one_shot_fy2022_q1_i130():  # one-shot test: checks that functions for producing combined data columns match the expected (double-checked by downloading original file and calculating) values for a specific form (I-130) in a specific quarter (FY2022 Q1)
     """
     author: harwaa801
     reviewer: lpw3
@@ -32,7 +35,7 @@ def test_one_shot_fy2022_q1_i130():  # one-shot test: checks that functions for 
     row = table[table["form_number"] == "I-130"].iloc[0]
     assert (
         row["total_forms_received"] == 206247
-    )  # hand calculated total forms received for I-130 in FY2022 Q1
+    )  # double-checked total forms received sum for I-130 in FY2022 Q1
     assert row["forms_approved"] == 135300
     assert row["percent_forms_approved"] == 85.8
     assert row["calendar_year"] == 2021
