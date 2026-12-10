@@ -1,4 +1,4 @@
-"""Tests for data_visualization, the charts."""
+"""Tests for the charts in data_visualization."""
 
 import pandas as pd
 import pytest
