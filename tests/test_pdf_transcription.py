@@ -10,8 +10,8 @@ from visatracking.pdf_transcription import (
     _should_skip,
 )
 
-
 # SMOKE TEST
+
 
 def test_parse_line_smoke():
     """
@@ -23,6 +23,7 @@ def test_parse_line_smoke():
 
 
 # ONE SHOT TEST
+
 
 def test_parse_filename_post():
     """
@@ -36,6 +37,7 @@ def test_parse_filename_post():
 
 # EDGE TEST
 
+
 def test_parse_line_multiword_location_with_comma():
     """
     author: lpw3
@@ -48,21 +50,26 @@ def test_parse_line_multiword_location_with_comma():
 
 # PATTERN TEST
 
-@pytest.mark.parametrize("line", [
-    "",                                                      # blank line
-    "Immigrant Visa Issuances by Post",                      # report title
-    "by Foreign State of Chargeability",                     # FSC title continuation
-    "or Place of Birth",                                     # FSC title continuation
-    "Post  Visa Class  Issuances",                           # column header
-    "Foreign State of Chargeability",                        # FSC column header
-    "Page 1 of 31",                                          # page footer
-    "GRAND TOTAL 33,039",                                    # grand total row
-    "January 2022 (FY 2022)",                                # month/year header
-])
-def test_should_skip_header_and_footer_lines(line):
+
+@pytest.mark.parametrize(
+    "line,expected",
+    [
+        ("", True),  # blank line
+        ("Immigrant Visa Issuances by Post", True),  # report title
+        ("by Foreign State of Chargeability", True),  # FSC title continuation
+        ("or Place of Birth", True),  # FSC title continuation
+        ("Post  Visa Class  Issuances", True),  # column header
+        ("Foreign State of Chargeability", True),  # FSC column header
+        ("Page 1 of 31", True),  # page footer
+        ("GRAND TOTAL 33,039", True),  # grand total row
+        ("January 2022 (FY 2022)", True),  # month/year header
+        ("Peru IR1 4567", False),  # data row that should be kept
+    ],
+)
+def test_should_skip_header_and_footer_lines(line, expected):
     """
     author: lpw3
     reviewer: harwaa801
-    category: pattern_test, the _should_skip logic works as expected for a variety of linkes that should be skipped 
+    category: pattern_test, the _should_skip logic works as expected for a variety of lines that should and should not be skipped
     """
-    assert _should_skip(line) is True
+    assert _should_skip(line) is expected
