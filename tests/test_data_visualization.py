@@ -19,7 +19,9 @@ SAMPLE_TABLE = pd.DataFrame({
 
 def test_smoke_line_plot():
     """
-    Simple smoke test to make sure that a line plot with valid data can be created.
+    author: jmudong
+    reviewer: Rithikesh-M
+    category: smoke test, make sure that a line plot with valid data can be created.
     """
     fig, _ = data_visualization.make_chart(SAMPLE_TABLE, chart_type="line")
     assert isinstance(fig, go.Figure)
@@ -27,7 +29,9 @@ def test_smoke_line_plot():
 
 def test_correct_colors():
     """
-    One shot test to make sure that colors are being assigned correctly.
+    author: jmudong
+    reviewer: Rithikesh-M
+    category: one shot test, make sure that colors are being assigned correctly.
     """
     names = ["IR1", "IR2", "F1"]
     ret = data_visualization.pick_colors(names)
@@ -38,8 +42,10 @@ def test_correct_colors():
 
 def test_empty_dataframe():
     """
-    Edge test to make sure that an empty DataFrame is handled correctly.
-    Figure should still be able to be created as an empty plot.
+    author: jmudong
+    reviewer: Rithikesh-M
+    category: edge test, make sure that an empty DataFrame is handled correctly.
+        Figure should still be able to be created as an empty plot.
     """
     data = pd.DataFrame(columns=["period", "post", "visa_class", "issuances"])
     fig, table_version = data_visualization.make_chart(data)
@@ -49,8 +55,10 @@ def test_empty_dataframe():
 
 def test_consistent_colors():
     """
-    Pattern test to verify that colors are consistently assigned in the same order
-    regardless of the number of categories.
+    author: jmudong
+    reviewer: Rithikesh-M
+    category: pattern test, check that colors are consistently assigned in the same order
+        regardless of the number of categories.
     """
     num_categories = [1, 2, 3, 4, 5]
     names = [f"Class {i}" for i in num_categories]
