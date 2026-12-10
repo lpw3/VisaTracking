@@ -1,13 +1,9 @@
 """Tests for back-end Plotly data visualization, using sample dataset."""
-
-import textwrap
-
 import pandas as pd
-import plotly.express as px
 import plotly.graph_objects as go
+import pytest
 
 from visatracking import data_visualization
-import pytest
 
 # Sample post data for tests
 SAMPLE_TABLE = pd.DataFrame({
@@ -53,15 +49,15 @@ def test_empty_dataframe():
     assert table_version.empty
     return
 
-def test_consistent_colors():
+@pytest.mark.parametrize("num_categories",[1, 2, 3, 4, 5])
+def test_consistent_colors(num_categories):
     """
     author: jmudong
     reviewer: Rithikesh-M
     category: pattern test, check that colors are consistently assigned in the same order
         regardless of the number of categories.
     """
-    num_categories = [1, 2, 3, 4, 5]
-    names = [f"Class {i}" for i in num_categories]
+    names = [f"Class {i}" for i in range(1,num_categories + 1)]
     ret = data_visualization.pick_colors(names)
 
     # run the test for each number of categories
