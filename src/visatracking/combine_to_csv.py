@@ -1,10 +1,10 @@
 """Combine the monthly State Department visa Excel files into two CSV files.
- 
+
 One file has issuances by consular post and the other by country (foreign
 state of chargeability or place of birth). Run from the repository root with::
- 
+
     python src/visatracking/combine_to_csv.py
- 
+
 Importing this module creates ``data/processed`` if it does not exist.
 """
 
@@ -19,19 +19,19 @@ OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
 
 def read_one_file(path):
     """Read one monthly Excel report into a table and check it against its GRAND TOTAL.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         An Excel report whose name starts with the month, for example
         ``"OCTOBER 2022 - IV Issuances by Post and Visa Class.xlsx"``.
- 
+
     Returns
     -------
     pandas.DataFrame
         One row per place and visa class, with the columns ``name``,
         ``visa_class``, ``issuances``, ``year``, ``month`` and ``source_file``.
- 
+
     Raises
     ------
     ValueError
@@ -77,7 +77,7 @@ def read_one_file(path):
 # list matching files; read each one into a table; stack tables into one
 def combine(pattern, name_column, output_name):
     """Stack the Excel reports that match a pattern and write them to one CSV file.
- 
+
     Parameters
     ----------
     pattern : str
@@ -87,13 +87,13 @@ def combine(pattern, name_column, output_name):
         The name to give the place column: ``"post"`` or ``"country"``.
     output_name : str
         The CSV file name to write in ``OUTPUT_FOLDER``.
- 
+
     Returns
     -------
     None
         The table is written to ``OUTPUT_FOLDER / output_name`` and a summary
         line is printed.
- 
+
     Raises
     ------
     ValueError

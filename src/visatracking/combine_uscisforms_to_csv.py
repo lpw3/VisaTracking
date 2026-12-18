@@ -1,9 +1,9 @@
 """Combine the USCIS quarterly "All Forms" reports (.csv and .xlsx) into one CSV.
- 
+
 The other USCIS scripts reuse ``table_from_rows``, ``finish_table`` and
 ``check_total`` so every source ends up with the same columns. Run from the
 repository root with::
- 
+
     python src/visatracking/combine_uscisforms_to_csv.py
 """
 
@@ -51,18 +51,18 @@ COLUMNS = [
 
 def quarter_from_name(path):
     """Read the fiscal quarter and year from a USCIS report file name.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         A report file whose name contains the fiscal year and quarter, for
         example ``"Quarterly_All_Forms_FY2022_Q1.csv"``. Case is ignored.
- 
+
     Returns
     -------
     tuple of int
         ``(quarter, fiscal_year)``, for example ``(1, 2022)``.
- 
+
     Raises
     ------
     AttributeError
@@ -76,13 +76,13 @@ def quarter_from_name(path):
 
 def clean_form_number(text):
     """Remove a footnote number attached to a form number or category name.
- 
+
     Parameters
     ----------
     text : str
         The text of a form cell, for example ``"I-600 7"``, ``"I-6007"`` or
         ``"Waivers23"``.
- 
+
     Returns
     -------
     str
@@ -107,12 +107,12 @@ def clean_form_number(text):
 
 def to_number(text):
     """Turn the text of a report cell into a number.
- 
+
     Parameters
     ----------
     text : str or object
         A cell value, for example ``"1,234"``, ``"-"``, ``"N/A"`` or ``"D"``.
- 
+
     Returns
     -------
     float, int or None
@@ -130,7 +130,7 @@ def to_number(text):
 
 def table_from_rows(rows, path):
     """Turn the rows of one USCIS report into a table of forms and their quarter.
- 
+
     Parameters
     ----------
     rows : list of list of str
@@ -138,7 +138,7 @@ def table_from_rows(rows, path):
         denied, completed, pending and median months.
     path : pathlib.Path
         The report file, used to read the fiscal year and quarter.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -146,7 +146,7 @@ def table_from_rows(rows, path):
         the columns ``form_category``, ``form_number``, ``form_title``,
         ``received``, ``approved``, ``denied``, ``completed``, ``pending``,
         ``time``, ``fiscal_quarter``, ``fiscal_year`` and ``calendar_year``.
- 
+
     Raises
     ------
     AttributeError
@@ -190,12 +190,12 @@ def table_from_rows(rows, path):
 
 def finish_table(table):
     """Rename the columns, add approval and denial percentages, and order the columns.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
         A table from ``table_from_rows``, or several stacked together.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -235,21 +235,21 @@ def finish_table(table):
 
 def check_total(table, path):
     """Print how far the form rows of one report are from its TOTAL row.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
         A table from ``table_from_rows``.
     path : pathlib.Path
         The report file, used in the printed message.
- 
+
     Returns
     -------
     None
         A line with the row count and the difference is printed. The rows are
         not expected to match exactly, because withheld values are missing and
         DS-230 and EOIR rows are left out of TOTAL.
- 
+
     Raises
     ------
     IndexError
@@ -265,18 +265,18 @@ def check_total(table, path):
 
 def read_file(path):
     """Read one USCIS .csv or .xlsx report into a clean table and print its total check.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         The report file. CSV files are read as UTF-8, or as Windows-1252 if
         that fails.
- 
+
     Returns
     -------
     pandas.DataFrame
         The table from ``table_from_rows``.
- 
+
     Raises
     ------
     AttributeError

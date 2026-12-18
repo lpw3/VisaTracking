@@ -39,12 +39,12 @@ SKIP_PATTERNS = [
 
 def _should_skip(line: str) -> bool:
     """Check whether a line of PDF text is a header, footer or blank line to skip.
- 
+
     Parameters
     ----------
     line : str
         One line of text from a report page.
- 
+
     Returns
     -------
     bool
@@ -63,12 +63,12 @@ def _should_skip(line: str) -> bool:
 
 def _parse_line(line: str) -> tuple[str, str, int] | None:
     """Split one line of PDF text into a place, a visa class and a number of issuances.
- 
+
     Parameters
     ----------
     line : str
         One line of text from a report page.
- 
+
     Returns
     -------
     tuple of (str, str, int) or None
@@ -88,13 +88,13 @@ def _parse_line(line: str) -> tuple[str, str, int] | None:
 
 def _parse_filename(path: Path) -> tuple[int, int, str] | None:
     """Read the month, year and report type from a monthly PDF file name.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         A PDF whose name starts with the month, for example
         ``"JANUARY 2022 - IV Issuances by Post and Visa Class.pdf"``.
- 
+
     Returns
     -------
     tuple of (int, int, str) or None
@@ -126,18 +126,18 @@ def _parse_filename(path: Path) -> tuple[int, int, str] | None:
 
 def extract_pdf(path: Path) -> list[dict]:
     """Extract every data row from one monthly visa issuance PDF.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         The PDF report.
- 
+
     Returns
     -------
     list of dict
         One dict per row, with the keys ``year``, ``month``, ``report_type``,
         ``location``, ``visa_class`` and ``issuances``.
- 
+
     Raises
     ------
     ValueError
@@ -174,20 +174,20 @@ def extract_pdf(path: Path) -> list[dict]:
 
 def extract_all(pdf_dir: Path, output_csv: Path) -> None:
     """Extract every PDF in a folder and write all the rows to one CSV file.
- 
+
     Parameters
     ----------
     pdf_dir : pathlib.Path
         The folder with the PDF reports.
     output_csv : pathlib.Path
         The CSV file to write. Its folder is created if needed.
- 
+
     Returns
     -------
     None
         The rows are written to ``output_csv`` and progress is printed. A PDF
         that fails is reported and skipped.
- 
+
     Raises
     ------
     FileNotFoundError

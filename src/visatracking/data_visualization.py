@@ -37,12 +37,12 @@ FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 def message_figure(text):
     """Make an empty figure with a message in the middle, instead of a blank chart.
- 
+
     Parameters
     ----------
     text : str
         The message, for example ``"Nothing to plot for this selection."``.
- 
+
     Returns
     -------
     plotly.graph_objects.Figure
@@ -68,7 +68,7 @@ def message_figure(text):
 
 def style_figure(fig, title, source_note=""):
     """Apply the fonts, colors and margins every chart shares, in place.
- 
+
     Parameters
     ----------
     fig : plotly.graph_objects.Figure
@@ -78,7 +78,7 @@ def style_figure(fig, title, source_note=""):
     source_note : str, optional
         The note under the chart. A chart with a note gets more room at the
         bottom. The default is ``""``.
- 
+
     Returns
     -------
     plotly.graph_objects.Figure
@@ -102,7 +102,7 @@ def style_figure(fig, title, source_note=""):
 
 def add_source_note(fig, source_note):
     """Add a source note under a chart, in place, wrapping long text.
- 
+
     Parameters
     ----------
     fig : plotly.graph_objects.Figure
@@ -110,7 +110,7 @@ def add_source_note(fig, source_note):
         so there is room for it.
     source_note : str
         The note, for example a citation. Nothing is added if it is empty.
- 
+
     Returns
     -------
     plotly.graph_objects.Figure
@@ -138,7 +138,7 @@ def add_source_note(fig, source_note):
 
 def group_small_series(lines, color_by, max_series=MAX_SERIES):
     """Keep the biggest series and add the rest up into one "Other" series.
- 
+
     Parameters
     ----------
     lines : pandas.DataFrame
@@ -148,7 +148,7 @@ def group_small_series(lines, color_by, max_series=MAX_SERIES):
         The column that names the series: ``"name"`` or ``"visa_class"``.
     max_series : int, optional
         How many series to keep. The default is ``MAX_SERIES``.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -170,12 +170,12 @@ def group_small_series(lines, color_by, max_series=MAX_SERIES):
 
 def pick_colors(names):
     """Give each series name a color from ``COLORS`` in order, with "Other" always gray.
- 
+
     Parameters
     ----------
     names : list of str
         The series names, in the order they should get colors.
- 
+
     Returns
     -------
     dict of str to str
@@ -202,7 +202,7 @@ def line_chart(
     number_format=",.0f",
 ):
     """Make a line chart with one line per value of ``color_by`` over time.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
@@ -223,7 +223,7 @@ def line_chart(
     number_format : str, optional
         The d3 format for numbers on hover, for example ``",.1f"``. The default
         is ``",.0f"``.
- 
+
     Returns
     -------
     plotly.graph_objects.Figure
@@ -281,7 +281,7 @@ def line_chart(
 
 def bar_chart(table, by="name", title="", source_note=""):
     """Make a horizontal bar chart with one bar per value of ``by``, biggest on top.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
@@ -293,7 +293,7 @@ def bar_chart(table, by="name", title="", source_note=""):
         The text above the chart. The default is ``""``.
     source_note : str, optional
         The text under the chart. The default is ``""``.
- 
+
     Returns
     -------
     plotly.graph_objects.Figure
@@ -329,7 +329,7 @@ def bar_chart(table, by="name", title="", source_note=""):
 
 def table_version(table, chart_type="line", color_by="visa_class"):
     """Return the numbers behind a chart as a plain table, for screen readers.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
@@ -339,7 +339,7 @@ def table_version(table, chart_type="line", color_by="visa_class"):
     color_by : str, optional
         The column that names the series or bars: ``"visa_class"`` (the
         default) or ``"name"``.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -369,7 +369,7 @@ def make_chart(
     number_format=",.0f",
 ):
     """Make a line or bar chart from a data manager table, plus its numbers as a table.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
@@ -391,14 +391,14 @@ def make_chart(
     number_format : str, optional
         The d3 format for numbers on hover in a line chart. The default is
         ``",.0f"``.
- 
+
     Returns
     -------
     fig : plotly.graph_objects.Figure
         The chart, or a message figure if ``table`` is empty.
     table_version : pandas.DataFrame
         The numbers behind the chart from ``table_version``.
- 
+
     Raises
     ------
     ValueError
@@ -423,14 +423,14 @@ def make_chart(
 
 def save_html(fig, path):
     """Save a chart as a standalone web page that loads Plotly from the internet.
- 
+
     Parameters
     ----------
     fig : plotly.graph_objects.Figure
         The chart to save.
     path : str or pathlib.Path
         The HTML file to write.
- 
+
     Returns
     -------
     None

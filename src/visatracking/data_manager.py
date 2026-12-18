@@ -41,7 +41,7 @@ NOTES = [
 
 def load_data(dataset, folder=PROCESSED_FOLDER):
     """Read one combined issuance CSV and add a date column.
- 
+
     Parameters
     ----------
     dataset : str
@@ -49,14 +49,14 @@ def load_data(dataset, folder=PROCESSED_FOLDER):
     folder : str or pathlib.Path, optional
         The folder with the processed CSV files. The default is
         ``PROCESSED_FOLDER``.
- 
+
     Returns
     -------
     pandas.DataFrame
         The file's rows with the place column renamed to ``name``, a ``date``
         column (the first day of the month), and a ``visa_type`` column, which
         is ``"IV"`` if the file has none.
- 
+
     Raises
     ------
     ValueError
@@ -78,17 +78,17 @@ def load_data(dataset, folder=PROCESSED_FOLDER):
 
 def check_filters(**filters):
     """Check that every filter has a value.
- 
+
     Parameters
     ----------
     **filters
         Filter names and values, for example ``places=["Mexico"]``.
- 
+
     Returns
     -------
     None
         Returns nothing if every filter has a value.
- 
+
     Raises
     ------
     ValueError
@@ -101,7 +101,7 @@ def check_filters(**filters):
 
 def resolve_names(requested, available, label, notes):
     """Turn a list of requested names (or "all") into the names that are in the data.
- 
+
     Parameters
     ----------
     requested : str or list of str
@@ -113,7 +113,7 @@ def resolve_names(requested, available, label, notes):
     notes : list of str
         The notes for the query. Names that are not in the data are added to
         it, in place.
- 
+
     Returns
     -------
     list of str
@@ -134,14 +134,14 @@ def resolve_names(requested, available, label, notes):
 
 def first_and_last(df, column):
     """Find the first and last month each value of a column shows up in the data.
- 
+
     Parameters
     ----------
     df : pandas.DataFrame
         A table with a ``date`` column.
     column : str
         The column to group by, for example ``"visa_class"`` or ``"name"``.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -153,14 +153,14 @@ def first_and_last(df, column):
 
 def add_period(table, granularity):
     """Add a period column with the month, calendar year or fiscal year of each row.
- 
+
     Parameters
     ----------
     table : pandas.DataFrame
         A table with a ``date`` column. It is changed in place.
     granularity : str
         ``"month"``, ``"calendar_year"`` or ``"fiscal_year"``.
- 
+
     Returns
     -------
     pandas.DataFrame
@@ -179,7 +179,7 @@ def add_period(table, granularity):
 
 def reporting_notes(visa_classes, visa_type="IV", folder=LOOKUP_FOLDER):
     """Collect the lookup table's reporting notes for the selected visa classes.
- 
+
     Parameters
     ----------
     visa_classes : list of str
@@ -188,7 +188,7 @@ def reporting_notes(visa_classes, visa_type="IV", folder=LOOKUP_FOLDER):
         ``"IV"`` or ``"NIV"``. The default is ``"IV"``.
     folder : str or pathlib.Path, optional
         The folder with ``visa_classes.csv``. The default is ``LOOKUP_FOLDER``.
- 
+
     Returns
     -------
     list of str
@@ -210,14 +210,14 @@ def reporting_notes(visa_classes, visa_type="IV", folder=LOOKUP_FOLDER):
 
 def load_families(visa_type="IV", folder=LOOKUP_FOLDER):
     """Map each visa class code to the class family it is added up into.
- 
+
     Parameters
     ----------
     visa_type : str, optional
         ``"IV"``, ``"NIV"`` or ``"both"``. The default is ``"IV"``.
     folder : str or pathlib.Path, optional
         The folder with ``visa_classes.csv``. The default is ``LOOKUP_FOLDER``.
- 
+
     Returns
     -------
     dict of str to str
@@ -239,7 +239,7 @@ def load_families(visa_type="IV", folder=LOOKUP_FOLDER):
 
 def incomplete_period_notes(grid, loaded_months, granularity):
     """Warn about each year in the selection with fewer than twelve months of data.
- 
+
     Parameters
     ----------
     grid : pandas.DataFrame
@@ -248,7 +248,7 @@ def incomplete_period_notes(grid, loaded_months, granularity):
         The months that have a data file.
     granularity : str
         ``"month"``, ``"calendar_year"`` or ``"fiscal_year"``.
- 
+
     Returns
     -------
     list of str
@@ -281,7 +281,7 @@ def query(
     lookup_folder=LOOKUP_FOLDER,
 ):
     """Return the visa issuances for a selection, plus notes to show with them.
- 
+
     Parameters
     ----------
     dataset : str
@@ -307,7 +307,7 @@ def query(
         ``PROCESSED_FOLDER``.
     lookup_folder : str or pathlib.Path, optional
         The folder with the lookup tables. The default is ``LOOKUP_FOLDER``.
- 
+
     Returns
     -------
     table : pandas.DataFrame
@@ -317,7 +317,7 @@ def query(
     notes : list of str
         Notes to show with the numbers, including why the table is empty if it
         is.
- 
+
     Raises
     ------
     ValueError
@@ -456,20 +456,20 @@ QUARTER_FIRST_MONTH = {1: 10, 2: 1, 3: 4, 4: 7}
 
 def load_forms(folder=PROCESSED_FOLDER):
     """Read the quarterly USCIS forms file, dropping TOTAL rows and adding date columns.
- 
+
     Parameters
     ----------
     folder : str or pathlib.Path, optional
         The folder with ``uscis_forms.csv``. The default is
         ``PROCESSED_FOLDER``.
- 
+
     Returns
     -------
     pandas.DataFrame
         The file's rows plus ``date`` (the first day of the quarter),
         ``quarter`` (like ``"FY2024 Q1"``) and ``kind`` (the type at the end of
         the title for forms USCIS splits into several rows, otherwise ``""``).
- 
+
     Raises
     ------
     FileNotFoundError
@@ -498,14 +498,14 @@ def load_forms(folder=PROCESSED_FOLDER):
 
 def series_name(form, kind):
     """Make the display name of a form, or of one type of a form.
- 
+
     Parameters
     ----------
     form : str
         The form number, for example ``"I-130"``.
     kind : str
         The type of the form, or ``""`` for the whole form.
- 
+
     Returns
     -------
     str
@@ -517,13 +517,13 @@ def series_name(form, kind):
 
 def form_choices(folder=PROCESSED_FOLDER):
     """List every form, and every type of a form USCIS splits, that can be asked for.
- 
+
     Parameters
     ----------
     folder : str or pathlib.Path, optional
         The folder with ``uscis_forms.csv``. The default is
         ``PROCESSED_FOLDER``.
- 
+
     Returns
     -------
     list of tuple of (str, str)
@@ -545,14 +545,14 @@ def form_choices(folder=PROCESSED_FOLDER):
 
 def form_values(rows, measure):
     """Work out one value of a measure per quarter from the rows of one form or type.
- 
+
     Parameters
     ----------
     rows : pandas.DataFrame
         The rows of one form or type from ``load_forms``.
     measure : str
         A key of ``FORM_MEASURES``.
- 
+
     Returns
     -------
     pandas.Series
@@ -586,7 +586,7 @@ def form_values(rows, measure):
 
 def query_forms(series, measure, start=None, end=None, folder=PROCESSED_FOLDER):
     """Return one measure for some USCIS forms by quarter, plus notes to show with them.
- 
+
     Parameters
     ----------
     series : str or list of str
@@ -603,7 +603,7 @@ def query_forms(series, measure, start=None, end=None, folder=PROCESSED_FOLDER):
     folder : str or pathlib.Path, optional
         The folder with ``uscis_forms.csv``. The default is
         ``PROCESSED_FOLDER``.
- 
+
     Returns
     -------
     table : pandas.DataFrame
@@ -611,7 +611,7 @@ def query_forms(series, measure, start=None, end=None, folder=PROCESSED_FOLDER):
         ``value``, oldest quarter first. Empty if nothing matches.
     notes : list of str
         Notes to show with the numbers.
- 
+
     Raises
     ------
     ValueError

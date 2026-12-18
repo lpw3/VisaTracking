@@ -171,4 +171,3 @@ def test_pattern_month_from_file_name(tmp_path, file_name, year, month):
     table = read_one_file(path)
     assert table["year"].iloc[0] == year
     assert table["month"].iloc[0] == month
-    

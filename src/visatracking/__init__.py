@@ -1,5 +1,5 @@
 """VisaTracking: interactive visualization of U.S. visa and USCIS form data.
- 
+
 Modules
 -------
 data_manager

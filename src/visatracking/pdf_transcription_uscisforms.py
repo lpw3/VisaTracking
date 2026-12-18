@@ -15,17 +15,21 @@ import pandas as pd
 import pdfplumber
 
 # Keep columns consistent with combined csv files from combine_uscisforms_to_csv.py
-from combine_uscisforms_to_csv import check_total, finish_table, table_from_rows
+from visatracking.combine_uscisforms_to_csv import (
+    check_total,
+    finish_table,
+    table_from_rows,
+)
 
 
 def column_edges(page):
     """Find where the quarter's number columns and the data start on a page.
- 
+
     Parameters
     ----------
     page : pdfplumber.page.Page
         One page of a USCIS report.
- 
+
     Returns
     -------
     edges : list of float or None
@@ -47,13 +51,13 @@ def column_edges(page):
 
 def group_into_lines(words):
     """Group the words on a page into lines by their height.
- 
+
     Parameters
     ----------
     words : list of dict
         Words from ``pdfplumber``'s ``extract_words``, each with ``top`` and
         ``x0`` positions.
- 
+
     Returns
     -------
     list of list of dict
@@ -73,14 +77,14 @@ def group_into_lines(words):
 
 def page_rows(page, description_x):
     """Read the data rows on one page, recombining split numbers back together.
- 
+
     Parameters
     ----------
     page : pdfplumber.page.Page
         One page of a USCIS report.
     description_x : float
         The x position where the description (title) column starts.
- 
+
     Returns
     -------
     list of list of str
@@ -111,18 +115,18 @@ def page_rows(page, description_x):
 
 def extract_pdf(path):
     """Extract every data row from one USCIS PDF report and print its total check.
- 
+
     Parameters
     ----------
     path : pathlib.Path
         The PDF report. Its name must contain the fiscal year and quarter, for
         example ``"quarterly_all_forms_fy2021_q2.pdf"``.
- 
+
     Returns
     -------
     pandas.DataFrame
         The table from ``table_from_rows``.
- 
+
     Raises
     ------
     AttributeError
@@ -145,20 +149,20 @@ def extract_pdf(path):
 
 def extract_all(pdf_dir, output_csv):
     """Extract every USCIS PDF in a folder and write the combined table to one CSV file.
- 
+
     Parameters
     ----------
     pdf_dir : str or pathlib.Path
         The folder with the PDF reports.
     output_csv : str or pathlib.Path
         The CSV file to write. Its folder is created if needed.
- 
+
     Returns
     -------
     None
         The table from ``finish_table`` is written to ``output_csv`` and
         progress is printed.
- 
+
     Raises
     ------
     FileNotFoundError
