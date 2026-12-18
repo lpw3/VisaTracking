@@ -38,6 +38,19 @@ SKIP_PATTERNS = [
 
 
 def _should_skip(line: str) -> bool:
+    """Check whether a line of PDF text is a header, footer or blank line to skip.
+ 
+    Parameters
+    ----------
+    line : str
+        One line of text from a report page.
+ 
+    Returns
+    -------
+    bool
+        True if the line is blank, matches one of ``SKIP_PATTERNS``, or is a
+        month header like ``"January 2022 (FY 2022)"``.
+    """
     stripped = line.strip()
     if not stripped:
         return True
@@ -49,7 +62,19 @@ def _should_skip(line: str) -> bool:
 
 
 def _parse_line(line: str) -> tuple[str, str, int] | None:
-    """Return (location, visa_class, issuances) or None if line is not a data row."""
+    """Split one line of PDF text into a place, a visa class and a number of issuances.
+ 
+    Parameters
+    ----------
+    line : str
+        One line of text from a report page.
+ 
+    Returns
+    -------
+    tuple of (str, str, int) or None
+        ``(location, visa_class, issuances)``, or None if the line is not a
+        data row.
+    """
     parts = line.strip().rsplit(None, 2)
     if len(parts) != 3:
         return None
@@ -62,7 +87,20 @@ def _parse_line(line: str) -> tuple[str, str, int] | None:
 
 
 def _parse_filename(path: Path) -> tuple[int, int, str] | None:
-    """Return (month, year, report_type) parsed from the PDF filename."""
+    """Read the month, year and report type from a monthly PDF file name.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        A PDF whose name starts with the month, for example
+        ``"JANUARY 2022 - IV Issuances by Post and Visa Class.pdf"``.
+ 
+    Returns
+    -------
+    tuple of (int, int, str) or None
+        ``(month, year, report_type)``, where ``report_type`` is ``"post"``,
+        ``"fsc"`` or ``"unknown"``. None if the month and year cannot be read.
+    """
     stem = path.stem  # e.g. "JANUARY 2022 - IV Issuances by Post and Visa Class"
     # Normalize spacing variations like "JANUARY2022"
     stem = re.sub(r"([A-Z]{3,})(\d{4})", r"\1 \2", stem)
@@ -87,7 +125,24 @@ def _parse_filename(path: Path) -> tuple[int, int, str] | None:
 
 
 def extract_pdf(path: Path) -> list[dict]:
-    """Extract all data rows from a single PDF, returning a list of dicts."""
+    """Extract every data row from one monthly visa issuance PDF.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        The PDF report.
+ 
+    Returns
+    -------
+    list of dict
+        One dict per row, with the keys ``year``, ``month``, ``report_type``,
+        ``location``, ``visa_class`` and ``issuances``.
+ 
+    Raises
+    ------
+    ValueError
+        If the month and year cannot be read from the file name.
+    """
     parsed = _parse_filename(path)
     if parsed is None:
         raise ValueError(f"Could not parse filename: {path.name}")
@@ -118,7 +173,26 @@ def extract_pdf(path: Path) -> list[dict]:
 
 
 def extract_all(pdf_dir: Path, output_csv: Path) -> None:
-    """Extract all PDFs in pdf_dir and write combined results to output_csv."""
+    """Extract every PDF in a folder and write all the rows to one CSV file.
+ 
+    Parameters
+    ----------
+    pdf_dir : pathlib.Path
+        The folder with the PDF reports.
+    output_csv : pathlib.Path
+        The CSV file to write. Its folder is created if needed.
+ 
+    Returns
+    -------
+    None
+        The rows are written to ``output_csv`` and progress is printed. A PDF
+        that fails is reported and skipped.
+ 
+    Raises
+    ------
+    FileNotFoundError
+        If ``pdf_dir`` has no PDF files.
+    """
     pdf_files = sorted(pdf_dir.glob("*.pdf"))
     if not pdf_files:
         raise FileNotFoundError(f"No PDFs found in {pdf_dir}")

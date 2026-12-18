@@ -18,7 +18,7 @@ def test_smoke_read_file_runs():  # smoke test: checks that read_file function r
     reviewer: lpw3
     category: smoke test
     """
-    path = DATA / "Quarterly_All_Forms_FY2025_Q1.xlsx"
+    path = DATA / "quarterly_all_forms_fy2025_q1.xlsx"
     if not path.exists():
         pytest.skip("data file not present")
     table = read_file(path)

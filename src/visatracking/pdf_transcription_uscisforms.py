@@ -19,8 +19,22 @@ from combine_uscisforms_to_csv import check_total, finish_table, table_from_rows
 
 
 def column_edges(page):
-    """Return the left edge (x position) of each of the quarter's 6 number columns,
-    plus the start of the next column, or None if the page has no data table."""
+    """Find where the quarter's number columns and the data start on a page.
+ 
+    Parameters
+    ----------
+    page : pdfplumber.page.Page
+        One page of a USCIS report.
+ 
+    Returns
+    -------
+    edges : list of float or None
+        The left edges of the six number columns plus the start of the next
+        column, or None if the page has no data table.
+    data_top : float or None
+        The y position where the data starts, or None if the page has no data
+        table.
+    """
     for table in page.find_tables():
         for row in table.rows:
             cells = row.cells  # each cell is (x0, top, x1, bottom), or None if merged
@@ -32,7 +46,20 @@ def column_edges(page):
 
 
 def group_into_lines(words):
-    """Group words that sit at the same height on the page into lines."""
+    """Group the words on a page into lines by their height.
+ 
+    Parameters
+    ----------
+    words : list of dict
+        Words from ``pdfplumber``'s ``extract_words``, each with ``top`` and
+        ``x0`` positions.
+ 
+    Returns
+    -------
+    list of list of dict
+        The lines from top to bottom. Words less than 3 points apart in height
+        are in the same line.
+    """
     lines = []
     for word in sorted(words, key=lambda w: (round(w["top"]), w["x0"])):
         if (
@@ -45,7 +72,21 @@ def group_into_lines(words):
 
 
 def page_rows(page, description_x):
-    """Return the data rows on one page as lists of 8 text cells."""
+    """Read the data rows on one page, recombining split numbers back together.
+ 
+    Parameters
+    ----------
+    page : pdfplumber.page.Page
+        One page of a USCIS report.
+    description_x : float
+        The x position where the description (title) column starts.
+ 
+    Returns
+    -------
+    list of list of str
+        One row per line, as eight text cells: form, title and the six number
+        columns. A page with no data table returns an empty list.
+    """
     edges, data_top = column_edges(page)
     if edges is None:  # a page of footnotes: no data
         return []
@@ -69,7 +110,26 @@ def page_rows(page, description_x):
 
 
 def extract_pdf(path):
-    """Extract all data rows from one PDF and return a clean table."""
+    """Extract every data row from one USCIS PDF report and print its total check.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        The PDF report. Its name must contain the fiscal year and quarter, for
+        example ``"quarterly_all_forms_fy2021_q2.pdf"``.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        The table from ``table_from_rows``.
+ 
+    Raises
+    ------
+    AttributeError
+        If the fiscal year and quarter cannot be read from the file name.
+    IndexError
+        If the report has no TOTAL row.
+    """
     rows = []
     with pdfplumber.open(path) as pdf:
         for page in pdf.pages:
@@ -84,7 +144,26 @@ def extract_pdf(path):
 
 
 def extract_all(pdf_dir, output_csv):
-    """Extract every PDF in pdf_dir and write the combined results to output_csv."""
+    """Extract every USCIS PDF in a folder and write the combined table to one CSV file.
+ 
+    Parameters
+    ----------
+    pdf_dir : str or pathlib.Path
+        The folder with the PDF reports.
+    output_csv : str or pathlib.Path
+        The CSV file to write. Its folder is created if needed.
+ 
+    Returns
+    -------
+    None
+        The table from ``finish_table`` is written to ``output_csv`` and
+        progress is printed.
+ 
+    Raises
+    ------
+    FileNotFoundError
+        If ``pdf_dir`` has no PDF files.
+    """
     pdf_files = sorted(Path(pdf_dir).glob("*.pdf"))
     if not pdf_files:
         raise FileNotFoundError(f"No PDFs found in {pdf_dir}")

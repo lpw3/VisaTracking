@@ -170,14 +170,3 @@ data_visualization.save_html(fig, "ir1_by_post.html")
 
 The web app starts with `python -m visatracking.app` (after `pip install -e .`), serves at http://127.0.0.1:8050, and reads the same CSV files through `data_manager`.
 
-## Data conventions and limits
-
-Every user, in the app or in the CSVs, needs these rules to read the numbers correctly.
-
-- **Missing rows mean zero.** The State Department lists only non-zero combinations. The app fills in zeros only while a visa class or post was in use, and leaves a gap outside that range, so a retired code does not look like a drop to zero.
-- **Blank is not zero.** In the USCIS files, `-` becomes 0, but `D` (withheld for privacy), `H` (hidden so a `D` can't be worked out) and `N/A` become blank. Sums over blanks leave them out, so some yearly totals are slightly low.
-- **Calendar and fiscal years differ.** The federal fiscal year runs October to September. The visa CSVs use calendar `year` and `month`; the app's year menu uses fiscal years; the USCIS files carry both.
-- **Codes and forms change.** Visa classes SI, SQ and CQ became SI1‚ÄìSI3 and SQ1‚ÄìSQ3 in fiscal year 2022; compare across the change with `group_by="family"`. USCIS split I-765 into four rows and I-130 into two, and renamed I-131 several times. Add a form's rows by `form_number` to compare across years.
-- **Reports disagree slightly.** A State Department file's rows always add up to its own total, and the by-country and by-post totals match each month. USCIS form rows come within a few forms of the file's TOTAL row, except fiscal year 2024 Q4 (931 short in USCIS's own file).
-- **Visas and forms, not people.** Issuances count visas, not people, and include no refusals. USCIS counts forms; one person can file several.
-- **Numbers can be revised.** Both agencies may revise past figures. In the visa files, each row's `source_file` names the report version it came from.

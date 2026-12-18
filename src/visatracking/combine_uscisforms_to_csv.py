@@ -1,5 +1,11 @@
-# Combine the USCIS quarterly "All Forms" reports (.csv and .xlsx) into one CSV file.
-# Run from the repository root with:  python src/visatracking/combine_uscisforms_to_csv.py
+"""Combine the USCIS quarterly "All Forms" reports (.csv and .xlsx) into one CSV.
+ 
+The other USCIS scripts reuse ``table_from_rows``, ``finish_table`` and
+``check_total`` so every source ends up with the same columns. Run from the
+repository root with::
+ 
+    python src/visatracking/combine_uscisforms_to_csv.py
+"""
 
 import csv
 import re
@@ -44,7 +50,24 @@ COLUMNS = [
 
 
 def quarter_from_name(path):
-    """Fiscal year and quarter from a file name like 'Quarterly_All_Forms_FY2022_Q1.csv'."""
+    """Read the fiscal quarter and year from a USCIS report file name.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        A report file whose name contains the fiscal year and quarter, for
+        example ``"Quarterly_All_Forms_FY2022_Q1.csv"``. Case is ignored.
+ 
+    Returns
+    -------
+    tuple of int
+        ``(quarter, fiscal_year)``, for example ``(1, 2022)``.
+ 
+    Raises
+    ------
+    AttributeError
+        If the file name does not contain a fiscal year and quarter.
+    """
     match = re.search(
         r"fy(\d{4})_?q(\d)", path.name, flags=re.IGNORECASE
     )  # finds quarter name from file name, regardless of capitalization
@@ -52,7 +75,20 @@ def quarter_from_name(path):
 
 
 def clean_form_number(text):
-    """Remove the footnote number stuck onto a form number, e.g. 'I-600 7' or 'I-6007' -> 'I-600'."""
+    """Remove a footnote number attached to a form number or category name.
+ 
+    Parameters
+    ----------
+    text : str
+        The text of a form cell, for example ``"I-600 7"``, ``"I-6007"`` or
+        ``"Waivers23"``.
+ 
+    Returns
+    -------
+    str
+        The cleaned form number, for example ``"I-600"``. Any ``"TOTAL ..."``
+        becomes ``"TOTAL"`` and any ``"DS-230 ..."`` becomes ``"DS-230"``.
+    """
     text = re.sub(
         r"\s+\d{1,2}$", "", text
     )  # removes footnote after a space: "I-600 7" -> "I-600"
@@ -70,7 +106,19 @@ def clean_form_number(text):
 
 
 def to_number(text):
-    """Turn a cell into a number. '-' means zero; 'N/A', 'D' (withheld) and 'H' (hidden) become blank."""
+    """Turn the text of a report cell into a number.
+ 
+    Parameters
+    ----------
+    text : str or object
+        A cell value, for example ``"1,234"``, ``"-"``, ``"N/A"`` or ``"D"``.
+ 
+    Returns
+    -------
+    float, int or None
+        The number as a float, 0 for ``"-"``, or None for values USCIS did not
+        give (``"N/A"``, ``"D"`` for withheld, ``"H"`` for hidden, or blank).
+    """
     text = str(text).replace(",", "").strip()  # "1,234" -> "1234"
     if text == "-":
         return 0
@@ -81,7 +129,29 @@ def to_number(text):
 
 
 def table_from_rows(rows, path):
-    """Turn the rows of one report (lists of 8 text cells) into a clean table."""
+    """Turn the rows of one USCIS report into a table of forms and their quarter.
+ 
+    Parameters
+    ----------
+    rows : list of list of str
+        The report's rows as text cells: form, title, then received, approved,
+        denied, completed, pending and median months.
+    path : pathlib.Path
+        The report file, used to read the fiscal year and quarter.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        One row per form, from the TOTAL row to the start of the footnotes, with
+        the columns ``form_category``, ``form_number``, ``form_title``,
+        ``received``, ``approved``, ``denied``, ``completed``, ``pending``,
+        ``time``, ``fiscal_quarter``, ``fiscal_year`` and ``calendar_year``.
+ 
+    Raises
+    ------
+    AttributeError
+        If the fiscal year and quarter cannot be read from ``path``.
+    """
     quarter, fiscal_year = quarter_from_name(path)
     records = []
     category = ""
@@ -119,7 +189,20 @@ def table_from_rows(rows, path):
 
 
 def finish_table(table):
-    """Rename columns, work out the percentages, and put the columns in order."""
+    """Rename the columns, add approval and denial percentages, and order the columns.
+ 
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        A table from ``table_from_rows``, or several stacked together.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        The table with the columns in ``COLUMNS``. Counts are whole numbers
+        that allow blanks (``Int64``), and the percentages are blank when no
+        forms were completed.
+    """
     table = table.rename(
         columns={
             "received": "total_forms_received",
@@ -151,8 +234,27 @@ def finish_table(table):
 
 
 def check_total(table, path):
-    """Print how close the form rows come to the file's TOTAL row (they can't match exactly:
-    withheld 'D' values are missing, and DS-230 and EOIR Adjustment are left out of TOTAL)."""
+    """Print how far the form rows of one report are from its TOTAL row.
+ 
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        A table from ``table_from_rows``.
+    path : pathlib.Path
+        The report file, used in the printed message.
+ 
+    Returns
+    -------
+    None
+        A line with the row count and the difference is printed. The rows are
+        not expected to match exactly, because withheld values are missing and
+        DS-230 and EOIR rows are left out of TOTAL.
+ 
+    Raises
+    ------
+    IndexError
+        If the table has no TOTAL row.
+    """
     total = table.loc[table["form_number"] == "TOTAL", "received"].iloc[0]
     forms = table[~table["form_number"].str.match(r"TOTAL|DS-230|EOIR")]
     difference = forms["received"].sum() - total
@@ -162,7 +264,26 @@ def check_total(table, path):
 
 
 def read_file(path):
-    """Read one .csv or .xlsx report as text cells and return its clean table."""
+    """Read one USCIS .csv or .xlsx report into a clean table and print its total check.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        The report file. CSV files are read as UTF-8, or as Windows-1252 if
+        that fails.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        The table from ``table_from_rows``.
+ 
+    Raises
+    ------
+    AttributeError
+        If the fiscal year and quarter cannot be read from the file name.
+    IndexError
+        If the report has no TOTAL row.
+    """
     if path.suffix == ".xlsx":
         df = pd.read_excel(path, header=None, dtype=str, keep_default_na=False)
         rows = df.values.tolist()

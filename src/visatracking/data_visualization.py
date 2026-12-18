@@ -36,7 +36,18 @@ FONT = "system-ui, -apple-system, 'Segoe UI', sans-serif"
 
 
 def message_figure(text):
-    """An empty figure with a message in the middle, instead of a blank chart."""
+    """Make an empty figure with a message in the middle, instead of a blank chart.
+ 
+    Parameters
+    ----------
+    text : str
+        The message, for example ``"Nothing to plot for this selection."``.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        A figure with hidden axes and the message centered.
+    """
     fig = go.Figure()
     fig.add_annotation(
         text=text,
@@ -56,9 +67,22 @@ def message_figure(text):
 
 
 def style_figure(fig, title, source_note=""):
-    """Fonts, colors and spacing that every chart shares.
-
-    There is extra room under the chart only if it has a source note.
+    """Apply the fonts, colors and margins every chart shares, in place.
+ 
+    Parameters
+    ----------
+    fig : plotly.graph_objects.Figure
+        The chart to style.
+    title : str
+        The chart title. A chart with a title gets more room at the top.
+    source_note : str, optional
+        The note under the chart. A chart with a note gets more room at the
+        bottom. The default is ``""``.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        The same figure.
     """
     fig.update_layout(
         font={"family": FONT, "size": 13, "color": INK_2},
@@ -77,7 +101,21 @@ def style_figure(fig, title, source_note=""):
 
 
 def add_source_note(fig, source_note):
-    """Put the source under the chart. style_figure leaves room for it."""
+    """Add a source note under a chart, in place, wrapping long text.
+ 
+    Parameters
+    ----------
+    fig : plotly.graph_objects.Figure
+        The chart. ``style_figure`` should have been called with the same note
+        so there is room for it.
+    source_note : str
+        The note, for example a citation. Nothing is added if it is empty.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        The same figure.
+    """
     if not source_note:
         return fig
     # break a long note into lines, so it does not run off the edge
@@ -99,10 +137,23 @@ def add_source_note(fig, source_note):
 
 
 def group_small_series(lines, color_by, max_series=MAX_SERIES):
-    """Keep the biggest series and add the rest up as "Other".
-
-    `lines` has one row per period and series, with the columns period,
-    <color_by> and issuances.
+    """Keep the biggest series and add the rest up into one "Other" series.
+ 
+    Parameters
+    ----------
+    lines : pandas.DataFrame
+        One row per period and series, with the columns ``period``,
+        ``color_by`` and ``issuances``.
+    color_by : str
+        The column that names the series: ``"name"`` or ``"visa_class"``.
+    max_series : int, optional
+        How many series to keep. The default is ``MAX_SERIES``.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        The same columns, with at most ``max_series`` series plus ``"Other"``.
+        Unchanged if there are already ``max_series`` or fewer.
     """
     totals = lines.groupby(color_by)["issuances"].sum().sort_values(ascending=False)
     if len(totals) <= max_series:
@@ -118,7 +169,18 @@ def group_small_series(lines, color_by, max_series=MAX_SERIES):
 
 
 def pick_colors(names):
-    """Give each name a color, in order. "Other" always gets the gray."""
+    """Give each series name a color from ``COLORS`` in order, with "Other" always gray.
+ 
+    Parameters
+    ----------
+    names : list of str
+        The series names, in the order they should get colors.
+ 
+    Returns
+    -------
+    dict of str to str
+        ``{name: hex color}``. Colors repeat after the fifth series.
+    """
     colors = {}
     next_color = 0
     for name in names:
@@ -139,18 +201,34 @@ def line_chart(
     y_title="Visas issued",
     number_format=",.0f",
 ):
-    """One line per value of `color_by`, over time.
-
-    Everything else in the table is added up, so a line for a visa class adds
-    its places together. Months with no value are left empty, so the line
-    has a gap there instead of dropping to zero.
-
-    color_map is an optional {name: color}. The app can use it to keep a
-    country the same color when the user adds or removes other countries.
-
-    y_title names what the numbers are, and number_format is how they are
-    shown when you hover (",.0f" for whole numbers, ",.1f" for one decimal).
-    The period can be dates (months), numbers (years) or text like "FY2024 Q1".
+    """Make a line chart with one line per value of ``color_by`` over time.
+ 
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        The columns ``period``, ``name``, ``visa_class`` and ``issuances``. The
+        period can be dates, years or text like ``"FY2024 Q1"``.
+    color_by : str, optional
+        The column to split the lines by: ``"visa_class"`` (the default) or
+        ``"name"``. Everything else is added up.
+    title : str, optional
+        The text above the chart. The default is ``""``.
+    source_note : str, optional
+        The text under the chart. The default is ``""``.
+    color_map : dict of str to str, optional
+        ``{name: color}`` to override the default colors, so a series can keep
+        its color. The default None uses ``pick_colors``.
+    y_title : str, optional
+        The y axis title. The default is ``"Visas issued"``.
+    number_format : str, optional
+        The d3 format for numbers on hover, for example ``",.1f"``. The default
+        is ``",.0f"``.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        The line chart. Missing months show as gaps, and more than
+        ``MAX_SERIES`` lines are grouped into "Other".
     """
     lines = table.groupby(["period", color_by], as_index=False)["issuances"].sum(
         min_count=1
@@ -202,12 +280,25 @@ def line_chart(
 
 
 def bar_chart(table, by="name", title="", source_note=""):
-    """One bar for each value of `by`, adding up the whole table.
-
-    The bars go sideways with the biggest on top, and the number is written
-    at the end of each bar. If there are more than MAX_BARS, only the biggest
-    are shown and the note under the chart says so. (An "Other" bar would be
-    bigger than all the others put together.) The table version has every row.
+    """Make a horizontal bar chart with one bar per value of ``by``, biggest on top.
+ 
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        The columns ``period``, ``name``, ``visa_class`` and ``issuances``.
+        Everything is added up across periods.
+    by : str, optional
+        The column to compare: ``"name"`` (the default) or ``"visa_class"``.
+    title : str, optional
+        The text above the chart. The default is ``""``.
+    source_note : str, optional
+        The text under the chart. The default is ``""``.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        The bar chart with numbers written on the bars. Only the biggest
+        ``MAX_BARS`` are shown, and the note says so.
     """
     totals = table.groupby(by)["issuances"].sum().sort_values(ascending=False)
     if len(totals) > MAX_BARS:
@@ -237,10 +328,23 @@ def bar_chart(table, by="name", title="", source_note=""):
 
 
 def table_version(table, chart_type="line", color_by="visa_class"):
-    """The numbers behind a chart as a plain table (for screen readers).
-
-    For a line chart there is one row per period and one column per series.
-    For a bar chart there is one row per bar. Empty months stay empty.
+    """Return the numbers behind a chart as a plain table, for screen readers.
+ 
+    Parameters
+    ----------
+    table : pandas.DataFrame
+        The columns ``period``, ``name``, ``visa_class`` and ``issuances``.
+    chart_type : str, optional
+        ``"line"`` (the default) or ``"bar"``.
+    color_by : str, optional
+        The column that names the series or bars: ``"visa_class"`` (the
+        default) or ``"name"``.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        For a line chart, one row per period and one column per series. For a
+        bar chart, one row per bar, biggest first. Empty if ``table`` is empty.
     """
     if table.empty:
         return pd.DataFrame()
@@ -264,24 +368,42 @@ def make_chart(
     y_title="Visas issued",
     number_format=",.0f",
 ):
-    """Make a chart from a data manager table.
-
+    """Make a line or bar chart from a data manager table, plus its numbers as a table.
+ 
     Parameters
     ----------
-    table : DataFrame with the columns period, name, visa_class, issuances
-    chart_type : "line" or "bar"
-    color_by : "name" or "visa_class". For a line chart this is what the
-        lines are split by, for a bar chart it is what gets compared.
-    title : text above the chart
-    source_note : text under the chart, for the citation
-    color_map : optional {name: color} for a line chart, see line_chart
-    y_title, number_format : what the numbers are called and how many decimals
-        they show on hover (line chart only), see line_chart
-
+    table : pandas.DataFrame
+        The columns ``period``, ``name``, ``visa_class`` and ``issuances``.
+    chart_type : str, optional
+        ``"line"`` (the default) or ``"bar"``.
+    color_by : str, optional
+        ``"visa_class"`` (the default) or ``"name"``: what the lines are split
+        by, or what the bars compare.
+    title : str, optional
+        The text above the chart. The default is ``""``.
+    source_note : str, optional
+        The text under the chart, for the citation. The default is ``""``.
+    color_map : dict of str to str, optional
+        ``{name: color}`` for a line chart. The default None uses the standard
+        colors.
+    y_title : str, optional
+        The y axis title for a line chart. The default is ``"Visas issued"``.
+    number_format : str, optional
+        The d3 format for numbers on hover in a line chart. The default is
+        ``",.0f"``.
+ 
     Returns
     -------
-    (figure, table_version). If the table is empty the figure just says there
-    is nothing to plot.
+    fig : plotly.graph_objects.Figure
+        The chart, or a message figure if ``table`` is empty.
+    table_version : pandas.DataFrame
+        The numbers behind the chart from ``table_version``.
+ 
+    Raises
+    ------
+    ValueError
+        If ``chart_type`` is not ``"line"`` or ``"bar"``, or ``color_by`` is not
+        ``"name"`` or ``"visa_class"``.
     """
     if chart_type not in CHART_TYPES:
         raise ValueError(f"Unknown chart type '{chart_type}', use 'line' or 'bar'")
@@ -300,5 +422,18 @@ def make_chart(
 
 
 def save_html(fig, path):
-    """Save the chart as a web page. It loads Plotly from the internet."""
+    """Save a chart as a standalone web page that loads Plotly from the internet.
+ 
+    Parameters
+    ----------
+    fig : plotly.graph_objects.Figure
+        The chart to save.
+    path : str or pathlib.Path
+        The HTML file to write.
+ 
+    Returns
+    -------
+    None
+        The chart is written to ``path``.
+    """
     fig.write_html(path, include_plotlyjs="cdn")

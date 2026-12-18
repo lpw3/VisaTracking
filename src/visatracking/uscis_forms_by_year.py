@@ -1,6 +1,16 @@
-# Add up the quarterly USCIS form data (uscis_forms.csv) into calendar years.
-# Run from the repository root, after combine_totalforms_csv.py:
-#   python src/visatracking/uscis_forms_by_year.py
+"""Add up the quarterly USCIS form data into calendar years.
+ 
+Reads ``data/processed/uscis_forms.csv`` and writes
+``data/processed/uscis_forms_year.csv``, keeping only calendar years with all
+four quarters. Counts are added up, the backlog is the year-end value, and the
+processing time is the average of the quarterly medians. Run from the
+repository root, after ``combine_totalforms_csv.py``::
+ 
+    python src/visatracking/uscis_forms_by_year.py
+ 
+This script has no functions: it reads and writes the files when it is run or
+imported.
+"""
 
 from pathlib import Path
 

@@ -1,5 +1,7 @@
 """The VisaTracking web app.
 
+A Dash app for exploring U.S. immigrant visa issuances (from State Department monthly reports) and USCIS form processing data (quarterly All Forms reports).
+
 Run it from the repository root with:  python -m visatracking.app
 Then open http://127.0.0.1:8050 in a browser.
 
@@ -87,23 +89,69 @@ app = Dash(__name__, title="VisaTracking")
 
 @lru_cache
 def find_months():
-    """The first and last month in the data."""
+    """Find the first and last month in the visa issuance data.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    tuple of pandas.Timestamp
+        ``(first, last)``, the first day of the earliest and latest month in
+        the country-level issuance data.
+    """
     dates = data_manager.load_data("country")["date"]
     return dates.min(), dates.max()
 
 
 def fiscal_year_of(date):
-    """The fiscal year starts in October, so Oct-Dec belong to the next year."""
+    """Finds the U.S. fiscal year of a date (the fiscal year starts in October, so Oct-Dec belong to the next year).
+ 
+    Parameters
+    ----------
+    date : pandas.Timestamp or datetime.date
+        The date to classify.
+ 
+    Returns
+    -------
+    int
+        The fiscal year, for example 2024 for 2023-10-01 or 2024-09-30.
+    """
     return date.year + (date.month >= 10)
 
 
 def fiscal_years():
+    """List every fiscal year that has at least one month of data.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    list of int
+        Fiscal years in order, from the year of the first month in the data
+        to the year of the last month.
+    """
     first, last = find_months()
     return list(range(fiscal_year_of(first), fiscal_year_of(last) + 1))
 
 
 def default_year():
-    """The newest fiscal year that has all twelve months."""
+    """Chooses the fiscal year the app shows first (the newest year with all twelve months).
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    int
+        The newest fiscal year that has all twelve months in the data. If the
+        data ends in September, that is the year of the last month; otherwise
+        it is the year before.
+    """
     last = find_months()[1]
     if last.month == 9:
         return fiscal_year_of(last)
@@ -111,7 +159,20 @@ def default_year():
 
 
 def year_months(fy):
-    """First and last month of a fiscal year, cut off where the data ends."""
+    """Return the first and last month of a fiscal year that are in the data, cutting off where the data ends.
+ 
+    Parameters
+    ----------
+    fy : int
+        The fiscal year, for example 2024 (October 2023 to September 2024).
+ 
+    Returns
+    -------
+    tuple of pandas.Timestamp
+        ``(start, end)``, the first days of the first and last months. They are
+        cut off where the data starts or ends, so a partial year returns fewer
+        than twelve months.
+    """
     first, last = find_months()
     start = max(pd.Timestamp(fy - 1, 10, 1), first)
     end = min(pd.Timestamp(fy, 9, 1), last)
@@ -119,14 +180,37 @@ def year_months(fy):
 
 
 def count_months(start, end):
+    """Count the months from ``start`` to ``end``, both included.
+ 
+    Parameters
+    ----------
+    start : pandas.Timestamp
+        The first month.
+    end : pandas.Timestamp
+        The last month. It should not be before ``start``.
+ 
+    Returns
+    -------
+    int
+        The number of calendar months in the range, for example 12 for
+        October 2023 to September 2024.
+    """
     return (end.year - start.year) * 12 + end.month - start.month + 1
 
 
 def year_cuts(fy):
-    """Are the first or the last months of a fiscal year missing from the data?
-
-    Returns (starts_late, ends_early). The data starts in January 2021, so
-    FY2021 starts late. The newest year ends early because it is still going.
+    """Check whether a fiscal year is missing the first or last months.
+ 
+    Parameters
+    ----------
+    fy : int
+        The fiscal year to check.
+ 
+    Returns
+    -------
+    tuple of bool
+        ``(starts_late, ends_early)``. ``starts_late`` is True if October of the
+        year is not in the data, and ``ends_early`` is True if September is not.
     """
     start, end = year_months(fy)
     return start > pd.Timestamp(fy - 1, 10, 1), end < pd.Timestamp(fy, 9, 1)
@@ -134,7 +218,19 @@ def year_cuts(fy):
 
 @lru_cache
 def read_lookup():
-    """The immigrant visa classes from the lookup table."""
+    """Read the immigrant visa classes from the lookup table.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        The rows of ``data/lookups/visa_classes.csv`` whose ``visa_type`` is
+        ``"IV"``, with columns including ``code``, ``category`` and
+        ``description``.
+    """
     path = data_manager.LOOKUP_FOLDER / "visa_classes.csv"
     lookup = pd.read_csv(path, keep_default_na=False)
     return lookup[lookup["visa_type"] == "IV"]
@@ -142,10 +238,17 @@ def read_lookup():
 
 @lru_cache
 def visa_class_codes():
-    """{name: list of visa class codes}.
-
-    The names are the groups (Employment), the categories inside them
-    (Employment 1st Preference (Priority Workers)) and the single codes (IR1).
+    """Map every visa type menu choice (group, category or single code) to its codes.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    dict of str to list of str
+        ``{name: list of visa class codes}``. A single code maps to a list
+        containing just itself.
     """
     codes = {name: [] for name in GROUP_NAMES}
     for row in read_lookup().itertuples():
@@ -165,25 +268,69 @@ def visa_class_codes():
 
 @lru_cache
 def code_names():
-    """{visa class code: its name}, made from the lookup table."""
+    """Map each visa class code to its name from the lookup table.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    dict of str to str
+        ``{visa class code: description}``, for example
+        ``{"IR1": "Spouse of a U.S. citizen"}``.
+    """
     return read_lookup().set_index("code")["description"].to_dict()
 
 
 def code_name(code):
+    """Return the name of one visa class code.
+ 
+    Parameters
+    ----------
+    code : str
+        A visa class code, for example ``"IR1"``.
+ 
+    Returns
+    -------
+    str
+        The description from the lookup table, or ``"(no name available)"``
+        if the code is not in it.
+    """
     return code_names().get(code, "(no name available)")
 
 
 @lru_cache
 def codes_in_data():
-    """The visa class codes that really show up in the data."""
+    """Find the visa class codes that actually appear in the data.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    set of str
+        Every distinct value of ``visa_class`` in the country-level data.
+    """
     return set(data_manager.load_data("country")["visa_class"])
 
 
 @lru_cache
 def categories_in(group):
-    """The categories inside a group, as the lookup table names them.
-
-    Only categories that have some data are listed.
+    """List the lookup categories inside a menu group that have data.
+ 
+    Parameters
+    ----------
+    group : str
+        One of the names in ``GROUP_NAMES``, for example ``"Employment"``.
+ 
+    Returns
+    -------
+    list of str
+        Category names in alphabetical order, keeping only categories with at
+        least one code in the data. The "Other" group has no categories, so it
+        returns an empty list.
     """
     if group == OTHER:
         return []
@@ -198,7 +345,21 @@ def categories_in(group):
 
 @lru_cache
 def top_codes(visa, how_many):
-    """The codes in a group or category with the most visas issued, biggest first."""
+    """Find the codes in a group or category with the most visas issued.
+ 
+    Parameters
+    ----------
+    visa : str
+        A key of ``visa_class_codes()``: a group, a category or a single code.
+    how_many : int
+        The most codes to return.
+ 
+    Returns
+    -------
+    list of str
+        Up to ``how_many`` visa class codes, ordered from the most visas issued
+        over the whole data to the fewest.
+    """
     data = data_manager.load_data("country")
     data = data[data["visa_class"].isin(visa_class_codes()[visa])]
     totals = data.groupby("visa_class")["issuances"].sum()
@@ -207,11 +368,36 @@ def top_codes(visa, how_many):
 
 @lru_cache
 def country_names():
+    """List the countries in the data for the "Where from" menu.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    list of str
+        Every country name in alphabetical order, leaving out entries in
+        ``NOT_COUNTRIES`` (such as "No Nationality"), which are not countries.
+    """
     names = data_manager.load_data("country")["name"].unique()
     return sorted(name for name in names if name not in NOT_COUNTRIES)
 
 
 def biggest_countries(how_many):
+    """Find the countries with the most visas issued over the whole data.
+ 
+    Parameters
+    ----------
+    how_many : int
+        The most countries to return.
+ 
+    Returns
+    -------
+    list of str
+        Up to ``how_many`` country names, biggest first, leaving out entries
+        in ``NOT_COUNTRIES``.
+    """
     data = data_manager.load_data("country")
     data = data[~data["name"].isin(NOT_COUNTRIES)]
     totals = data.groupby("name")["issuances"].sum().sort_values(ascending=False)
@@ -219,18 +405,66 @@ def biggest_countries(how_many):
 
 
 def get_table(places, visa, start, end):
-    """Ask the data manager for monthly numbers. places is "all" or a list."""
+    """Ask the data manager for monthly issuances for a selection.
+ 
+    Parameters
+    ----------
+    places : str or list of str
+        ``"all"`` for every country, or a list of country names.
+    visa : str
+        ``ALL_TYPES``, or a key of ``visa_class_codes()`` (a group, a category
+        or a single code).
+    start : pandas.Timestamp or str
+        The first month, included.
+    end : pandas.Timestamp or str
+        The last month, included.
+ 
+    Returns
+    -------
+    table : pandas.DataFrame
+        Monthly issuances with the columns ``period``, ``name``, ``visa_class``
+        and ``issuances``, as returned by ``data_manager.query``.
+    notes : list of str
+        Notes about the selection to show with the numbers.
+ 
+    Raises
+    ------
+    ValueError
+        If ``data_manager.query`` does not recognize a filter value.
+    """
     classes = "all" if visa == ALL_TYPES else visa_class_codes()[visa]
     return data_manager.query("country", places, classes, start, end)
 
 
 def place_list(place):
+    """Turn the "Where from" menu value into the form the data manager wants.
+ 
+    Parameters
+    ----------
+    place : str
+        ``ALL_COUNTRIES`` or a single country name.
+ 
+    Returns
+    -------
+    str or list of str
+        ``"all"`` for ``ALL_COUNTRIES``, otherwise ``[place]``.
+    """
     return "all" if place == ALL_COUNTRIES else [place]
 
 
 def show_notes(notes):
-    """The general notes are always shown. Notes about single visa codes (they
-    start like "SQ: ...") go in a section that is closed until someone opens it.
+    """Create the notes section, with notes about single visa codes in a closed section.
+ 
+    Parameters
+    ----------
+    notes : list of str
+        Notes returned by the data manager.
+ 
+    Returns
+    -------
+    list of dash.html components
+        An ``html.Ul`` of the general notes, followed by an ``html.Details``
+        with the code notes if there are any.
     """
     code_notes = [text for text in notes if re.match(r"[A-Z0-9]+: ", text)]
     general = [text for text in notes if text not in code_notes]
@@ -251,7 +485,28 @@ def show_notes(notes):
 
 
 def hero_text(place, visa, fy):
-    """The big number, a sentence about it, and the change from last year."""
+    """Make the headline number and the text around it.
+ 
+    Parameters
+    ----------
+    place : str
+        ``ALL_COUNTRIES`` or a single country name.
+    visa : str
+        ``ALL_TYPES``, or a key of ``visa_class_codes()``.
+    fy : int
+        The selected fiscal year.
+ 
+    Returns
+    -------
+    number : str
+        The total visas issued for the selection, with thousands separators.
+    sentence : str
+        A sentence describing what the number counts, including a note when
+        the year is missing months.
+    delta : str
+        The percent change from the same months a year earlier, or an
+        explanation of why there is nothing fair to compare with.
+    """
     start, end = year_months(fy)
     table, _ = get_table(place_list(place), visa, start, end)
     total = table["issuances"].sum()
@@ -300,7 +555,20 @@ def hero_text(place, visa, fy):
 
 
 def shade_year(fig, fy):
-    """Light band behind the selected fiscal year."""
+    """Add a light band behind the selected fiscal year to a time chart, in place.
+ 
+    Parameters
+    ----------
+    fig : plotly.graph_objects.Figure
+        A chart with dates on the x axis.
+    fy : int
+        The fiscal year to shade.
+ 
+    Returns
+    -------
+    plotly.graph_objects.Figure
+        The same figure. If it has no traces it is returned unchanged.
+    """
     if len(fig.data) == 0:
         return fig
     start, end = year_months(fy)
@@ -316,7 +584,27 @@ def shade_year(fig, fy):
 
 
 def time_chart(place, visa, fy):
-    """One line for the whole selection. Returns (figure, numbers, notes)."""
+    """Make the "Over time" chart: one line for the whole selection.
+ 
+    Parameters
+    ----------
+    place : str
+        ``ALL_COUNTRIES`` or a single country name.
+    visa : str
+        ``ALL_TYPES``, or a key of ``visa_class_codes()``.
+    fy : int
+        The fiscal year to shade on the chart.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        A line chart of monthly issuances over all the data, or a message
+        figure if nothing matches.
+    numbers : pandas.DataFrame or None
+        The numbers behind the chart, or None if there is nothing to plot.
+    notes : list of str
+        Notes from the data manager about the selection.
+    """
     first, last = find_months()
     table, notes = get_table(place_list(place), visa, first, last)
     if table.empty:
@@ -329,7 +617,21 @@ def time_chart(place, visa, fy):
 
 
 def keep_slots(slots, places):
-    """Each country keeps its color slot. New countries take a free slot."""
+    """Give each chosen item a color slot it keeps while it stays chosen.
+ 
+    Parameters
+    ----------
+    slots : list of str or None
+        The current slots, one per color. None marks a free slot.
+    places : list of str
+        The items chosen now (countries or forms).
+ 
+    Returns
+    -------
+    list of str or None
+        The updated slots, the same length as ``slots``. Items that no longer
+        fit are left out.
+    """
     slots = [name if name in places else None for name in slots]
     for name in places:
         if name not in slots and None in slots:
@@ -338,7 +640,28 @@ def keep_slots(slots, places):
 
 
 def compare_chart(places, visa, fy, slots):
-    """One line for each chosen country. Returns (figure, numbers)."""
+    """Make the "Compare" chart: one line for each chosen country.
+ 
+    Parameters
+    ----------
+    places : list of str
+        The country names to compare. May be empty.
+    visa : str
+        ``ALL_TYPES``, or a key of ``visa_class_codes()``.
+    fy : int
+        The fiscal year to shade on the chart.
+    slots : list of str or None
+        Color slots from ``keep_slots``. A country's index in this list picks
+        its color from ``COLORS``.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        A line chart of monthly issuances, or a message figure asking the user
+        to choose a country.
+    numbers : pandas.DataFrame or None
+        The numbers behind the chart, or None if no country is chosen.
+    """
     if not places:
         return message_figure("Choose a country above to see its line."), None
     first, last = find_months()
@@ -349,7 +672,24 @@ def compare_chart(places, visa, fy, slots):
 
 
 def country_table(visa, fy):
-    """Every country for one fiscal year, with its share and the change."""
+    """Make the "Table" tab: every country for one fiscal year.
+ 
+    Parameters
+    ----------
+    visa : str
+        ``ALL_TYPES``, or a key of ``visa_class_codes()``.
+    fy : int
+        The fiscal year to tabulate.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        One row per country with at least one visa, with the columns
+        ``Country``, ``Visas issued`` and ``Share %``. If the same months a
+        year earlier are in the data, it also has ``Change`` and ``Change %``.
+        ``Change %`` is missing (NaN) when the earlier year had fewer than 100
+        visas, because small counts give misleading percentages.
+    """
     start, end = year_months(fy)
     table, _ = get_table("all", visa, start, end)
     now = table.groupby("name")["issuances"].sum()
@@ -375,14 +715,36 @@ def country_table(visa, fy):
 
 @lru_cache
 def forms_quarters():
-    """The first and last quarter in the USCIS file, like "FY2021 Q2"."""
+    """Find the first and last quarter in the USCIS forms data.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    tuple of str
+        ``(first, last)``, quarter labels like ``"FY2021 Q2"``.
+    """
     forms = data_manager.load_forms().sort_values("date")
     return forms["quarter"].iloc[0], forms["quarter"].iloc[-1]
 
 
 @lru_cache
 def form_menu():
-    """The menu for choosing forms, with the title of each form beside its number."""
+    """Create the options for the USCIS form menu.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    list of dict
+        One option per form or form type from ``data_manager.form_choices``,
+        each with ``label`` (the form number with its title beside it),
+        ``value`` (the form number) and ``search`` (text the menu searches).
+    """
     return [
         {"label": menu_label(name, title), "value": name, "search": f"{name} {title}"}
         for name, title in data_manager.form_choices()
@@ -390,7 +752,29 @@ def form_menu():
 
 
 def forms_chart(series, measure, slots):
-    """One line for each chosen form. Returns (figure, numbers, notes)."""
+    """Make the "USCIS forms" chart: one line for each chosen form.
+ 
+    Parameters
+    ----------
+    series : list of str
+        Form names from ``data_manager.form_choices``, for example
+        ``["I-130", "I-485"]``. May be empty.
+    measure : str
+        A key of ``FORM_MEASURE_INFO``, for example ``"backlog"`` or
+        ``"months"``.
+    slots : list of str or None
+        Color slots from ``keep_slots``.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        A line chart by fiscal quarter, or a message figure if no form is
+        chosen or nothing matches.
+    numbers : pandas.DataFrame or None
+        The numbers behind the chart, or None if there is nothing to plot.
+    notes : list of str
+        Notes from the data manager about the selection.
+    """
     if not series:
         return message_figure("Choose a form above to see its line."), None, []
     table, notes = data_manager.query_forms(series, measure)
@@ -414,7 +798,24 @@ def forms_chart(series, measure, slots):
 
 
 def forms_table(numbers, measure):
-    """The numbers behind the forms chart for the table, newest quarter first."""
+    """Turn the numbers behind the forms chart into a table for the page.
+ 
+    Parameters
+    ----------
+    numbers : pandas.DataFrame
+        The table returned by ``forms_chart``, indexed by quarter with one
+        column per form.
+    measure : str
+        A key of ``FORM_MEASURE_INFO``. It sets how the numbers are formatted.
+ 
+    Returns
+    -------
+    data : list of dict
+        One record per quarter, newest first, for ``dash_table.DataTable``.
+    columns : list of dict
+        Column definitions for the table: ``Quarter`` and one numeric column
+        per form.
+    """
     numbers = numbers.sort_index(ascending=False).reset_index()
     numbers = numbers.rename(columns={"period": "Quarter"})
     specifier = FORM_MEASURE_INFO[measure][2]
@@ -424,7 +825,19 @@ def forms_table(numbers, measure):
 
 
 def brand_text(tab):
-    """The line at the top. It says what the page is showing."""
+    """Make the line at the top of the page that says what it is showing.
+ 
+    Parameters
+    ----------
+    tab : str
+        The selected tab: ``"time"``, ``"compare"``, ``"table"`` or ``"forms"``.
+ 
+    Returns
+    -------
+    list
+        An ``html.B`` with the app name, followed by a description of the
+        data and the date range it covers.
+    """
     first, last = find_months()
     if tab == "forms":
         start, end = forms_quarters()
@@ -440,6 +853,18 @@ def brand_text(tab):
 
 
 def uscis_source():
+    """Return the source citation shown under the USCIS forms tab.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    str
+        A citation for the USCIS quarterly All Forms reports, including the
+        range of quarters in the data.
+    """
     start, end = forms_quarters()
     return (
         "Source: U.S. Citizenship and Immigration Services, the quarterly All "
@@ -452,6 +877,20 @@ def uscis_source():
 
 
 def number_column(name, specifier):
+    """Make a numeric column definition for a ``dash_table.DataTable``.
+ 
+    Parameters
+    ----------
+    name : str
+        The column title, also used as its id.
+    specifier : str
+        A d3-format string, for example ``","`` or ``"+.0f"``.
+ 
+    Returns
+    -------
+    dict
+        A column definition with ``name``, ``id``, ``type`` and ``format``.
+    """
     return {
         "name": name,
         "id": name,
@@ -461,7 +900,21 @@ def number_column(name, specifier):
 
 
 def codes_hint(visa, how_many=4):
-    """The biggest codes of a group or category, to show beside its name."""
+    """List the biggest codes in a group or category to show beside its name.
+ 
+    Parameters
+    ----------
+    visa : str
+        A key of ``visa_class_codes()``.
+    how_many : int, optional
+        The most codes to list. The default is 4.
+ 
+    Returns
+    -------
+    str
+        The codes joined with commas, for example ``"IR1, CR1, IR2, IR5"``,
+        ending with ``", ..."`` if the group has more codes.
+    """
     hint = ", ".join(top_codes(visa, how_many))
     if len(visa_class_codes()[visa]) > how_many:
         hint += ", ..."
@@ -469,11 +922,37 @@ def codes_hint(visa, how_many=4):
 
 
 def menu_label(name, hint):
+    """Make a menu label with a name and a grey hint beside it.
+ 
+    Parameters
+    ----------
+    name : str
+        The main text, for example a group name or a form number.
+    hint : str
+        The extra text, shown in a span with the CSS class ``codes``.
+ 
+    Returns
+    -------
+    dash.html.Span
+        The label component.
+    """
     return html.Span([name, html.Span("  " + hint, className="codes")])
 
 
 def group_options():
-    """The visa type menu. Each group has its biggest codes beside its name."""
+    """Build the options for the visa type menu.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    list of dict
+        An "All visa types" option, then one option per group in
+        ``GROUP_NAMES`` with its biggest codes shown beside its name. Each
+        option has ``label`` and ``value``; group options also have ``search``.
+    """
     options = [{"label": ALL_TYPES, "value": ALL_TYPES}]
     for name in GROUP_NAMES:
         label = menu_label(name, codes_hint(name))
@@ -482,10 +961,19 @@ def group_options():
 
 
 def category_options(group):
-    """The menu for narrowing down a group.
-
-    A group with several categories (Employment, Family) lists them. A group
-    with only one (Immediate relatives) lists its visa codes instead.
+    """Build the options for the second menu, which narrows down a visa type group.
+ 
+    Parameters
+    ----------
+    group : str
+        One of the names in ``GROUP_NAMES``.
+ 
+    Returns
+    -------
+    list of dict
+        An "All ..." option for the whole group, then one option per category
+        or code. If the group would only have one choice, just the "All ..."
+        option is returned.
     """
     options = [{"label": f"All {group.lower()}", "value": group}]
     categories = categories_in(group)
@@ -508,7 +996,19 @@ def category_options(group):
 
 
 def code_list(group):
-    """Every code in a group with its name, in a section that opens."""
+    """Make a collapsible table of every code in a group with its name.
+ 
+    Parameters
+    ----------
+    group : str
+        One of the names in ``GROUP_NAMES``.
+ 
+    Returns
+    -------
+    dash.html.Details
+        A section that starts closed, containing a two-column table of codes
+        and names.
+    """
     rows = [
         html.Tr([html.Td(code, className="code"), html.Td(code_name(code))])
         for code in visa_class_codes()[group]
@@ -522,6 +1022,20 @@ def code_list(group):
 
 
 def make_layout():
+    """Build the whole page layout, which Dash calls each time the page loads.
+ 
+    Parameters
+    ----------
+    None
+ 
+    Returns
+    -------
+    dash.html.Div
+        The page: the headline, the filters (where from, visa type, category,
+        fiscal year), the four tabs and their panels, the download button, the
+        notes, the source footer, and two ``dcc.Store`` components that hold
+        the color slots for the Compare and USCIS forms charts.
+    """
     first, last = find_months()
     countries = [ALL_COUNTRIES] + country_names()
     years = []
@@ -818,7 +1332,22 @@ app.layout = make_layout
     Input("group", "value"),
 )
 def update_categories(group):
-    """When the visa type changes, fill the second menu to match."""
+    """Fill the category menu to match the chosen visa type (Dash callback).
+ 
+    Parameters
+    ----------
+    group : str
+        The chosen visa type: ``ALL_TYPES`` or one of ``GROUP_NAMES``.
+ 
+    Returns
+    -------
+    options : list of dict
+        The options for the "category" menu.
+    value : str
+        The value to select, which is the whole group.
+    disabled : bool
+        True when there is nothing to narrow down, so the menu is greyed out.
+    """
     if group == ALL_TYPES:
         return [{"label": ALL_TYPES, "value": ALL_TYPES}], ALL_TYPES, True
     options = category_options(group)
@@ -832,7 +1361,22 @@ def update_categories(group):
     prevent_initial_call=True,
 )
 def add_place_to_compare(place, chosen):
-    """Picking a country in Where from also adds it to the Compare tab."""
+    """Add the country chosen in Where from to the Compare tab (Dash callback).
+ 
+    Parameters
+    ----------
+    place : str
+        The country chosen in "Where from", or ``ALL_COUNTRIES``.
+    chosen : list of str
+        The countries already in the Compare menu.
+ 
+    Returns
+    -------
+    list of str or dash.no_update
+        The Compare countries with ``place`` added at the end, dropping the
+        oldest one if that would go over ``MAX_COMPARE``. Returns
+        ``no_update`` if ``place`` is ``ALL_COUNTRIES`` or already chosen.
+    """
     if place == ALL_COUNTRIES or place in chosen:
         return no_update
     return chosen[: MAX_COMPARE - 1] + [place]
@@ -847,6 +1391,22 @@ def add_place_to_compare(place, chosen):
     Input("fy", "value"),
 )
 def update_hero(place, visa, fy):
+    """Update the headline number and the text around it (Dash callback).
+ 
+    Parameters
+    ----------
+    place : str
+        ``ALL_COUNTRIES`` or a single country name.
+    visa : str
+        The value of the "category" menu.
+    fy : int
+        The selected fiscal year.
+ 
+    Returns
+    -------
+    tuple of str
+        ``(number, sentence, delta)`` from ``hero_text``.
+    """
     return hero_text(place, visa, fy)
 
 
@@ -863,7 +1423,21 @@ def update_hero(place, visa, fy):
     Input("tabs", "value"),
 )
 def show_tab(tab):
-    """Show one panel. The USCIS tab hides what only belongs to the visas."""
+    """Show the panel for the chosen tab and hide the others (Dash callback).
+ 
+    Parameters
+    ----------
+    tab : str
+        The selected tab: ``"time"``, ``"compare"``, ``"table"`` or ``"forms"``.
+ 
+    Returns
+    -------
+    list
+        Nine values, in the order of the callback outputs: a style dict for each
+        of the four panels, the visa headline, the notes and the visa help
+        (``{}`` to show, ``{"display": "none"}`` to hide), then the top line
+        from ``brand_text`` and the source citation for the footer.
+    """
     hidden = {"display": "none"}
     panels = [
         {} if tab == name else hidden for name in ("time", "compare", "table", "forms")
@@ -885,6 +1459,32 @@ def show_tab(tab):
     State("form-slots", "data"),
 )
 def update_forms(chosen, measure, slots):
+    """Update the USCIS forms chart, its notes and its table (Dash callback).
+ 
+    Parameters
+    ----------
+    chosen : list of str or None
+        The forms chosen in the menu. Only the first ``MAX_FORMS`` are shown.
+    measure : str
+        A key of ``FORM_MEASURE_INFO``.
+    slots : list of str or None
+        The current color slots, read from the "form-slots" store.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        The forms chart.
+    note : str
+        The caption above the chart.
+    notes : dash.html.Ul
+        Notes from the data manager.
+    data : list of dict
+        The table records, empty if there is nothing to show.
+    columns : list of dict
+        The table column definitions, empty if there is nothing to show.
+    slots : list of str or None
+        The updated color slots, saved back to the "form-slots" store.
+    """
     chosen = chosen or []
     series = chosen[:MAX_FORMS]
     slots = keep_slots(slots, series)
@@ -907,6 +1507,26 @@ def update_forms(chosen, measure, slots):
     Input("fy", "value"),
 )
 def update_time(place, visa, fy):
+    """Update the Over time chart and the notes under it (Dash callback).
+ 
+    Parameters
+    ----------
+    place : str
+        ``ALL_COUNTRIES`` or a single country name.
+    visa : str
+        The value of the "category" menu.
+    fy : int
+        The fiscal year to shade.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        The time chart.
+    note : str
+        The caption above the chart.
+    notes : list of dash.html components
+        The notes section from ``show_notes``.
+    """
     fig, _, notes = time_chart(place, visa, fy)
     kind = "All visa types" if visa == ALL_TYPES else visa
     who = "all countries" if place == ALL_COUNTRIES else place
@@ -924,6 +1544,29 @@ def update_time(place, visa, fy):
     State("slots", "data"),
 )
 def update_compare(chosen, visa, fy, slots):
+    """Update the Compare chart and its color slots (Dash callback).
+ 
+    Parameters
+    ----------
+    chosen : list of str
+        The countries chosen in the Compare menu. Only the first
+        ``MAX_COMPARE`` are shown.
+    visa : str
+        The value of the "category" menu.
+    fy : int
+        The fiscal year to shade.
+    slots : list of str or None
+        The current color slots, read from the "slots" store.
+ 
+    Returns
+    -------
+    fig : plotly.graph_objects.Figure
+        The compare chart.
+    note : str
+        The caption above the chart.
+    slots : list of str or None
+        The updated color slots, saved back to the "slots" store.
+    """
     places = chosen[:MAX_COMPARE]
     slots = keep_slots(slots, places)
     fig, _ = compare_chart(places, visa, fy, slots)
@@ -945,6 +1588,31 @@ def update_compare(chosen, visa, fy, slots):
     Input("search", "value"),
 )
 def update_table(place, visa, fy, search):
+    """Update the country table on the Table tab (Dash callback).
+ 
+    Parameters
+    ----------
+    place : str
+        The country chosen in "Where from". Its row is shown in bold.
+    visa : str
+        The value of the "category" menu.
+    fy : int
+        The fiscal year to tabulate.
+    search : str or None
+        Text to filter country names by, ignoring case. Empty or None shows
+        every country.
+ 
+    Returns
+    -------
+    data : list of dict
+        The table records from ``country_table``.
+    columns : list of dict
+        The column definitions with number formats.
+    style : list of dict
+        Conditional styles that highlight the chosen country's row.
+    note : str
+        The caption above the table.
+    """
     rows = country_table(visa, fy)
     if search:
         rows = rows[rows["Country"].str.contains(search, case=False, regex=False)]
@@ -987,7 +1655,37 @@ def update_table(place, visa, fy, search):
     prevent_initial_call=True,
 )
 def download_csv(_, tab, place, visa, fy, chosen, slots, forms, measure, form_slots):
-    """Send the numbers behind whatever tab is showing."""
+    """Download a CSV of the numbers behind the tab being shown (Dash callback).
+ 
+    Parameters
+    ----------
+    _ : int
+        The button's click count. Only used to trigger the callback.
+    tab : str
+        The selected tab: ``"time"``, ``"compare"``, ``"table"`` or ``"forms"``.
+    place : str
+        The country chosen in "Where from".
+    visa : str
+        The value of the "category" menu.
+    fy : int
+        The selected fiscal year.
+    chosen : list of str
+        The countries chosen in the Compare menu.
+    slots : list of str or None
+        The color slots for the Compare chart.
+    forms : list of str or None
+        The forms chosen in the USCIS forms menu.
+    measure : str
+        The chosen USCIS measure, a key of ``FORM_MEASURE_INFO``.
+    form_slots : list of str or None
+        The color slots for the USCIS forms chart.
+ 
+    Returns
+    -------
+    dict or dash.no_update
+        Download data from ``dcc.send_data_frame`` for a file named
+        ``visatracking.csv``, or ``no_update`` if there is nothing to download.
+    """
     if tab == "table":
         numbers = country_table(visa, fy)
     elif tab == "forms":

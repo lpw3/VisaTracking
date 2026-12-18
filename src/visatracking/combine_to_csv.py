@@ -1,6 +1,12 @@
-# Combine the monthly State Department visa Excel files into two CSV files:
-# one for issuances by post, one by place of birth / FSC.
-# Run from the repository root with:  python src/visatracking/combine_to_csv.py
+"""Combine the monthly State Department visa Excel files into two CSV files.
+ 
+One file has issuances by consular post and the other by country (foreign
+state of chargeability or place of birth). Run from the repository root with::
+ 
+    python src/visatracking/combine_to_csv.py
+ 
+Importing this module creates ``data/processed`` if it does not exist.
+"""
 
 from pathlib import Path
 
@@ -12,7 +18,28 @@ OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
 
 
 def read_one_file(path):
-    """Read one Excel report and return a clean table of its rows."""
+    """Read one monthly Excel report into a table and check it against its GRAND TOTAL.
+ 
+    Parameters
+    ----------
+    path : pathlib.Path
+        An Excel report whose name starts with the month, for example
+        ``"OCTOBER 2022 - IV Issuances by Post and Visa Class.xlsx"``.
+ 
+    Returns
+    -------
+    pandas.DataFrame
+        One row per place and visa class, with the columns ``name``,
+        ``visa_class``, ``issuances``, ``year``, ``month`` and ``source_file``.
+ 
+    Raises
+    ------
+    ValueError
+        If the rows do not add up to the file's GRAND TOTAL, or if the month
+        cannot be read from the file name.
+    IndexError
+        If the report has no GRAND TOTAL row.
+    """
     # header=None: don't treat any row as column names; skiprows=2: skip the title and header rows
     df = pd.read_excel(path, header=None, skiprows=2)
     df = df.iloc[
@@ -49,7 +76,30 @@ def read_one_file(path):
 
 # list matching files; read each one into a table; stack tables into one
 def combine(pattern, name_column, output_name):
-    """Read every file whose name matches `pattern`, stack them, and save one CSV."""
+    """Stack the Excel reports that match a pattern and write them to one CSV file.
+ 
+    Parameters
+    ----------
+    pattern : str
+        A glob pattern for file names in ``INPUT_FOLDER``, for example
+        ``"*by Post*.xlsx"``.
+    name_column : str
+        The name to give the place column: ``"post"`` or ``"country"``.
+    output_name : str
+        The CSV file name to write in ``OUTPUT_FOLDER``.
+ 
+    Returns
+    -------
+    None
+        The table is written to ``OUTPUT_FOLDER / output_name`` and a summary
+        line is printed.
+ 
+    Raises
+    ------
+    ValueError
+        If no files match ``pattern``, or if a file fails the check in
+        ``read_one_file``.
+    """
     files = sorted(INPUT_FOLDER.glob(pattern))
     tables = [read_one_file(f) for f in files]
     combined = pd.concat(tables, ignore_index=True)
